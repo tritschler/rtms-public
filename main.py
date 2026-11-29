@@ -32,11 +32,46 @@ from typing import Any, Dict, List, Optional, Tuple
 
 DEFAULT_GITHUB_REPO = os.environ.get("RTMS_PUBLIC_REPO", "tritschler/rtms-public")
 DEFAULT_GITHUB_BRANCH = os.environ.get("RTMS_PUBLIC_BRANCH", "main")
+DEFAULT_SOURCE = os.environ.get("RTMS_PUBLIC_SOURCE", "")
 CACHE_TTL_SECONDS = 3600
 
 
-def get_raw_base_url(repo: str = DEFAULT_GITHUB_REPO, branch: str = DEFAULT_GITHUB_BRANCH) -> str:
+def get_raw_base_url(
+    repo: str = DEFAULT_GITHUB_REPO,
+    branch: str = DEFAULT_GITHUB_BRANCH,
+    custom_source: str = "",
+) -> str:
+    """
+    Resolve the base URL for fetching remote files:
+    - If custom_source is an HTTP(S) URL:
+      * Convert https://github.com/<owner>/<repo> to https://raw.githubusercontent.com/<owner>/<repo>/<branch>
+      * Otherwise use the HTTP(S) base URL directly (e.g. http://192.168.1.10:8080 or internal GitLab raw URL)
+    - If custom_source is 'owner/repo', use https://raw.githubusercontent.com/owner/repo/<branch>
+    - Otherwise default to https://raw.githubusercontent.com/<repo>/<branch>
+    """
+    src = (custom_source or "").strip().rstrip("/")
+    if src:
+        if src.startswith("http://") or src.startswith("https://"):
+            gh_match = re.match(r"^https?://github\.com/([^/]+/[^/]+?)(?:\.git)?(?:/tree/([^/]+))?$", src)
+            if gh_match:
+                gh_repo = gh_match.group(1)
+                gh_branch = gh_match.group(2) or branch
+                return f"https://raw.githubusercontent.com/{gh_repo}/{gh_branch}"
+            return src
+        if re.match(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", src) and not Path(src).exists():
+            return f"https://raw.githubusercontent.com/{src}/{branch}"
     return f"https://raw.githubusercontent.com/{repo}/{branch}"
+
+
+def resolve_local_source_dir(custom_source: str = "") -> Optional[Path]:
+    """If custom_source points to an existing local directory, return its resolved Path."""
+    src = (custom_source or "").strip()
+    if not src or src.startswith("http://") or src.startswith("https://"):
+        return None
+    p = Path(src).expanduser().resolve()
+    if p.is_dir():
+        return p
+    return None
 
 
 def fetch_url_text(url: str, timeout: int = 12) -> str:
@@ -229,26 +264,50 @@ def load_registry(
     refresh_cache: bool = False,
     github_repo: str = DEFAULT_GITHUB_REPO,
     branch: str = DEFAULT_GITHUB_BRANCH,
+    custom_source: str = DEFAULT_SOURCE,
 ) -> Dict[str, Any]:
     """
     Load the plugin registry:
-    1) From local registry.json or local plugins/ folder if available and not force_remote.
-    2) Otherwise from GitHub Raw (registry.json, with fallback to parsing remote CATALOG.md + wordpress/README.md).
+    1) If custom_source is a local directory path, load from that directory (registry.json or plugins/).
+    2) If custom_source is an HTTP(S) URL or owner/repo slug (or force_remote is True), fetch from that remote URL.
+    3) Otherwise load from local registry.json / local plugins/ next to main.py, falling back to GitHub Raw.
     """
+    local_custom_dir = resolve_local_source_dir(custom_source)
+    if local_custom_dir is not None:
+        reg_file = local_custom_dir / "registry.json"
+        if reg_file.is_file():
+            data = json.loads(reg_file.read_text(encoding="utf-8"))
+            data["_local_root"] = str(local_custom_dir)
+            return data
+        if (local_custom_dir / "plugins").is_dir():
+            data = build_local_registry(local_custom_dir, github_repo=github_repo, branch=branch)
+            data["_local_root"] = str(local_custom_dir)
+            return data
+        raise FileNotFoundError(
+            f"Local source directory '{local_custom_dir}' does not contain registry.json or plugins/."
+        )
+
+    is_remote_custom = bool((custom_source or "").strip()) and local_custom_dir is None
     here = Path(__file__).resolve().parent
     local_registry_file = here / "registry.json"
     local_plugins_dir = here / "plugins"
 
-    if not force_remote:
+    if not force_remote and not is_remote_custom:
         if local_registry_file.is_file():
             try:
-                return json.loads(local_registry_file.read_text(encoding="utf-8"))
+                data = json.loads(local_registry_file.read_text(encoding="utf-8"))
+                data["_local_root"] = str(here)
+                return data
             except Exception:
                 pass
         if local_plugins_dir.is_dir():
-            return build_local_registry(here, github_repo=github_repo, branch=branch)
+            data = build_local_registry(here, github_repo=github_repo, branch=branch)
+            data["_local_root"] = str(here)
+            return data
 
-    cache_file = Path(tempfile.gettempdir()) / f"rtms_public_registry_{github_repo.replace('/', '_')}_{branch}.json"
+    raw_base = get_raw_base_url(github_repo, branch, custom_source=custom_source)
+    cache_key = hashlib.sha256(raw_base.encode("utf-8")).hexdigest()[:12]
+    cache_file = Path(tempfile.gettempdir()) / f"rtms_public_registry_{cache_key}.json"
     if not refresh_cache and cache_file.is_file():
         try:
             age = time.time() - cache_file.stat().st_mtime
@@ -257,10 +316,15 @@ def load_registry(
         except Exception:
             pass
 
-    raw_base = get_raw_base_url(github_repo, branch)
     try:
         reg_text = fetch_url_text(f"{raw_base}/registry.json")
         reg_data = json.loads(reg_text)
+        # Rewrite raw_url and readme_url to match raw_base if fetched from a custom HTTP mirror
+        for p in reg_data.get("plugins", []):
+            if p.get("script_path"):
+                p["raw_url"] = f"{raw_base}/{p['script_path']}"
+            if p.get("readme_path"):
+                p["readme_url"] = f"{raw_base}/{p['readme_path']}"
         try:
             cache_file.write_text(json.dumps(reg_data, indent=2), encoding="utf-8")
         except Exception:
@@ -374,18 +438,19 @@ def download_plugin_files(
     output_dir: Path,
     with_readme: bool = False,
     force_remote: bool = False,
+    local_root: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """
     Download (or copy from local repo if available and not force_remote) the audit script
     and optional README.md into output_dir, verifying SHA-256 integrity.
     """
-    here = Path(__file__).resolve().parent
+    base_dir = local_root if local_root is not None else Path(__file__).resolve().parent
     output_dir.mkdir(parents=True, exist_ok=True)
 
     script_rel = plugin["script_path"]
     script_filename = Path(script_rel).name
     target_script_path = output_dir / script_filename
-    local_source = here / script_rel
+    local_source = base_dir / script_rel
 
     if not force_remote and local_source.is_file():
         raw_bytes = local_source.read_bytes()
@@ -420,7 +485,7 @@ def download_plugin_files(
     if with_readme and plugin.get("readme_path"):
         readme_filename = f"{plugin['plugin_id']}_README.md"
         target_readme = output_dir / readme_filename
-        local_readme = here / plugin["readme_path"]
+        local_readme = base_dir / plugin["readme_path"]
         if not force_remote and local_readme.is_file():
             target_readme.write_bytes(local_readme.read_bytes())
             downloaded_readme_path = str(target_readme)
@@ -440,10 +505,14 @@ def download_plugin_files(
     }
 
 
-def get_plugin_readme(plugin: Dict[str, Any], force_remote: bool = False) -> str:
-    here = Path(__file__).resolve().parent
+def get_plugin_readme(
+    plugin: Dict[str, Any],
+    force_remote: bool = False,
+    local_root: Optional[Path] = None,
+) -> str:
+    base_dir = local_root if local_root is not None else Path(__file__).resolve().parent
     if not force_remote and plugin.get("readme_path"):
-        local_readme = here / plugin["readme_path"]
+        local_readme = base_dir / plugin["readme_path"]
         if local_readme.is_file():
             return local_readme.read_text(encoding="utf-8", errors="ignore")
     if plugin.get("readme_url"):
@@ -454,8 +523,23 @@ def get_plugin_readme(plugin: Dict[str, Any], force_remote: bool = False) -> str
     return ""
 
 
+def _extract_local_root(registry: Dict[str, Any], custom_source: str = "") -> Tuple[Optional[Path], bool]:
+    """Return (local_root_path, is_remote_source) based on registry and --source."""
+    local_dir = resolve_local_source_dir(custom_source)
+    if local_dir is not None:
+        return local_dir, False
+    if (custom_source or "").strip():
+        return None, True
+    reg_local = registry.get("_local_root")
+    return (Path(reg_local) if reg_local else None), False
+
+
 def cmd_search(args: argparse.Namespace) -> int:
-    registry = load_registry(force_remote=args.remote, refresh_cache=args.refresh)
+    registry = load_registry(
+        force_remote=args.remote,
+        refresh_cache=args.refresh,
+        custom_source=args.source,
+    )
     results = search_plugins(registry, args.query)
 
     if args.json:
@@ -463,6 +547,7 @@ def cmd_search(args: argparse.Namespace) -> int:
             json.dumps(
                 {
                     "query": args.query,
+                    "source": args.source or registry.get("_local_root") or registry.get("repository"),
                     "count": len(results),
                     "total_catalog_plugins": registry.get("total_plugins", 0),
                     "total_catalog_cves": registry.get("total_cves", 0),
@@ -494,7 +579,11 @@ def cmd_search(args: argparse.Namespace) -> int:
 
 
 def cmd_info(args: argparse.Namespace) -> int:
-    registry = load_registry(force_remote=args.remote, refresh_cache=args.refresh)
+    registry = load_registry(
+        force_remote=args.remote,
+        refresh_cache=args.refresh,
+        custom_source=args.source,
+    )
     try:
         plugin = resolve_single_plugin(registry, args.identifier)
     except ValueError as e:
@@ -504,7 +593,12 @@ def cmd_info(args: argparse.Namespace) -> int:
             print(f"[ERROR] {e}", file=sys.stderr)
         return 1
 
-    readme_content = get_plugin_readme(plugin, force_remote=args.remote)
+    local_root, is_remote_src = _extract_local_root(registry, args.source)
+    readme_content = get_plugin_readme(
+        plugin,
+        force_remote=args.remote or is_remote_src,
+        local_root=local_root,
+    )
     if args.json:
         out = dict(plugin)
         out["readme"] = readme_content
@@ -518,7 +612,7 @@ def cmd_info(args: argparse.Namespace) -> int:
     if plugin.get("patched_version"):
         print(f"Patched Version  : {plugin['patched_version']}")
     print(f"Script Path      : {plugin['script_path']}")
-    print(f"GitHub Raw URL   : {plugin['raw_url']}")
+    print(f"Source URL       : {plugin['raw_url']}")
     if plugin.get("sha256"):
         print(f"SHA-256          : {plugin['sha256']}")
     if readme_content:
@@ -528,14 +622,20 @@ def cmd_info(args: argparse.Namespace) -> int:
 
 
 def cmd_download(args: argparse.Namespace) -> int:
-    registry = load_registry(force_remote=args.remote, refresh_cache=args.refresh)
+    registry = load_registry(
+        force_remote=args.remote,
+        refresh_cache=args.refresh,
+        custom_source=args.source,
+    )
     try:
         plugin = resolve_single_plugin(registry, args.identifier)
+        local_root, is_remote_src = _extract_local_root(registry, args.source)
         dl_info = download_plugin_files(
             plugin,
             output_dir=Path(args.output),
             with_readme=args.with_readme,
-            force_remote=args.remote,
+            force_remote=args.remote or is_remote_src,
+            local_root=local_root,
         )
     except Exception as e:
         if args.json:
@@ -551,6 +651,7 @@ def cmd_download(args: argparse.Namespace) -> int:
         print(f"   Script File      : {dl_info['script_file']}")
         if dl_info.get("readme_file"):
             print(f"   README File      : {dl_info['readme_file']}")
+        print(f"   Source           : {dl_info['source']}")
         print(f"   SHA-256 Verified : {dl_info['sha256']} ({'OK' if dl_info['sha256_verified'] else 'UNVERIFIED'})")
         print(f"\nRun standalone:")
         print(f"   python3 {dl_info['script_file']} --target <target>")
@@ -558,7 +659,11 @@ def cmd_download(args: argparse.Namespace) -> int:
 
 
 def cmd_run(args: argparse.Namespace, extra_args: List[str]) -> int:
-    registry = load_registry(force_remote=args.remote, refresh_cache=args.refresh)
+    registry = load_registry(
+        force_remote=args.remote,
+        refresh_cache=args.refresh,
+        custom_source=args.source,
+    )
     try:
         plugin = resolve_single_plugin(registry, args.identifier)
     except ValueError as e:
@@ -568,14 +673,21 @@ def cmd_run(args: argparse.Namespace, extra_args: List[str]) -> int:
             print(f"[ERROR] {e}", file=sys.stderr)
         return 1
 
-    here = Path(__file__).resolve().parent
-    local_script = here / plugin["script_path"]
+    local_root, is_remote_src = _extract_local_root(registry, args.source)
+    base_dir = local_root if local_root is not None else Path(__file__).resolve().parent
+    local_script = base_dir / plugin["script_path"]
 
-    if not args.remote and local_script.is_file():
+    if not (args.remote or is_remote_src) and local_script.is_file():
         script_to_run = local_script
     else:
         cache_dir = Path(tempfile.gettempdir()) / "rtms_public_downloaded_plugins"
-        dl_info = download_plugin_files(plugin, output_dir=cache_dir, with_readme=False, force_remote=args.remote)
+        dl_info = download_plugin_files(
+            plugin,
+            output_dir=cache_dir,
+            with_readme=False,
+            force_remote=args.remote or is_remote_src,
+            local_root=local_root,
+        )
         script_to_run = Path(dl_info["script_file"])
 
     cmd = [sys.executable, str(script_to_run), "--target", args.target]
@@ -653,17 +765,21 @@ def build_arg_parser() -> argparse.ArgumentParser:
   python3 main.py search fortios --json
   python3 main.py search "command injection"
 
-  # 2. Show full technical advisory and README for a CVE or plugin
+  # 2. Query a custom local clone path, local HTTP server, or GitHub fork (--source / -s)
+  python3 main.py search CVE-2026-138165 --source /opt/rtms-public
+  python3 main.py search CVE-2026-138165 --source http://192.168.1.50:8080/rtms-public
+
+  # 3. Show full technical advisory and README for a CVE or plugin
   python3 main.py info CVE-2026-136716
   python3 main.py info drupal --remote
 
-  # 3. Download ONLY the needed audit script from GitHub (verifies SHA-256)
+  # 4. Download ONLY the needed audit script from GitHub or custom source (verifies SHA-256)
   python3 main.py download CVE-2026-138165 --output ./audits --with-readme
 
-  # 4. Fetch (if needed) and execute a passive version audit in one command
+  # 5. Fetch (if needed) and execute a passive version audit in one command
   python3 main.py run CVE-2026-138165 --target 192.168.0.1 --version 1.22 --json
 
-  # 5. Regenerate registry.json from local plugins/ directory
+  # 6. Regenerate registry.json from local plugins/ directory
   python3 main.py build-registry
 """
     parser = argparse.ArgumentParser(
@@ -671,24 +787,32 @@ def build_arg_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description=(
             "RTMS Public CLI — Search, inspect, download, and run passive CVE compliance audit plugins "
-            "locally or directly from GitHub without PostgreSQL."
+            "locally or directly from GitHub / custom HTTP mirror without PostgreSQL."
         ),
         epilog=epilog_text,
     )
     sub = parser.add_subparsers(dest="command", required=False)
 
+    source_help = (
+        "Optional custom repository source: local clone path (e.g. /opt/rtms-public), "
+        "local/intranet HTTP URL (e.g. http://192.168.1.50:8080), or GitHub repo slug (owner/repo). "
+        "Can also be set via RTMS_PUBLIC_SOURCE env var."
+    )
+
     # 1. search
     p_search = sub.add_parser("search", help="Search plugins by CVE ID, product name, or keyword")
     p_search.add_argument("query", nargs="?", default="", help="CVE ID (e.g. CVE-2026-136716), product, or keyword")
+    p_search.add_argument("--source", "-s", default=DEFAULT_SOURCE, help=source_help)
     p_search.add_argument("--json", action="store_true", help="Output machine-readable JSON (ideal for AI agents)")
-    p_search.add_argument("--remote", action="store_true", help="Force querying GitHub Raw instead of local files")
-    p_search.add_argument("--refresh", action="store_true", help="Bypass local temp cache when querying GitHub")
+    p_search.add_argument("--remote", action="store_true", help="Force querying remote source instead of local files")
+    p_search.add_argument("--refresh", action="store_true", help="Bypass local temp cache when querying remote source")
 
     # 2. info
     p_info = sub.add_parser("info", help="Display full details and README for a CVE or plugin")
     p_info.add_argument("identifier", help="CVE ID (e.g. CVE-2026-136716) or plugin name (e.g. drupal)")
+    p_info.add_argument("--source", "-s", default=DEFAULT_SOURCE, help=source_help)
     p_info.add_argument("--json", action="store_true", help="Output machine-readable JSON")
-    p_info.add_argument("--remote", action="store_true", help="Force fetching metadata and README from GitHub Raw")
+    p_info.add_argument("--remote", action="store_true", help="Force fetching metadata and README from remote source")
     p_info.add_argument("--refresh", action="store_true", help="Bypass local temp cache")
 
     # 3. download
@@ -696,8 +820,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p_dl.add_argument("identifier", help="CVE ID (e.g. CVE-2026-136716) or plugin name (e.g. drupal)")
     p_dl.add_argument("--output", "-o", default=".", help="Destination directory (default: current directory)")
     p_dl.add_argument("--with-readme", action="store_true", help="Also download the plugin's README.md")
+    p_dl.add_argument("--source", "-s", default=DEFAULT_SOURCE, help=source_help)
     p_dl.add_argument("--json", action="store_true", help="Output machine-readable JSON")
-    p_dl.add_argument("--remote", action="store_true", help="Force downloading from GitHub Raw")
+    p_dl.add_argument("--remote", action="store_true", help="Force downloading from remote source")
     p_dl.add_argument("--refresh", action="store_true", help="Bypass local temp cache")
 
     # 4. run
@@ -705,8 +830,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p_run.add_argument("identifier", help="CVE ID (e.g. CVE-2026-136716) or plugin name (e.g. drupal)")
     p_run.add_argument("--target", "-t", required=True, help="Target URL, hostname, or IP address")
     p_run.add_argument("--version", "-v", help="Optional override version/firmware string for passive check")
+    p_run.add_argument("--source", "-s", default=DEFAULT_SOURCE, help=source_help)
     p_run.add_argument("--json", action="store_true", help="Output machine-readable JSON")
-    p_run.add_argument("--remote", action="store_true", help="Force fetching script from GitHub Raw before running")
+    p_run.add_argument("--remote", action="store_true", help="Force fetching script from remote source before running")
     p_run.add_argument("--refresh", action="store_true", help="Bypass local temp cache")
 
     # 5. build-registry

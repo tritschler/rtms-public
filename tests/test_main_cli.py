@@ -43,3 +43,13 @@ def test_cli_main_search_and_run_json(capsys):
     assert rc_run == 0
     run_out = json.loads(capsys.readouterr().out)
     assert run_out["result"]["status"] == "Vulnerable"
+
+
+def test_cli_custom_source_option(capsys):
+    repo_dir = str(Path(__file__).resolve().parent.parent)
+    rc = cli_main(["search", "CVE-2026-138005", "--source", repo_dir, "--json"])
+    assert rc == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["count"] == 1
+    assert out["results"][0]["plugin_id"] == "trendnet_tew"
+
