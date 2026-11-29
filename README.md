@@ -183,6 +183,8 @@ Each plugin is developed to provide rapid, reliable, and strictly non-destructiv
 
 ```text
 rtms-public/
+├── main.py                                # Zero-DB standalone CLI & AI Agent query/download hub
+├── registry.json                          # Machine-readable index of all plugins, CVEs & SHA-256 hashes
 ├── LICENSE                                # MIT Open-Source License
 ├── README.md                              # Main overview & categorized plugin directory
 ├── CATALOG.md                             # Complete single-page master plugin catalog
@@ -195,23 +197,26 @@ rtms-public/
 │   ├── fortios/                           # Fortinet FortiOS compliance auditor
 │   ├── frankenphp/                        # FrankenPHP Application Server compliance auditor
 │   ├── openemr/                           # OpenEMR healthcare EHR compliance auditor (6 CVEs)
-│   ├── wordpress/                         # Dedicated WordPress & WooCommerce plugins hub (23 plugins)
+│   ├── wordpress/                         # Dedicated WordPress & WooCommerce plugins hub (51 plugins)
 │   │   ├── README.md                      # WordPress security plugins catalog
 │   │   └── wp_*/                          # Individual WordPress plugin auditors
-│   └── ...                                # 37 enterprise & infrastructure plugin directories
+│   └── ...                                # 112 enterprise & infrastructure plugin directories
 │
-└── tests/                                 # Automated unit test suite (334 tests)
+└── tests/                                 # Automated unit test suite
 ```
 
 ---
 
 ## 🚀 Quick Start (Standalone CLI & AI Agent Query Hub)
 
-You can query the entire vulnerability catalog, inspect affected versions, download individual audit scripts directly from GitHub, or execute passive compliance checks **without installing PostgreSQL or the full RTMS Suite** using `main.py` (100% Python standard library):
+You can query the entire vulnerability catalog, inspect affected versions, download individual audit scripts directly from GitHub (or a local clone / internal HTTP mirror), or execute passive compliance checks **without installing PostgreSQL or the full RTMS Suite** using `main.py` (100% Python standard library):
 
 ### 1. Querying & Downloading via `main.py` (Zero-Database / Agent-Friendly)
 
 ```bash
+# Display complete CLI help and usage examples
+python3 main.py --help
+
 # Search by CVE ID, product name, or keyword (add --json for AI Agents / CI pipelines)
 python3 main.py search CVE-2026-136716
 python3 main.py search fortios --json
@@ -219,14 +224,25 @@ python3 main.py search fortios --json
 # Display full vulnerability advisory, affected versions, and plugin README
 python3 main.py info CVE-2026-136716
 
-# Download ONLY the required audit script directly from GitHub (with SHA-256 verification)
+# Download ONLY the required audit script (with SHA-256 verification)
 python3 main.py download CVE-2026-136716 --output ./audits --with-readme
 
 # Fetch (if needed) and execute a passive audit in a single command
 python3 main.py run CVE-2026-138165 --target http://192.168.0.1 --version 1.22 --json
+
+# Use a custom repository source (--source / -s or RTMS_PUBLIC_SOURCE env var):
+# - Local git clone path:
+python3 main.py search CVE-2026-138165 --source /opt/rtms-public
+# - Air-gapped / intranet HTTP mirror (e.g. python3 -m http.server 8080):
+python3 main.py download CVE-2026-138165 --source http://192.168.1.50:8080/rtms-public
+# - Custom GitHub fork:
+python3 main.py search fortios --source my-org/rtms-public-fork
+
+# Regenerate registry.json after adding new plugins
+python3 main.py build-registry
 ```
 
-> 💡 **Single-File Remote Mode:** Even if you only download `main.py` on an isolated machine (`curl -sO https://raw.githubusercontent.com/tritschler/rtms-public/main/main.py`), it automatically queries `registry.json` from GitHub and downloads the requested plugin on demand (`--remote`).
+> 💡 **Single-File Remote Mode:** Even if you only download `main.py` on an isolated machine (`curl -sO https://raw.githubusercontent.com/tritschler/rtms-public/main/main.py`), it automatically queries `registry.json` from GitHub (or from your `--source` / `RTMS_PUBLIC_SOURCE` mirror) and downloads the requested plugin on demand (`--remote`).
 
 ### 2. Full Repository Clone
 
