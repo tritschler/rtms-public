@@ -647,14 +647,35 @@ def cmd_build_registry(args: argparse.Namespace) -> int:
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
+    epilog_text = """Examples:
+  # 1. Search by CVE ID, product name, or keyword (human or --json for AI Agents)
+  python3 main.py search CVE-2026-138165
+  python3 main.py search fortios --json
+  python3 main.py search "command injection"
+
+  # 2. Show full technical advisory and README for a CVE or plugin
+  python3 main.py info CVE-2026-136716
+  python3 main.py info drupal --remote
+
+  # 3. Download ONLY the needed audit script from GitHub (verifies SHA-256)
+  python3 main.py download CVE-2026-138165 --output ./audits --with-readme
+
+  # 4. Fetch (if needed) and execute a passive version audit in one command
+  python3 main.py run CVE-2026-138165 --target 192.168.0.1 --version 1.22 --json
+
+  # 5. Regenerate registry.json from local plugins/ directory
+  python3 main.py build-registry
+"""
     parser = argparse.ArgumentParser(
-        prog="rtms-public",
+        prog="python3 main.py",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
         description=(
             "RTMS Public CLI — Search, inspect, download, and run passive CVE compliance audit plugins "
             "locally or directly from GitHub without PostgreSQL."
         ),
+        epilog=epilog_text,
     )
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command", required=False)
 
     # 1. search
     p_search = sub.add_parser("search", help="Search plugins by CVE ID, product name, or keyword")
@@ -699,6 +720,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_arg_parser()
     args, extra = parser.parse_known_args(argv)
+
+    if not args.command:
+        parser.print_help()
+        return 0
 
     if args.command == "search":
         return cmd_search(args)
