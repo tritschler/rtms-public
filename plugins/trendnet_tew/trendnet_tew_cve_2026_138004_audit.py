@@ -2,6 +2,8 @@
 """
 RTMS Audit Plugin — TRENDnet TEW-751DR & TEW-733GR UPnP Firmware Compliance Audit
 Target CVEs:
+  - CVE-2026-138005 (CVSS 9.3, Critical): OS command injection in UPnP Event Handler endpoint of
+    TRENDnet TEW-751DR firmware 1.03B01.
   - CVE-2026-138004 (CVSS 9.3, Critical): OS command injection in UPnP IGD endpoint of
     TRENDnet TEW-751DR and TEW-733GR firmware 1.03B01.
   - CVE-2026-138003 (CVSS 9.0, Critical): Stack-based buffer overflow in UPnP/WFA endpoint of
@@ -27,7 +29,7 @@ except ImportError:
             self.options = options or {}
 
 
-TRENDNET_CVES: List[str] = ["CVE-2026-138004", "CVE-2026-138003"]
+TRENDNET_CVES: List[str] = ["CVE-2026-138005", "CVE-2026-138004", "CVE-2026-138003"]
 
 
 def parse_trendnet_firmware(text: str) -> Optional[Tuple[int, int, int]]:
@@ -51,10 +53,10 @@ class TrendnetTEWAuditPlugin(BasePlugin):
     name = "trendnet_tew_cve_2026_138004_audit"
     description = (
         "Passive firmware version check for TRENDnet TEW-751DR and TEW-733GR UPnP vulnerabilities "
-        "(CVE-2026-138004, CVE-2026-138003, CVSS 9.3)"
+        "(CVE-2026-138005, CVE-2026-138004, CVE-2026-138003, CVSS 9.3)"
     )
     author = "RTMS Security Team"
-    version = "1.0.0"
+    version = "1.1.0"
 
     def __init__(self, target: str = "", options: Optional[Dict] = None):
         self.target = target
@@ -63,11 +65,11 @@ class TrendnetTEWAuditPlugin(BasePlugin):
             "name": "trendnet_tew_cve_2026_138004_audit",
             "description": (
                 "Passive firmware version check for TRENDnet TEW-751DR and TEW-733GR UPnP vulnerabilities "
-                "(CVE-2026-138004, CVE-2026-138003, CVSS 9.3)"
+                "(CVE-2026-138005, CVE-2026-138004, CVE-2026-138003, CVSS 9.3)"
             ),
             "severity": "CRITICAL",
-            "cve": "CVE-2026-138004, CVE-2026-138003",
-            "version": "1.0.0",
+            "cve": "CVE-2026-138005, CVE-2026-138004, CVE-2026-138003",
+            "version": "1.1.0",
         }
 
     def check_requirements(self, target_ip: str = "", target_services: object = None) -> bool:
@@ -154,7 +156,7 @@ class TrendnetTEWAuditPlugin(BasePlugin):
                 "fixed_version": fixed,
                 "finding": (
                     f"TRENDnet TEW-751DR / TEW-733GR firmware {ver_display} is vulnerable to "
-                    f"CVE-2026-138004 and CVE-2026-138003 (<= 1.03B01)."
+                    f"CVE-2026-138005, CVE-2026-138004, and CVE-2026-138003 (<= 1.03B01)."
                 ),
                 "remediation": "Disable UPnP immediately and upgrade firmware or decommission affected EOL routers.",
                 "evidence": evidence,

@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-160-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-350%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-163-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-356%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -28,7 +28,10 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Fortinet FortiMail Heap Overflow RCE Compliance Audit** | **CVE-2026-126263** | `CRITICAL 9.8` | FortiMail `7.4.0`–`7.4.6`, `7.6.0`–`7.6.4`, `8.0.0`–`8.0.1` | [`plugins/fortimail/`](plugins/fortimail/) | `python plugins/fortimail/fortimail_cve_2026_126263_audit.py --target <target>` |
 | **Fortinet FortiAnalyzer Authorization Bypass Audit** | **CVE-2026-126229** | `CRITICAL 9.1` | FortiAnalyzer `7.2.0`–`7.2.12`, `7.4.0`–`7.4.11`, `7.6.0`–`7.6.7`, `8.0.0`–`8.0.1` | [`plugins/fortianalyzer/`](plugins/fortianalyzer/) | `python plugins/fortianalyzer/fortianalyzer_cve_2026_126229_audit.py --target <target>` |
 | **SEPPmail Secure E-Mail Gateway Pre-Auth SSTI & GINA Audit** | **CVE-2026-130637** / **CVE-2026-124843** | `CRITICAL 9.3` | SEPPmail Secure E-Mail Gateway `< 15.1.2` (3 CVEs) | [`plugins/seppmail/`](plugins/seppmail/) | `python plugins/seppmail/seppmail_cve_2026_130637_audit.py --target <target>` |
-| **TRENDnet TEW-751DR & TEW-733GR UPnP Firmware Compliance Audit** | **CVE-2026-138004** / **CVE-2026-138003** | `CRITICAL 9.3` | TRENDnet TEW-751DR & TEW-733GR `<= 1.03B01` (2 CVEs) | [`plugins/trendnet_tew/`](plugins/trendnet_tew/) | `python plugins/trendnet_tew/trendnet_tew_cve_2026_138004_audit.py --target <target>` |
+| **TRENDnet TEW-751DR & TEW-733GR UPnP Firmware Compliance Audit** | **CVE-2026-138005** / **CVE-2026-138004** / **CVE-2026-138003** | `CRITICAL 9.3` | TRENDnet TEW-751DR & TEW-733GR `<= 1.03B01` (3 CVEs) | [`plugins/trendnet_tew/`](plugins/trendnet_tew/) | `python plugins/trendnet_tew/trendnet_tew_cve_2026_138004_audit.py --target <target>` |
+| **D-Link DIR-629 DHCP Server Firmware Compliance Audit** | **CVE-2026-138199** | `CRITICAL 9.4` | D-Link DIR-629 `<= 1.03.B01` (`1.03.B01 CN`) | [`plugins/dlink_dir629/`](plugins/dlink_dir629/) | `python plugins/dlink_dir629/dlink_dir629_cve_2026_138199_audit.py --target <target>` |
+| **D-Link R15 Upload Handler Firmware Compliance Audit** | **CVE-2026-138165** | `CRITICAL 9.3` | D-Link R15 `<= 1.22` | [`plugins/dlink_r15/`](plugins/dlink_r15/) | `python plugins/dlink_r15/dlink_r15_cve_2026_138165_audit.py --target <target>` |
+| **Tenda AC10U Web UI & ATE Service Firmware Compliance Audit** | **CVE-2026-138091** / **CVE-2026-138090** / **CVE-2026-138082** | `CRITICAL 9.3` | Tenda AC10U `<= 15.03.06.48` (3 CVEs) | [`plugins/tenda_ac10u/`](plugins/tenda_ac10u/) | `python plugins/tenda_ac10u/tenda_ac10u_cve_2026_138091_audit.py --target <target>` |
 
 ---
 

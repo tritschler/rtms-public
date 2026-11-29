@@ -19,6 +19,7 @@ def test_is_trendnet_firmware_vulnerable():
 def test_trendnet_tew_run_audit():
     res_v = TrendnetTEWAuditPlugin("192.168.10.1", {"firmware_version": "1.03B01"}).run_audit()
     assert res_v["status"] == "Vulnerable"
+    assert "CVE-2026-138005" in res_v["cve"]
     assert "CVE-2026-138004" in res_v["cve"]
     assert "CVE-2026-138003" in res_v["cve"]
 
