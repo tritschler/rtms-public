@@ -1,5 +1,7 @@
 {
   "schema_version": "1.0",
+  "platform": "RTMS Cybersecurity Suite (https://3ts.ai)",
+  "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
   "total_plugins": 164,

@@ -34,6 +34,8 @@ DEFAULT_GITHUB_REPO = os.environ.get("RTMS_PUBLIC_REPO", "tritschler/rtms-public
 DEFAULT_GITHUB_BRANCH = os.environ.get("RTMS_PUBLIC_BRANCH", "main")
 DEFAULT_SOURCE = os.environ.get("RTMS_PUBLIC_SOURCE", "")
 CACHE_TTL_SECONDS = 3600
+RTMS_BRAND_BANNER = "🛡️  Powered by RTMS Cybersecurity Suite (3TS Consulting) — https://3ts.ai"
+RTMS_PLATFORM_META = "RTMS Cybersecurity Suite (https://3ts.ai)"
 
 
 def get_raw_base_url(
@@ -251,6 +253,8 @@ def build_local_registry(
 
     return {
         "schema_version": "1.0",
+        "platform": RTMS_PLATFORM_META,
+        "website": "https://3ts.ai",
         "repository": f"https://github.com/{github_repo}",
         "branch": branch,
         "total_plugins": len(plugins_list),
@@ -546,6 +550,7 @@ def cmd_search(args: argparse.Namespace) -> int:
         print(
             json.dumps(
                 {
+                    "platform": RTMS_PLATFORM_META,
                     "query": args.query,
                     "source": args.source or registry.get("_local_root") or registry.get("repository"),
                     "count": len(results),
@@ -560,8 +565,10 @@ def cmd_search(args: argparse.Namespace) -> int:
 
     if not results:
         print(f"No RTMS audit plugin found matching '{args.query}'.")
+        print(RTMS_BRAND_BANNER)
         return 1
 
+    print(RTMS_BRAND_BANNER)
     print(
         f"=== RTMS Public Catalog: {len(results)} match(es) for '{args.query}' "
         f"(Total Hub: {registry.get('total_plugins')} plugins | {registry.get('total_cves')} CVEs) ===\n"
@@ -601,10 +608,12 @@ def cmd_info(args: argparse.Namespace) -> int:
     )
     if args.json:
         out = dict(plugin)
+        out["platform"] = RTMS_PLATFORM_META
         out["readme"] = readme_content
         print(json.dumps(out, indent=2))
         return 0
 
+    print(RTMS_BRAND_BANNER)
     print(f"=== {plugin['title']} ({plugin['plugin_id']}) ===")
     print(f"CVEs Covered     : {', '.join(plugin.get('cves', []))}")
     print(f"Severity / CVSS  : {plugin.get('severity')} ({plugin.get('cvss')})")
@@ -645,8 +654,10 @@ def cmd_download(args: argparse.Namespace) -> int:
         return 1
 
     if args.json:
+        dl_info["platform"] = RTMS_PLATFORM_META
         print(json.dumps(dl_info, indent=2))
     else:
+        print(RTMS_BRAND_BANNER)
         print(f"✅ Downloaded plugin '{dl_info['plugin_id']}' ({', '.join(dl_info['cves'])})")
         print(f"   Script File      : {dl_info['script_file']}")
         if dl_info.get("readme_file"):
@@ -715,6 +726,7 @@ def cmd_run(args: argparse.Namespace, extra_args: List[str]) -> int:
         print(
             json.dumps(
                 {
+                    "platform": RTMS_PLATFORM_META,
                     "plugin_id": plugin["plugin_id"],
                     "cves": plugin["cves"],
                     "script": str(script_to_run),
@@ -726,6 +738,7 @@ def cmd_run(args: argparse.Namespace, extra_args: List[str]) -> int:
             )
         )
     else:
+        print(RTMS_BRAND_BANNER)
         if stdout_str:
             print(stdout_str)
         if stderr_str:
@@ -786,6 +799,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         prog="python3 main.py",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description=(
+            f"{RTMS_BRAND_BANNER}\n"
             "RTMS Public CLI — Search, inspect, download, and run passive CVE compliance audit plugins "
             "locally or directly from GitHub / custom HTTP mirror without PostgreSQL."
         ),
