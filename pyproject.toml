@@ -13,6 +13,9 @@ dependencies = [
     "cryptography>=41.0.0",
 ]
 
+[project.scripts]
+rtms-public = "main:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0.0",

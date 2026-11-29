@@ -205,11 +205,30 @@ rtms-public/
 
 ---
 
-## 🚀 Quick Start (Standalone CLI Mode)
+## 🚀 Quick Start (Standalone CLI & AI Agent Query Hub)
 
-All plugins in this repository can be run directly from any terminal without requiring an active RTMS server deployment:
+You can query the entire vulnerability catalog, inspect affected versions, download individual audit scripts directly from GitHub, or execute passive compliance checks **without installing PostgreSQL or the full RTMS Suite** using `main.py` (100% Python standard library):
 
-### 1. Installation
+### 1. Querying & Downloading via `main.py` (Zero-Database / Agent-Friendly)
+
+```bash
+# Search by CVE ID, product name, or keyword (add --json for AI Agents / CI pipelines)
+python3 main.py search CVE-2026-136716
+python3 main.py search fortios --json
+
+# Display full vulnerability advisory, affected versions, and plugin README
+python3 main.py info CVE-2026-136716
+
+# Download ONLY the required audit script directly from GitHub (with SHA-256 verification)
+python3 main.py download CVE-2026-136716 --output ./audits --with-readme
+
+# Fetch (if needed) and execute a passive audit in a single command
+python3 main.py run CVE-2026-138165 --target http://192.168.0.1 --version 1.22 --json
+```
+
+> 💡 **Single-File Remote Mode:** Even if you only download `main.py` on an isolated machine (`curl -sO https://raw.githubusercontent.com/tritschler/rtms-public/main/main.py`), it automatically queries `registry.json` from GitHub and downloads the requested plugin on demand (`--remote`).
+
+### 2. Full Repository Clone
 
 ```bash
 git clone https://github.com/tritschler/rtms-public.git
@@ -217,7 +236,7 @@ cd rtms-public
 pip install -r requirements.txt
 ```
 
-### 2. Running an Audit
+### 3. Running a Plugin Script Directly
 
 ```bash
 # Audit Citrix NetScaler Console / ADC & Gateway appliances
