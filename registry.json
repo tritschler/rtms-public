@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 164,
-  "total_cves": 357,
+  "total_plugins": 167,
+  "total_cves": 373,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -424,6 +424,26 @@
       "cli_usage": "python3 plugins/cyrus_sasl/cyrus_sasl_cve_2026_129483_audit.py --target <target>"
     },
     {
+      "plugin_id": "databasement",
+      "title": "David-Crty Databasement Toast Template Neutralization Compliance Audit",
+      "description": "Passive version check for David-Crty Databasement Toast template engine neutralization vulnerability (CVE-2026-138223, CVSS 10.0)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-138223"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "David-Crty Databasement <= 1.7.12 (< 1.7.13)",
+      "patched_version": "",
+      "plugin_dir": "plugins/databasement",
+      "script_path": "plugins/databasement/databasement_cve_2026_138223_audit.py",
+      "readme_path": "plugins/databasement/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/databasement/databasement_cve_2026_138223_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/databasement/README.md",
+      "sha256": "e27578290101d412caa8e0417b1773b12a0c8ff61f660e2d8f39dc7ae0ba1e10",
+      "cli_usage": "python3 plugins/databasement/databasement_cve_2026_138223_audit.py --target <target>"
+    },
+    {
       "plugin_id": "direk_smart_portal",
       "title": "Direk Tech Smart Portal AD Domain Admins Authorization Audit",
       "description": "Passive version check for Direk Tech Smart Portal missing authorization (CVE-2026-137706, CVSS 9.4)",
@@ -482,6 +502,39 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dlink_r15/README.md",
       "sha256": "37d3beba3ab666ce08a4b71492ffd9c9be2b80ba073f4399d38e32f7e23ffc0e",
       "cli_usage": "python3 plugins/dlink_r15/dlink_r15_cve_2026_138165_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "dlink_routers",
+      "title": "D-Link Multi-Model Routers (DI-8100 / R18 / R95 / DSL-2640B / DIR-X1860Z) Firmware Compliance Audit",
+      "description": "Passive firmware version check for D-Link DI-8100, R18, R95, DSL-2640B, and DIR-X1860Z routers (CVE-2026-138391 and 13 additional Critical CVEs, CVSS up to 10.0)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-138225",
+        "CVE-2026-138226",
+        "CVE-2026-138227",
+        "CVE-2026-138278",
+        "CVE-2026-138279",
+        "CVE-2026-138287",
+        "CVE-2026-138288",
+        "CVE-2026-138290",
+        "CVE-2026-138355",
+        "CVE-2026-138361",
+        "CVE-2026-138362",
+        "CVE-2026-138365",
+        "CVE-2026-138366",
+        "CVE-2026-138391"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "D-Link DI-8100 <= 16.07.26A1, R18 <= 1.20.B01, R95 <= 1.04B04Beta, DSL-2640B <= 3.0.6.0.41, DIR-X1860Z <= 1.0.7.260821.161908 (14 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/dlink_routers",
+      "script_path": "plugins/dlink_routers/dlink_routers_cve_2026_138391_audit.py",
+      "readme_path": "plugins/dlink_routers/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dlink_routers/dlink_routers_cve_2026_138391_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dlink_routers/README.md",
+      "sha256": "b9bcae9e0e59ce7b70b90539c890c56b1ee6570c1eb6329cccdc477ac0b6035c",
+      "cli_usage": "python3 plugins/dlink_routers/dlink_routers_cve_2026_138391_audit.py --target <target>"
     },
     {
       "plugin_id": "dokploy",
@@ -2310,6 +2363,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/typo3_cms/README.md",
       "sha256": "69e1038379c127d2f956c3829bfe2ad604a7f48564b628991a980fca0fac4779",
       "cli_usage": "python3 plugins/typo3_cms/typo3_cms_cve_2026_119623_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "umami",
+      "title": "Umami Reports API Filter SQL Injection Compliance Audit",
+      "description": "Passive version check for Umami Reports API filter SQL injection (CVE-2026-138445, CVSS 9.4)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-138445"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.4,
+      "affected_systems": "Umami <= 3.5.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/umami",
+      "script_path": "plugins/umami/umami_cve_2026_138445_audit.py",
+      "readme_path": "plugins/umami/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/umami/umami_cve_2026_138445_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/umami/README.md",
+      "sha256": "251afa06ad0d01569a4d8ab44d1b4bf3f3acb0396743e27296f128ae2e528148",
+      "cli_usage": "python3 plugins/umami/umami_cve_2026_138445_audit.py --target <target>"
     },
     {
       "plugin_id": "vmware_esxi",

@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-163-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-356%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-166-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-372%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -32,6 +32,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **D-Link DIR-629 DHCP Server Firmware Compliance Audit** | **CVE-2026-138199** | `CRITICAL 9.4` | D-Link DIR-629 `<= 1.03.B01` (`1.03.B01 CN`) | [`plugins/dlink_dir629/`](plugins/dlink_dir629/) | `python plugins/dlink_dir629/dlink_dir629_cve_2026_138199_audit.py --target <target>` |
 | **D-Link R15 Upload Handler Firmware Compliance Audit** | **CVE-2026-138165** | `CRITICAL 9.3` | D-Link R15 `<= 1.22` | [`plugins/dlink_r15/`](plugins/dlink_r15/) | `python plugins/dlink_r15/dlink_r15_cve_2026_138165_audit.py --target <target>` |
 | **Tenda AC10U Web UI & ATE Service Firmware Compliance Audit** | **CVE-2026-138091** / **CVE-2026-138090** / **CVE-2026-138082** | `CRITICAL 9.3` | Tenda AC10U `<= 15.03.06.48` (3 CVEs) | [`plugins/tenda_ac10u/`](plugins/tenda_ac10u/) | `python plugins/tenda_ac10u/tenda_ac10u_cve_2026_138091_audit.py --target <target>` |
+| **D-Link Multi-Model Routers (DI-8100 / R18 / R95 / DSL-2640B / DIR-X1860Z) Firmware Compliance Audit** | **CVE-2026-138391** / **CVE-2026-138366** / **CVE-2026-138355** | `CRITICAL 10.0` | D-Link DI-8100 `<= 16.07.26A1`, R18 `<= 1.20.B01`, R95 `<= 1.04B04Beta`, DSL-2640B `<= 3.0.6.0.41`, DIR-X1860Z `<= 1.0.7.260821.161908` (14 CVEs) | [`plugins/dlink_routers/`](plugins/dlink_routers/) | `python plugins/dlink_routers/dlink_routers_cve_2026_138391_audit.py --target <target>` |
 
 ---
 
@@ -101,6 +102,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **HKUDS `nanobot` TLS Certificate Validation Bypass Audit** | **CVE-2026-137463** | `CRITICAL 9.1` | HKUDS `nanobot` `0.1.4` to `< 0.4.1` | [`plugins/hkuds_nanobot/`](plugins/hkuds_nanobot/) | `python plugins/hkuds_nanobot/hkuds_nanobot_cve_2026_137463_audit.py --target <target>` |
 | **LaraDashboard Module Namespace Path Traversal Audit** | **CVE-2026-137544** | `CRITICAL 9.4` | LaraDashboard `< 1.5.0` | [`plugins/laradashboard/`](plugins/laradashboard/) | `python plugins/laradashboard/laradashboard_cve_2026_137544_audit.py --target <target>` |
 | **Google Cloud Managed Services Revision Compliance Audit** | **CVE-2026-106169** / **CVE-2026-85258** / **CVE-2026-110739** | `CRITICAL 9.4` | GCP Application Integration `< 2026-09-22`, Vertex AI `< 2026-04-13`, GKE Fleet `< 2026-09-25` (3 CVEs) | [`plugins/gcp_managed_services/`](plugins/gcp_managed_services/) | `python plugins/gcp_managed_services/gcp_managed_services_cve_2026_106169_audit.py --target <target>` |
+| **Umami Reports API Filter SQL Injection Compliance Audit** | **CVE-2026-138445** | `CRITICAL 9.4` | Umami `<= 3.5.0` | [`plugins/umami/`](plugins/umami/) | `python plugins/umami/umami_cve_2026_138445_audit.py --target <target>` |
+| **David-Crty Databasement Toast Template Neutralization Compliance Audit** | **CVE-2026-138223** | `CRITICAL 10.0` | David-Crty Databasement `<= 1.7.12` (`< 1.7.13`) | [`plugins/databasement/`](plugins/databasement/) | `python plugins/databasement/databasement_cve_2026_138223_audit.py --target <target>` |
 
 ---
 
