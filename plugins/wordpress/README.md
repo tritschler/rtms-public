@@ -64,3 +64,4 @@ All plugins in this folder perform strictly **passive, non-intrusive** HTTP/HTTP
 | **Hello Clever Gateway for WooCommerce SQL Injection Audit** | **CVE-2026-136113** | `CRITICAL 9.3` | Hello Clever Gateway for WooCommerce (`cleverpay-gateway`) `<= 1.8.4` | `1.8.5+` | [`wp_hello_clever_gateway/`](wp_hello_clever_gateway/) |
 | **Media Library Assistant Blind SQL Injection Audit** | **CVE-2026-135009** | `CRITICAL 9.3` | Media Library Assistant (`media-library-assistant`) `<= 3.43` | `3.44+` | [`wp_media_library_assistant/`](wp_media_library_assistant/) |
 | **Amelia Authentication Bypass by Spoofing Audit** | **CVE-2026-135930** | `CRITICAL 9.1` | Amelia (`ameliabooking`) `<= 2.4.14` | `2.4.15+` | [`wp_amelia/`](wp_amelia/) |
+| **WP Remote Users Sync Privilege Escalation Audit** | **CVE-2026-124997** | `CRITICAL 9.8` | WP Remote Users Sync (`wp-remote-users-sync`) `<= 2.3.0` | `2.3.1+` | [`wp_remote_users_sync/`](wp_remote_users_sync/) |

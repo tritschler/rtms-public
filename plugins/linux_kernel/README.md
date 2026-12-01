@@ -1,0 +1,28 @@
+# Linux Kernel — 15-CVE Critical Compliance Audit
+
+## Overview
+Passive compliance plugin verifying whether a **Linux kernel** version is affected by the **15 Critical CVEs** (`CVSS 9.1–9.8`) published in the November 30, 2026 NVD advisory batch across `dlm`, `blk-mq`, `rnbd-srv`, `nvme-rdma`, `nvmet`, `nvmet-rdma`, `rds`, `ceph`/`libceph`, `nilfs2`, and `netfilter/nf_conntrack`.
+
+## Covered CVEs & Affected Ranges
+| CVE | CVSS | Subsystem | Introduced Version | Patched Baselines |
+| :--- | :---: | :--- | :--- | :--- |
+| `CVE-2026-139768` | 9.8 | `dlm` | `< 6.12.119` / `< 6.18.65` / `< 7.3.6` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-139281` | 9.1 | `netfilter/nf_conntrack` | `2.6.15+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-139121` | 9.8 | `blk-mq` | `5.13+` (& backports `4.14.233+`) | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-139120` | 9.8 | `blk-mq` | `4.6+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-139115` | 9.8 | `block/rnbd-srv` | `5.8+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-139113` | 9.8 | `rnbd-srv` | `5.8+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-139112` | 9.8 | `rnbd-srv` | `5.8+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-138871` | 9.1 | `nilfs2` | `2.6.30+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-138816` | 9.8 | `nvme-rdma` | `4.15+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-100100` | 9.8 | `nvmet` | `6.16+` | `6.18.65+`, `7.3.6+` |
+| `CVE-2026-100051` | 9.8 | `rds` | `4.10+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-99895` | 9.1 | `libceph` | `4.13+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-99894` | 9.8 | `libceph` | `4.13+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-99891` | 9.1 | `ceph` | `2.6.34+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+| `CVE-2026-99858` | 9.8 | `nvmet-rdma` | `4.19+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
+
+## Usage
+```bash
+python3 plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target srv01.example.local --version 6.12.118-generic
+```

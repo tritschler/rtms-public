@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-166-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-372%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-172-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-395%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -49,6 +49,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Oracle Access Manager (OAM) SSO Engine Compliance Audit** | **CVE-2026-91510** | `CRITICAL 10.0` | Oracle Access Manager `12.2.1.4.0`, `14.1.2.1.0` | [`plugins/oracle_access_manager/`](plugins/oracle_access_manager/) | `python plugins/oracle_access_manager/oracle_access_manager_cve_2026_91510_audit.py --target <target>` |
 | **Direk Tech Smart Portal AD Domain Admins Authorization Audit** | **CVE-2026-137706** | `CRITICAL 9.4` | Direk Tech Smart Portal `< 2026.12.0` | [`plugins/direk_smart_portal/`](plugins/direk_smart_portal/) | `python plugins/direk_smart_portal/direk_smart_portal_cve_2026_137706_audit.py --target <target>` |
 | **Mendix OIDC Provider JWT Integrity Validation Bypass Audit** | **CVE-2026-124981** | `CRITICAL 9.4` | Mendix OIDC Provider `< V4.3.0` (Mendix 9), `< V6.0.0` (Mendix 10/11) | [`plugins/mendix_oidc/`](plugins/mendix_oidc/) | `python plugins/mendix_oidc/mendix_oidc_cve_2026_124981_audit.py --target <target>` |
+| **FreeIPA & 389 Directory Server Multi-CVE Compliance Audit** | **CVE-2026-108122** / **CVE-2026-115422** / **CVE-2026-90958** / **CVE-2026-107934** | `CRITICAL 9.8` | FreeIPA `< 4.13.0` (RHEL 6–10), 389 Directory Server `< 3.2.0`, RHDS 11–13 (4 CVEs) | [`plugins/freeipa_389ds/`](plugins/freeipa_389ds/) | `python plugins/freeipa_389ds/freeipa_389ds_cve_2026_108122_audit.py --target <target>` |
 
 ---
 
@@ -104,6 +105,10 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Google Cloud Managed Services Revision Compliance Audit** | **CVE-2026-106169** / **CVE-2026-85258** / **CVE-2026-110739** | `CRITICAL 9.4` | GCP Application Integration `< 2026-09-22`, Vertex AI `< 2026-04-13`, GKE Fleet `< 2026-09-25` (3 CVEs) | [`plugins/gcp_managed_services/`](plugins/gcp_managed_services/) | `python plugins/gcp_managed_services/gcp_managed_services_cve_2026_106169_audit.py --target <target>` |
 | **Umami Reports API Filter SQL Injection Compliance Audit** | **CVE-2026-138445** | `CRITICAL 9.4` | Umami `<= 3.5.0` | [`plugins/umami/`](plugins/umami/) | `python plugins/umami/umami_cve_2026_138445_audit.py --target <target>` |
 | **David-Crty Databasement Toast Template Neutralization Compliance Audit** | **CVE-2026-138223** | `CRITICAL 10.0` | David-Crty Databasement `<= 1.7.12` (`< 1.7.13`) | [`plugins/databasement/`](plugins/databasement/) | `python plugins/databasement/databasement_cve_2026_138223_audit.py --target <target>` |
+| **Red Hat OpenShift (`openshift-apiserver`) Authorization Compliance Audit** | **CVE-2026-140094** | `CRITICAL 9.9` | Red Hat OpenShift Container Platform `4.x` (`< 4.21.0`) & `5.0.0` | [`plugins/redhat_openshift/`](plugins/redhat_openshift/) | `python plugins/redhat_openshift/redhat_openshift_cve_2026_140094_audit.py --target <target>` |
+| **Linux Kernel 15-CVE Critical Compliance Audit** | **CVE-2026-139768** / **CVE-2026-139121** / **CVE-2026-100100** | `CRITICAL 9.8` | Linux Kernel `< 6.12.119`, `< 6.18.65`, `< 7.3.6` across dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (15 CVEs) | [`plugins/linux_kernel/`](plugins/linux_kernel/) | `python plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target <target>` |
+| **Jupyter MCP Server Management Middleware Compliance Audit** | **CVE-2026-137189** | `CRITICAL 9.3` | Datalayer Jupyter MCP Server `< 2.1.3` | [`plugins/jupyter_mcp_server/`](plugins/jupyter_mcp_server/) | `python plugins/jupyter_mcp_server/jupyter_mcp_server_cve_2026_137189_audit.py --target <target>` |
+| **Vite & `vite-plus` Dev Server Virtual Module Escaping Audit** | **CVE-2026-140097** | `CRITICAL 9.1` | Vite `4.0.0`–`< 6.4.6`, `7.0.0`–`< 7.3.8`, `8.0.0`–`< 8.1.7`, `8.2.0`–`< 8.2.5`, `8.3.0`–`< 8.3.7` & `vite-plus < 1.5.1` | [`plugins/vite/`](plugins/vite/) | `python plugins/vite/vite_cve_2026_140097_audit.py --target <target>` |
 
 ---
 
@@ -154,8 +159,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 
 ---
 
-## 🌐 5. WordPress & WooCommerce Ecosystem (51 Plugins)
+## 🌐 5. WordPress & WooCommerce Ecosystem (52 Plugins)
 
-All 51 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
+All 52 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
 
 👉 **[Open the WordPress & WooCommerce Security Plugins Catalog (`plugins/wordpress/README.md`)](plugins/wordpress/README.md)**

@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 167,
-  "total_cves": 373,
+  "total_plugins": 173,
+  "total_cves": 396,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -855,6 +855,29 @@
       "cli_usage": "python3 plugins/frappe/frappe_cve_2026_137550_audit.py --target <target>"
     },
     {
+      "plugin_id": "freeipa_389ds",
+      "title": "FreeIPA & 389 Directory Server Multi-CVE Compliance Audit",
+      "description": "Passive version check for FreeIPA and 389 Directory Server critical flaws (CVE-2026-108122, CVE-2026-115422, CVE-2026-90958, CVE-2026-107934, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-107934",
+        "CVE-2026-108122",
+        "CVE-2026-115422",
+        "CVE-2026-90958"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "FreeIPA < 4.13.0 (RHEL 6–10), 389 Directory Server < 3.2.0, RHDS 11–13 (4 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/freeipa_389ds",
+      "script_path": "plugins/freeipa_389ds/freeipa_389ds_cve_2026_108122_audit.py",
+      "readme_path": "plugins/freeipa_389ds/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/freeipa_389ds/freeipa_389ds_cve_2026_108122_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/freeipa_389ds/README.md",
+      "sha256": "22430369f22e559556f36135cb0be4cf591d29f7fe168f37942742951bdf4182",
+      "cli_usage": "python3 plugins/freeipa_389ds/freeipa_389ds_cve_2026_108122_audit.py --target <target>"
+    },
+    {
       "plugin_id": "freeswitch",
       "title": "FreeSWITCH SIP & WebRTC Stack Version Audit",
       "description": "Audit SIP/HTTP endpoints for FreeSWITCH CVE-2026-116779.",
@@ -1175,6 +1198,26 @@
       "cli_usage": "python3 plugins/joomla/joomla_cve_2026_129393_audit.py --target <target>"
     },
     {
+      "plugin_id": "jupyter_mcp_server",
+      "title": "Jupyter MCP Server Management Middleware Compliance Audit",
+      "description": "Passive version check for Jupyter MCP Server management middleware access control flaw (CVE-2026-137189, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-137189"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Datalayer Jupyter MCP Server < 2.1.3",
+      "patched_version": "",
+      "plugin_dir": "plugins/jupyter_mcp_server",
+      "script_path": "plugins/jupyter_mcp_server/jupyter_mcp_server_cve_2026_137189_audit.py",
+      "readme_path": "plugins/jupyter_mcp_server/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/jupyter_mcp_server/jupyter_mcp_server_cve_2026_137189_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/jupyter_mcp_server/README.md",
+      "sha256": "5ba4cac9a2735bfa2f73e52af8a943d6d73c78757329755708deb07849ef7f72",
+      "cli_usage": "python3 plugins/jupyter_mcp_server/jupyter_mcp_server_cve_2026_137189_audit.py --target <target>"
+    },
+    {
       "plugin_id": "keycloak",
       "title": "Keycloak SAML HTTP-Redirect Signature Audit",
       "description": "Audit HTTP/HTTPS endpoints for Keycloak CVE-2026-117691.",
@@ -1233,6 +1276,40 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/laradashboard/README.md",
       "sha256": "5b3465bcc95393414c4c5d46b3d799bc5eb77eae52daef6f45ee8b08ca28e780",
       "cli_usage": "python3 plugins/laradashboard/laradashboard_cve_2026_137544_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "linux_kernel",
+      "title": "Linux Kernel 15-CVE Critical Compliance Audit",
+      "description": "Passive kernel version check for 15 Linux kernel critical CVEs across dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph/libceph, rds, nilfs2, and netfilter (CVE-2026-139768, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-100051",
+        "CVE-2026-100100",
+        "CVE-2026-138816",
+        "CVE-2026-138871",
+        "CVE-2026-139112",
+        "CVE-2026-139113",
+        "CVE-2026-139115",
+        "CVE-2026-139120",
+        "CVE-2026-139121",
+        "CVE-2026-139281",
+        "CVE-2026-139768",
+        "CVE-2026-99858",
+        "CVE-2026-99891",
+        "CVE-2026-99894",
+        "CVE-2026-99895"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Linux Kernel < 6.12.119, < 6.18.65, < 7.3.6 across dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (15 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/linux_kernel",
+      "script_path": "plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py",
+      "readme_path": "plugins/linux_kernel/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/linux_kernel/README.md",
+      "sha256": "90b9b8b7cbcef456b1d3060d75fef241739f3c0e7a14e932203c7fcf5844a010",
+      "cli_usage": "python3 plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target <target>"
     },
     {
       "plugin_id": "llama_cpp",
@@ -1993,6 +2070,26 @@
       "cli_usage": "python3 plugins/realvnc_server/realvnc_server_cve_2026_137738_audit.py --target <target>"
     },
     {
+      "plugin_id": "redhat_openshift",
+      "title": "Red Hat OpenShift (openshift-apiserver) Authorization Compliance Audit",
+      "description": "Passive version check for Red Hat OpenShift openshift-apiserver authorization flaw (CVE-2026-140094, CVSS 9.9)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-140094"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "Red Hat OpenShift Container Platform 4.x (< 4.21.0) & 5.0.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/redhat_openshift",
+      "script_path": "plugins/redhat_openshift/redhat_openshift_cve_2026_140094_audit.py",
+      "readme_path": "plugins/redhat_openshift/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/redhat_openshift/redhat_openshift_cve_2026_140094_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/redhat_openshift/README.md",
+      "sha256": "4b1ebbec35fc19c63b81f58b55ca85b5ba74c6dac13717aff6f9b591fbbc48e4",
+      "cli_usage": "python3 plugins/redhat_openshift/redhat_openshift_cve_2026_140094_audit.py --target <target>"
+    },
+    {
       "plugin_id": "redhat_quay",
       "title": "Red Hat Quay Version Compliance Audit",
       "description": "Passive version compliance check for Red Hat Quay (CVE-2026-110697 / CVE-2026-123710).",
@@ -2383,6 +2480,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/umami/README.md",
       "sha256": "251afa06ad0d01569a4d8ab44d1b4bf3f3acb0396743e27296f128ae2e528148",
       "cli_usage": "python3 plugins/umami/umami_cve_2026_138445_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "vite",
+      "title": "Vite & vite-plus Dev Server Virtual Module Escaping Audit",
+      "description": "Passive version check for Vite and vite-plus dev server virtual module escaping flaw (CVE-2026-140097, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-140097"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "Vite 4.0.0–< 6.4.6, 7.0.0–< 7.3.8, 8.0.0–< 8.1.7, 8.2.0–< 8.2.5, 8.3.0–< 8.3.7 & vite-plus < 1.5.1",
+      "patched_version": "",
+      "plugin_dir": "plugins/vite",
+      "script_path": "plugins/vite/vite_cve_2026_140097_audit.py",
+      "readme_path": "plugins/vite/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/vite/vite_cve_2026_140097_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/vite/README.md",
+      "sha256": "025ee376907d276e51687ab761ebdbd37526630bc579e9bb101f152c384dd72c",
+      "cli_usage": "python3 plugins/vite/vite_cve_2026_140097_audit.py --target <target>"
     },
     {
       "plugin_id": "vmware_esxi",
@@ -3312,6 +3429,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_registration_form_woocommerce/README.md",
       "sha256": "60bc511d11e80e989a456dd59894347c30b145dc44f0e22c90bc3f5b016315b4",
       "cli_usage": "python3 plugins/wordpress/wp_registration_form_woocommerce/wp_registration_form_woocommerce_cve_2026_119075_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wp_remote_users_sync",
+      "title": "WP Remote Users Sync Privilege Escalation Audit",
+      "description": "Passive version check for WordPress WP Remote Users Sync privilege escalation (CVE-2026-124997, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-124997"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "WP Remote Users Sync (wp-remote-users-sync) <= 2.3.0",
+      "patched_version": "2.3.1+",
+      "plugin_dir": "plugins/wordpress/wp_remote_users_sync",
+      "script_path": "plugins/wordpress/wp_remote_users_sync/wp_remote_users_sync_cve_2026_124997_audit.py",
+      "readme_path": "plugins/wordpress/wp_remote_users_sync/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_remote_users_sync/wp_remote_users_sync_cve_2026_124997_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_remote_users_sync/README.md",
+      "sha256": "d34a7b7acdfe8d3d8a90cadcd79b411d88f8962fb2d36910b6b774446bbc4917",
+      "cli_usage": "python3 plugins/wordpress/wp_remote_users_sync/wp_remote_users_sync_cve_2026_124997_audit.py --target <target>"
     },
     {
       "plugin_id": "wp_revertix",
