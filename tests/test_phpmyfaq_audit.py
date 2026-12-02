@@ -13,9 +13,10 @@ from plugins.phpmyfaq.phpmyfaq_cve_2026_130369_audit import (
 def test_plugin_metadata():
     plugin = PhpMyFAQAuditPlugin()
     assert "CVE-2026-130369" in plugin.info["cve"]
+    assert "CVE-2026-140385" in plugin.info["cve"]
     assert plugin.info["severity"] == "CRITICAL"
     assert "phpMyFAQ" in plugin.info["name"]
-    assert plugin.info["version"] == "1.0.0"
+    assert plugin.info["version"] == "1.1.0"
 
 
 def test_version_parsing():
@@ -29,10 +30,18 @@ def test_version_vulnerability_logic():
     vuln_4110, reason_4110 = is_phpmyfaq_version_vulnerable(4, 1, 10)
     assert vuln_4110 is True
     assert "CVE-2026-130369" in reason_4110
+    assert "CVE-2026-140385" in reason_4110
+
+    vuln_417, reason_417 = is_phpmyfaq_version_vulnerable(4, 1, 7)
+    assert vuln_417 is True
+    assert "CVE-2026-140385" in reason_417
+    assert "CVE-2026-130371" in reason_417
+    assert "CVE-2026-130369" not in reason_417
 
     vuln_405, reason_405 = is_phpmyfaq_version_vulnerable(4, 0, 5)
     assert vuln_405 is True
     assert "CVE-2026-130371" in reason_405
+    assert "CVE-2026-140385" not in reason_405
 
     vuln_rc1, _ = is_phpmyfaq_version_vulnerable(4, 2, 0, "RC.1", "4.2.0-RC.1")
     assert vuln_rc1 is True

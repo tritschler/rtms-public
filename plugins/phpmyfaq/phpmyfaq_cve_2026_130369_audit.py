@@ -10,6 +10,9 @@ phpMyFAQ instances to check patch compliance against:
   - CVE-2026-130371 (CVSS v4.0: 9.2 Critical, affected: < 4.1.12 and
     4.2.0-alpha - < 4.2.0-RC.2): Authentication bypass in the web installer
     during 3.x upgrade workflows.
+  - CVE-2026-140385 (CVSS v4.0: 9.1 Critical, affected: 4.1.7 - < 4.1.12):
+    WebAuthn authentication bypass due to insufficient challenge binding
+    validation.
 
 Fixed in: phpMyFAQ 4.1.12+ and 4.2.0-RC.2+ (4.2.0+).
 
@@ -100,17 +103,20 @@ def is_phpmyfaq_version_vulnerable(
 ) -> Tuple[bool, str]:
     """
     Evaluates whether a phpMyFAQ version is affected by:
-      - CVE-2026-130371 (< 4.1.12 or 4.2.0-alpha before 4.2.0-RC.2)
-      - CVE-2026-130369 (4.1.9 before 4.1.12 or 4.2.0-alpha before 4.2.0-RC.2)
+      - CVE-2026-130371 (< 4.1.12 or 4.2.0-alpha before 4.2.0-RC.2, CVSS 9.2)
+      - CVE-2026-130369 (4.1.9 before 4.1.12 or 4.2.0-alpha before 4.2.0-RC.2, CVSS 9.2)
+      - CVE-2026-140385 (4.1.7 before 4.1.12, CVSS 9.1)
     """
     ver_str = raw_str or (f"{major}.{minor}.{patch}-{prerelease}" if prerelease else f"{major}.{minor}.{patch}")
     ver_tuple = (major, minor, patch)
 
     if ver_tuple < (4, 1, 12):
-        if (major, minor) == (4, 1) and patch >= 9:
-            cves = "CVE-2026-130369 and CVE-2026-130371"
-        else:
-            cves = "CVE-2026-130371"
+        matched = ["CVE-2026-130371"]
+        if (4, 1, 7) <= ver_tuple < (4, 1, 12):
+            matched.append("CVE-2026-140385")
+        if (4, 1, 9) <= ver_tuple < (4, 1, 12):
+            matched.insert(0, "CVE-2026-130369")
+        cves = ", ".join(matched)
         return True, (
             f"phpMyFAQ {ver_str} is affected by {cves} "
             f"(affected: < 4.1.12; requires upgrade to phpMyFAQ >= 4.1.12)."
@@ -123,27 +129,28 @@ def is_phpmyfaq_version_vulnerable(
         )
 
     return False, (
-        f"phpMyFAQ {ver_str} is patched against CVE-2026-130369 and CVE-2026-130371 "
+        f"phpMyFAQ {ver_str} is patched against CVE-2026-130369, CVE-2026-130371, and CVE-2026-140385 "
         f"(running >= 4.1.12 / >= 4.2.0-RC.2)."
     )
 
 
 class PhpMyFAQAuditPlugin(BasePlugin):
     """
-    RTMS Security Plugin: phpMyFAQ Version Compliance Audit (CVE-2026-130369 / CVE-2026-130371).
+    RTMS Security Plugin: phpMyFAQ Version Compliance Audit
+    (CVE-2026-130369 / CVE-2026-130371 / CVE-2026-140385).
     """
 
     def __init__(self):
         super().__init__()
         self.info = {
-            "name": "phpMyFAQ Version Compliance Audit (CVE-2026-130369 / CVE-2026-130371)",
+            "name": "phpMyFAQ Version Compliance Audit (CVE-2026-130369 / CVE-2026-130371 / CVE-2026-140385)",
             "description": (
                 "Passive version compliance check for phpMyFAQ < 4.1.12 and 4.2.0-alpha < 4.2.0-RC.2 "
-                "(CVE-2026-130369 / CVE-2026-130371 — CVSS 9.2)."
+                "(CVE-2026-130369, CVE-2026-130371, CVE-2026-140385 — CVSS 9.2)."
             ),
             "severity": "CRITICAL",
-            "cve": "CVE-2026-130369",
-            "version": "1.0.0",
+            "cve": "CVE-2026-130369, CVE-2026-130371, CVE-2026-140385",
+            "version": "1.1.0",
         }
         self.target_ports = DEFAULT_WEB_PORTS.copy()
         self.ssl_ports = sorted(list(SSL_PORTS))
@@ -320,7 +327,7 @@ class PhpMyFAQAuditPlugin(BasePlugin):
         if vulnerable_findings:
             proof = (
                 f"Outdated phpMyFAQ version detected on {target_ip} "
-                f"(CVE-2026-130369 / CVE-2026-130371).\n"
+                f"(CVE-2026-130369 / CVE-2026-130371 / CVE-2026-140385).\n"
                 + "\n".join(vulnerable_findings)
             )
             details = (
@@ -330,7 +337,9 @@ class PhpMyFAQAuditPlugin(BasePlugin):
                 f"- CVE-2026-130369 (CVSS 9.2): Authorization bypass in multisite deployments via shared PHP "
                 f"session store in phpMyFAQ 4.1.9 before 4.1.12 and 4.2.0-alpha before 4.2.0-RC.2.\n"
                 f"- CVE-2026-130371 (CVSS 9.2): Authentication bypass in the web installer during 3.x upgrade "
-                f"workflows in phpMyFAQ before 4.1.12 and 4.2.0-alpha before 4.2.0-RC.2.\n\n"
+                f"workflows in phpMyFAQ before 4.1.12 and 4.2.0-alpha before 4.2.0-RC.2.\n"
+                f"- CVE-2026-140385 (CVSS 9.1): WebAuthn authentication bypass due to insufficient challenge "
+                f"binding validation in phpMyFAQ 4.1.7 before 4.1.12.\n\n"
                 f"Affected Endpoints:\n" + "\n".join(vulnerable_findings) + "\n\n"
                 f"Remediation:\n"
                 f"1. Upgrade phpMyFAQ 4.1.x (or earlier) to version 4.1.12 or later.\n"
@@ -366,9 +375,11 @@ if __name__ == "__main__":
     import sys
 
     parser = argparse.ArgumentParser(
-        description="Passive version compliance check for phpMyFAQ (CVE-2026-130369 / CVE-2026-130371)."
+        description="Passive version compliance check for phpMyFAQ (CVE-2026-130369 / CVE-2026-130371 / CVE-2026-140385)."
     )
-    parser.add_argument("target", help="Target hostname or IP address")
+    parser.add_argument("target_pos", nargs="?", help="Target hostname or IP address")
+    parser.add_argument("--target", dest="target_opt", help="Target hostname or IP address")
+    parser.add_argument("--version", dest="override_version", help="Override detected phpMyFAQ version string (e.g. 4.1.8)")
     parser.add_argument(
         "-p",
         "--ports",
@@ -380,23 +391,37 @@ if __name__ == "__main__":
     parser.add_argument("--timeout", type=float, default=4.0, help="Connection timeout in seconds (default: 4.0)")
 
     args = parser.parse_args()
+    target = args.target_opt or args.target_pos
+    if not target:
+        parser.error("A target hostname or IP address is required (positional or --target).")
 
     plugin = PhpMyFAQAuditPlugin()
-    if not plugin.check_requirements(args.target, args.ports):
+    if args.override_version:
+        parsed = parse_phpmyfaq_version(f"phpMyFAQ {args.override_version}")
+        if not parsed:
+            print(plugin.format_result("Inconclusive", proof=args.override_version, details=f"Unrecognized phpMyFAQ version format: '{args.override_version}'."))
+            sys.exit(0)
+        major, minor, patch, pre, ver_str = parsed
+        is_vuln, reason = is_phpmyfaq_version_vulnerable(major, minor, patch, pre, ver_str)
+        status = "Vulnerable" if is_vuln else "OK"
+        print(plugin.format_result(status, proof=f"phpMyFAQ {ver_str} (supplied version)", details=reason))
+        sys.exit(0)
+
+    if not plugin.check_requirements(target, args.ports):
         print(f"[-] No target ports selected among: {args.ports}")
         sys.exit(0)
 
-    res = plugin.run_audit(args.target, args.ports)
+    res = plugin.run_audit(target, args.ports)
     status = res.get("status", "Unknown")
 
     if status == "Vulnerable":
-        print(f"[VULNERABLE] {args.target} runs a phpMyFAQ version affected by CVE-2026-130369 / CVE-2026-130371.\n")
+        print(f"[VULNERABLE] {target} runs a phpMyFAQ version affected by CVE-2026-130369 / CVE-2026-130371 / CVE-2026-140385.\n")
         print(res.get("details", ""))
         sys.exit(1)
     elif status == "Warning":
-        print(f"[WARNING] {args.target} exposes phpMyFAQ services requiring version verification.\n")
+        print(f"[WARNING] {target} exposes phpMyFAQ services requiring version verification.\n")
         print(res.get("details", ""))
         sys.exit(0)
     else:
-        print(f"[OK] {args.target}: {res.get('details', '')}")
+        print(f"[OK] {target}: {res.get('details', '')}")
         sys.exit(0)

@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-172-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-395%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-177-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-411%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -50,6 +50,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Direk Tech Smart Portal AD Domain Admins Authorization Audit** | **CVE-2026-137706** | `CRITICAL 9.4` | Direk Tech Smart Portal `< 2026.12.0` | [`plugins/direk_smart_portal/`](plugins/direk_smart_portal/) | `python plugins/direk_smart_portal/direk_smart_portal_cve_2026_137706_audit.py --target <target>` |
 | **Mendix OIDC Provider JWT Integrity Validation Bypass Audit** | **CVE-2026-124981** | `CRITICAL 9.4` | Mendix OIDC Provider `< V4.3.0` (Mendix 9), `< V6.0.0` (Mendix 10/11) | [`plugins/mendix_oidc/`](plugins/mendix_oidc/) | `python plugins/mendix_oidc/mendix_oidc_cve_2026_124981_audit.py --target <target>` |
 | **FreeIPA & 389 Directory Server Multi-CVE Compliance Audit** | **CVE-2026-108122** / **CVE-2026-115422** / **CVE-2026-90958** / **CVE-2026-107934** | `CRITICAL 9.8` | FreeIPA `< 4.13.0` (RHEL 6–10), 389 Directory Server `< 3.2.0`, RHDS 11–13 (4 CVEs) | [`plugins/freeipa_389ds/`](plugins/freeipa_389ds/) | `python plugins/freeipa_389ds/freeipa_389ds_cve_2026_108122_audit.py --target <target>` |
+| **ZITADEL IAM Login V2 Auth & OIDC/SAML Session Audit** | **CVE-2026-140409** / **CVE-2026-140412** | `CRITICAL 9.1` | ZITADEL `4.0.0` to `< 4.20.3` (2 CVEs) | [`plugins/zitadel/`](plugins/zitadel/) | `python plugins/zitadel/zitadel_cve_2026_140409_audit.py --target <target>` |
 
 ---
 
@@ -109,6 +110,9 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Linux Kernel 15-CVE Critical Compliance Audit** | **CVE-2026-139768** / **CVE-2026-139121** / **CVE-2026-100100** | `CRITICAL 9.8` | Linux Kernel `< 6.12.119`, `< 6.18.65`, `< 7.3.6` across dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (15 CVEs) | [`plugins/linux_kernel/`](plugins/linux_kernel/) | `python plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target <target>` |
 | **Jupyter MCP Server Management Middleware Compliance Audit** | **CVE-2026-137189** | `CRITICAL 9.3` | Datalayer Jupyter MCP Server `< 2.1.3` | [`plugins/jupyter_mcp_server/`](plugins/jupyter_mcp_server/) | `python plugins/jupyter_mcp_server/jupyter_mcp_server_cve_2026_137189_audit.py --target <target>` |
 | **Vite & `vite-plus` Dev Server Virtual Module Escaping Audit** | **CVE-2026-140097** | `CRITICAL 9.1` | Vite `4.0.0`–`< 6.4.6`, `7.0.0`–`< 7.3.8`, `8.0.0`–`< 8.1.7`, `8.2.0`–`< 8.2.5`, `8.3.0`–`< 8.3.7` & `vite-plus < 1.5.1` | [`plugins/vite/`](plugins/vite/) | `python plugins/vite/vite_cve_2026_140097_audit.py --target <target>` |
+| **Google Gemini CLI & `run-gemini-cli` GitHub Action Workflow Audit** | **CVE-2026-85259** | `CRITICAL 10.0` | Google Gemini CLI & `run-gemini-cli` GitHub Action `< 2026-05-12` | [`plugins/google_gemini_cli/`](plugins/google_gemini_cli/) | `python plugins/google_gemini_cli/google_gemini_cli_cve_2026_85259_audit.py --target <target>` |
+| **Android 17 QPR2 8-CVE Security Patch Level Compliance Audit** | **CVE-2026-58983** / **CVE-2026-58982** / **CVE-2026-49929** / **CVE-2026-59024** | `CRITICAL 9.8` | Android `17-qpr2` / Security Patch Level `< 2026-12-05` (8 CVEs) | [`plugins/android/`](plugins/android/) | `python plugins/android/android_cve_2026_58983_audit.py --target <target>` |
+| **ARTEX Auth Rate-Limiting & First-Run Setup Bypass Audit** | **CVE-2026-140365** / **CVE-2026-140422** | `CRITICAL 9.2` | ARTEX `0.4.0` to `< 0.5.1` (`< 0.5.0` for CVE-2026-140422) (2 CVEs) | [`plugins/artex/`](plugins/artex/) | `python plugins/artex/artex_cve_2026_140365_audit.py --target <target>` |
 
 ---
 
@@ -132,9 +136,9 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **FreeSWITCH SIP & WebRTC Stack Version Audit** | **CVE-2026-116779** | `CRITICAL 9.8` | FreeSWITCH `< 1.11.3` | [`plugins/freeswitch/`](plugins/freeswitch/) | `python plugins/freeswitch/freeswitch_cve_2026_116779_audit.py <target>` |
 | **NoMachine nxwebrunner Web Service Audit** | **CVE-2026-114549** | `CRITICAL 9.8` | NoMachine `nxwebrunner` `<= 9.7.3` | [`plugins/nomachine/`](plugins/nomachine/) | `python plugins/nomachine/nomachine_cve_2026_114549_audit.py <target>` |
 | **OpenCTI Platform Version Compliance Audit** | **CVE-2026-104840** | `CRITICAL 9.2` | OpenCTI `< 7.260428.0` | [`plugins/opencti/`](plugins/opencti/) | `python plugins/opencti/opencti_cve_2026_104840_audit.py <target>` |
-| **phpMyFAQ Version Compliance Audit** | **CVE-2026-130369** / **CVE-2026-130371** | `CRITICAL 9.2` | phpMyFAQ `< 4.1.12`, `4.2.0-alpha`–`< 4.2.0-RC.2` | [`plugins/phpmyfaq/`](plugins/phpmyfaq/) | `python plugins/phpmyfaq/phpmyfaq_cve_2026_130369_audit.py <target>` |
+| **phpMyFAQ Version Compliance Audit** | **CVE-2026-130369** / **CVE-2026-130371** / **CVE-2026-140385** | `CRITICAL 9.2` | phpMyFAQ `< 4.1.12`, `4.2.0-alpha`–`< 4.2.0-RC.2` (3 CVEs) | [`plugins/phpmyfaq/`](plugins/phpmyfaq/) | `python plugins/phpmyfaq/phpmyfaq_cve_2026_130369_audit.py <target>` |
 | **Poste.io Mail Server DMARC RCE Compliance Audit** | **CVE-2026-127027** | `CRITICAL 9.2` | Poste.io Mail Server `< 2.5.22` (`<= 2.5.21`) | [`plugins/poste_io/`](plugins/poste_io/) | `python plugins/poste_io/poste_io_cve_2026_127027_audit.py <target>` |
-| **Joomla! CMS Multi-CVE Version Compliance Audit** | **CVE-2026-129393** / **CVE-2026-123214** | `CRITICAL 9.4` | Joomla! CMS `1.6.0`–`5.4.10` (`< 5.4.11`), `6.0.0`–`6.2.0` (`< 6.2.1`) (4 CVEs) | [`plugins/joomla/`](plugins/joomla/) | `python plugins/joomla/joomla_cve_2026_129393_audit.py <target>` |
+| **Joomla! CMS Multi-CVE Version Compliance Audit** | **CVE-2026-133347** / **CVE-2026-129393** / **CVE-2026-123214** | `CRITICAL 9.4` | Joomla! CMS `1.5.0`–`5.4.11` (`< 5.4.12`), `6.0.0`–`6.2.1` (`< 6.2.2`) (5 CVEs) | [`plugins/joomla/`](plugins/joomla/) | `python plugins/joomla/joomla_cve_2026_129393_audit.py <target>` |
 | **MediaWiki & Extensions Multi-CVE Compliance Audit** | **CVE-2026-132726** / **CVE-2026-132669** | `CRITICAL 9.3` | MediaWiki `1.43 < 1.43.12`, `1.45 < 1.45.7`, `1.46 < 1.46.3`, `1.47.0` (4 CVEs) | [`plugins/mediawiki/`](plugins/mediawiki/) | `python plugins/mediawiki/mediawiki_cve_2026_132726_audit.py <target>` |
 | **Adobe Experience Manager (AEM) Forms & Core RCE Audit** | **CVE-2026-132877** / **CVE-2026-123266** | `CRITICAL 9.9` | Adobe Experience Manager `6.5 <= 6.5.26.0` (2 CVEs) | [`plugins/adobe_aem/`](plugins/adobe_aem/) | `python plugins/adobe_aem/adobe_aem_cve_2026_132877_audit.py --target <target>` |
 | **Adobe Campaign Classic Multi-CVE RCE & SQLi Audit** | **CVE-2026-125675** / **CVE-2026-123987** | `CRITICAL 9.9` | Adobe Campaign Classic `<= 7.4.4 build 9403`, `7.4.5 <= build 9420` (11 CVEs) | [`plugins/adobe_campaign/`](plugins/adobe_campaign/) | `python plugins/adobe_campaign/adobe_campaign_cve_2026_125675_audit.py --target <target>` |
@@ -156,6 +160,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Drupal Core Access Control & Forceful Browsing Audit** | **CVE-2026-136716** / **CVE-2026-132165** | `CRITICAL 9.8` | Drupal Core `<= 10.6.23`, `11.0.0`–`11.3.23`, `11.4.0`–`11.4.14` (2 CVEs) | [`plugins/drupal/`](plugins/drupal/) | `python plugins/drupal/drupal_cve_2026_136716_audit.py --target <target>` |
 | **MONEO ERP WebSocket JSON-RPC Session Bypass Audit** | **CVE-2026-59103** | `CRITICAL 9.3` | MONEO ERP `< 2026.11.28` | [`plugins/moneo_erp/`](plugins/moneo_erp/) | `python plugins/moneo_erp/moneo_erp_cve_2026_59103_audit.py --target <target>` |
 | **POSTAL 2 Workshop Mod Sandbox Escape Build Audit** | **CVE-2026-138154** | `CRITICAL 9.3` | POSTAL 2 `< build 26810491` | [`plugins/postal2/`](plugins/postal2/) | `python plugins/postal2/postal2_cve_2026_138154_audit.py --target <target>` |
+| **Ghost CMS Brute-Force Protection Bypass Compliance Audit** | **CVE-2026-140406** | `CRITICAL 9.2` | Ghost `1.0.0-alpha.8` to `< 6.76.0` | [`plugins/ghost/`](plugins/ghost/) | `python plugins/ghost/ghost_cve_2026_140406_audit.py --target <target>` |
 
 ---
 

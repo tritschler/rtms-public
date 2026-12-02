@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 173,
-  "total_cves": 396,
+  "total_plugins": 178,
+  "total_cves": 412,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -78,6 +78,33 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/adobe_campaign/README.md",
       "sha256": "4d1c8cc33a52839ffc91aac1c1957063c64d28ee228245004192f238ea574452",
       "cli_usage": "python3 plugins/adobe_campaign/adobe_campaign_cve_2026_125675_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "android",
+      "title": "Android 17 QPR2 8-CVE Security Patch Level Compliance Audit",
+      "description": "Android 17-qpr2 8-CVE Passive Security Patch Compliance Audit",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-49929",
+        "CVE-2026-58831",
+        "CVE-2026-58888",
+        "CVE-2026-58896",
+        "CVE-2026-58897",
+        "CVE-2026-58982",
+        "CVE-2026-58983",
+        "CVE-2026-59024"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Android 17-qpr2 / Security Patch Level < 2026-12-05 (8 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/android",
+      "script_path": "plugins/android/android_cve_2026_58983_audit.py",
+      "readme_path": "plugins/android/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/android/android_cve_2026_58983_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/android/README.md",
+      "sha256": "0e5875f47578a82dc1792df96623f4f223e31b072a00a2fa37478469f92841fc",
+      "cli_usage": "python3 plugins/android/android_cve_2026_58983_audit.py --target <target>"
     },
     {
       "plugin_id": "apache_ofbiz",
@@ -190,6 +217,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/arize_phoenix/README.md",
       "sha256": "a55ed5e8eb09e2f75760bccc5f42dbb0ed9da3df32eab6d7a8b6c3a6e86ae448",
       "cli_usage": "python3 plugins/arize_phoenix/arize_phoenix_cve_2026_53998_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "artex",
+      "title": "ARTEX Auth Rate-Limiting & First-Run Setup Bypass Audit",
+      "description": "Passive version compliance check for ARTEX authentication rate-limiting and first-run setup bypass flaws (CVE-2026-140365, CVE-2026-140422, CVSS 9.2)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-140365",
+        "CVE-2026-140422"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "ARTEX 0.4.0 to < 0.5.1 (< 0.5.0 for CVE-2026-140422) (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/artex",
+      "script_path": "plugins/artex/artex_cve_2026_140365_audit.py",
+      "readme_path": "plugins/artex/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/artex/artex_cve_2026_140365_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/artex/README.md",
+      "sha256": "fb67aad07f3803426cf66b41bd0067bd002cbdc3a9ce51bd0c2e72e1640d12e9",
+      "cli_usage": "python3 plugins/artex/artex_cve_2026_140365_audit.py --target <target>"
     },
     {
       "plugin_id": "azul_payara",
@@ -922,6 +970,26 @@
       "cli_usage": "python3 plugins/gcp_managed_services/gcp_managed_services_cve_2026_106169_audit.py --target <target>"
     },
     {
+      "plugin_id": "ghost",
+      "title": "Ghost CMS Brute-Force Protection Bypass Compliance Audit",
+      "description": "Passive version compliance check for Ghost CMS brute-force protection bypass (CVE-2026-140406, CVSS 9.2)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-140406"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "Ghost 1.0.0-alpha.8 to < 6.76.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/ghost",
+      "script_path": "plugins/ghost/ghost_cve_2026_140406_audit.py",
+      "readme_path": "plugins/ghost/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/ghost/ghost_cve_2026_140406_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/ghost/README.md",
+      "sha256": "3764d5ac30175b87a42d5fd1c18f4fc0558286a5363d319cd0becde7b985c0d6",
+      "cli_usage": "python3 plugins/ghost/ghost_cve_2026_140406_audit.py --target <target>"
+    },
+    {
       "plugin_id": "gitlab",
       "title": "GitLab CE/EE Version Compliance Audit",
       "description": "Passive version compliance check for GitLab CE/EE (CVE-2026-110264 & CVE-2026-85706).",
@@ -999,6 +1067,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/google_chrome/README.md",
       "sha256": "13ea6e893f909b23597c62725cc209a90199ff4c1dd1e5105dc34ee8290ad2a6",
       "cli_usage": "python3 plugins/google_chrome/google_chrome_cve_2026_126885_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "google_gemini_cli",
+      "title": "Google Gemini CLI & run-gemini-cli GitHub Action Workflow Audit",
+      "description": "Passive revision-date and GitHub Actions workflow compliance audit for Google Gemini CLI and run-gemini-cli GitHub Action (CVE-2026-85259, CVSS 10.0)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-85259"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "Google Gemini CLI & run-gemini-cli GitHub Action < 2026-05-12",
+      "patched_version": "",
+      "plugin_dir": "plugins/google_gemini_cli",
+      "script_path": "plugins/google_gemini_cli/google_gemini_cli_cve_2026_85259_audit.py",
+      "readme_path": "plugins/google_gemini_cli/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/google_gemini_cli/google_gemini_cli_cve_2026_85259_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/google_gemini_cli/README.md",
+      "sha256": "f47d149dc5232746c3c21f67ad1ac310c411d5d014fc41cc1bc2f1f01afd1306",
+      "cli_usage": "python3 plugins/google_gemini_cli/google_gemini_cli_cve_2026_85259_audit.py --target <target>"
     },
     {
       "plugin_id": "hkuds_nanobot",
@@ -1177,24 +1265,25 @@
     {
       "plugin_id": "joomla",
       "title": "Joomla! CMS Multi-CVE Version Compliance Audit",
-      "description": "Passive version compliance check for Joomla! CMS (CVE-2026-129393, CVE-2026-123214, CVE-2026-126045, CVE-2026-127297).",
+      "description": "Passive version compliance check for Joomla! CMS (CVE-2026-133347, CVE-2026-129393, CVE-2026-123214, CVE-2026-126045, CVE-2026-127297).",
       "domain": "enterprise",
       "cves": [
         "CVE-2026-123214",
         "CVE-2026-126045",
         "CVE-2026-127297",
-        "CVE-2026-129393"
+        "CVE-2026-129393",
+        "CVE-2026-133347"
       ],
       "severity": "CRITICAL",
       "cvss": 9.4,
-      "affected_systems": "Joomla! CMS 1.6.0–5.4.10 (< 5.4.11), 6.0.0–6.2.0 (< 6.2.1) (4 CVEs)",
+      "affected_systems": "Joomla! CMS 1.5.0–5.4.11 (< 5.4.12), 6.0.0–6.2.1 (< 6.2.2) (5 CVEs)",
       "patched_version": "",
       "plugin_dir": "plugins/joomla",
       "script_path": "plugins/joomla/joomla_cve_2026_129393_audit.py",
       "readme_path": "plugins/joomla/README.md",
       "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/joomla/joomla_cve_2026_129393_audit.py",
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/joomla/README.md",
-      "sha256": "0d6db09e35e301ae6ec88f85351eec8a87d008bf6e2cebdbb2ff92392297d980",
+      "sha256": "d5f8d30ffec9abc0033278939f4acae68626cbd5f4d405d8caa8b27203d3df6a",
       "cli_usage": "python3 plugins/joomla/joomla_cve_2026_129393_audit.py --target <target>"
     },
     {
@@ -1908,22 +1997,23 @@
     {
       "plugin_id": "phpmyfaq",
       "title": "phpMyFAQ Version Compliance Audit",
-      "description": "Passive version compliance check for phpMyFAQ (CVE-2026-130369 / CVE-2026-130371).",
+      "description": "Passive version compliance check for phpMyFAQ (CVE-2026-130369 / CVE-2026-130371 / CVE-2026-140385).",
       "domain": "enterprise",
       "cves": [
         "CVE-2026-130369",
-        "CVE-2026-130371"
+        "CVE-2026-130371",
+        "CVE-2026-140385"
       ],
       "severity": "CRITICAL",
       "cvss": 9.2,
-      "affected_systems": "phpMyFAQ < 4.1.12, 4.2.0-alpha–< 4.2.0-RC.2",
+      "affected_systems": "phpMyFAQ < 4.1.12, 4.2.0-alpha–< 4.2.0-RC.2 (3 CVEs)",
       "patched_version": "",
       "plugin_dir": "plugins/phpmyfaq",
       "script_path": "plugins/phpmyfaq/phpmyfaq_cve_2026_130369_audit.py",
       "readme_path": "plugins/phpmyfaq/README.md",
       "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/phpmyfaq/phpmyfaq_cve_2026_130369_audit.py",
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/phpmyfaq/README.md",
-      "sha256": "5cc8a47ff8ccdfdfa2dceece9bb9b93a002eb84b80bd56ffd63bb4e37cc85c79",
+      "sha256": "2f77fc8fe26f3eea8273b7d8079fcc976dbdd32df605616e7edbe77ae551c315",
       "cli_usage": "python3 plugins/phpmyfaq/phpmyfaq_cve_2026_130369_audit.py --target <target>"
     },
     {
@@ -3689,6 +3779,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xen_orchestra/README.md",
       "sha256": "a374bafd2c91c25b67862f8032bb4c22850c5c3314b8c81e353e7cb5d3460341",
       "cli_usage": "python3 plugins/xen_orchestra/xen_orchestra_cve_2026_133469_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "zitadel",
+      "title": "ZITADEL IAM Login V2 Auth & OIDC/SAML Session Audit",
+      "description": "Passive version compliance check for ZITADEL Login V2 authentication and OIDC/SAML session flaws (CVE-2026-140409, CVE-2026-140412, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-140409",
+        "CVE-2026-140412"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "ZITADEL 4.0.0 to < 4.20.3 (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/zitadel",
+      "script_path": "plugins/zitadel/zitadel_cve_2026_140409_audit.py",
+      "readme_path": "plugins/zitadel/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/zitadel/zitadel_cve_2026_140409_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/zitadel/README.md",
+      "sha256": "c0ec7277ed5bd08971a5cf9a18d232da0af64d3fdf5b8f44e7178be8cce589df",
+      "cli_usage": "python3 plugins/zitadel/zitadel_cve_2026_140409_audit.py --target <target>"
     }
   ]
 }

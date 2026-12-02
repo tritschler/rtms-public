@@ -5,7 +5,10 @@ Standalone Defensive Version Compliance Tool & External Plugin for RTMS Suite.
 Performs passive, read-only HTTP/HTTPS version verification for Joomla! CMS
 deployments via public XML manifests (/administrator/manifests/files/joomla.xml,
 /language/en-GB/langmetadata.xml, /language/en-GB/en-GB.xml) and generator metadata
-against the November 2026 Joomla! Core Security Advisories (4 Critical CVEs):
+against the November & December 2026 Joomla! Core Security Advisories (5 Critical CVEs):
+  - CVE-2026-133347 (CVSS v4.0: 9.4 Critical):
+    Joomla! Core 1.5.0–5.4.11 and 6.0.0–6.2.1 — PHP object injection vector in file
+    cache guard header handling.
   - CVE-2026-129393 (CVSS v4.0: 9.4 Critical):
     Joomla! Core 4.0.0–5.4.10 and 6.0.0–6.2.0 — Inadequate escaping of media custom
     field parameters in generated form XML.
@@ -18,8 +21,8 @@ against the November 2026 Joomla! Core Security Advisories (4 Critical CVEs):
     Joomla! Core 3.6.0–5.4.10 and 6.0.0–6.2.0 — Race condition in formatted text logger.
 
 Affected Versions:
-  - Joomla! CMS 1.6.0 through 5.4.10 (Fixed in 5.4.11+)
-  - Joomla! CMS 6.0.0 through 6.2.0 (Fixed in 6.2.1+)
+  - Joomla! CMS 1.5.0 through 5.4.11 (Fixed in 5.4.12+)
+  - Joomla! CMS 6.0.0 through 6.2.1 (Fixed in 6.2.2+)
 
 License: MIT
 SPDX-License-Identifier: MIT
@@ -103,6 +106,7 @@ def parse_joomla_version(text: str) -> Optional[Tuple[int, int, int, str]]:
 def is_joomla_version_vulnerable(major: int, minor: int, patch: int) -> Tuple[bool, str]:
     """
     Evaluates whether a Joomla! CMS version tuple (major, minor, patch) is affected by:
+      - CVE-2026-133347 (1.5.0–5.4.11, 6.0.0–6.2.1, CVSS 9.4)
       - CVE-2026-129393 (4.0.0–5.4.10, 6.0.0–6.2.0, CVSS 9.4)
       - CVE-2026-123214 (4.0.0–5.4.10, 6.0.0–6.2.0, CVSS 9.2)
       - CVE-2026-126045 (1.6.0–5.4.10, 6.0.0–6.2.0, CVSS 9.2)
@@ -113,63 +117,81 @@ def is_joomla_version_vulnerable(major: int, minor: int, patch: int) -> Tuple[bo
 
     if (4, 0, 0) <= ver <= (5, 4, 10):
         return True, (
-            f"Joomla! CMS {ver_str} is in the affected 4.0.0–5.4.10 range (< 5.4.11) and is vulnerable to "
-            f"CVE-2026-129393 (CVSS 9.4), CVE-2026-123214 (CVSS 9.2), CVE-2026-126045 (CVSS 9.2), "
-            f"and CVE-2026-127297 (CVSS 9.2)."
+            f"Joomla! CMS {ver_str} is in the affected 4.0.0–5.4.10 range (< 5.4.12) and is vulnerable to "
+            f"CVE-2026-133347 (CVSS 9.4), CVE-2026-129393 (CVSS 9.4), CVE-2026-123214 (CVSS 9.2), "
+            f"CVE-2026-126045 (CVSS 9.2), and CVE-2026-127297 (CVSS 9.2)."
+        )
+
+    if ver == (5, 4, 11):
+        return True, (
+            f"Joomla! CMS {ver_str} is in the affected 1.5.0–5.4.11 range (< 5.4.12) and is vulnerable to "
+            f"CVE-2026-133347 (CVSS 9.4, file cache guard PHP object injection)."
         )
 
     if (6, 0, 0) <= ver <= (6, 2, 0):
         return True, (
-            f"Joomla! CMS {ver_str} is in the affected 6.0.0–6.2.0 range (< 6.2.1) and is vulnerable to "
-            f"CVE-2026-129393 (CVSS 9.4), CVE-2026-123214 (CVSS 9.2), CVE-2026-126045 (CVSS 9.2), "
-            f"and CVE-2026-127297 (CVSS 9.2)."
+            f"Joomla! CMS {ver_str} is in the affected 6.0.0–6.2.0 range (< 6.2.2) and is vulnerable to "
+            f"CVE-2026-133347 (CVSS 9.4), CVE-2026-129393 (CVSS 9.4), CVE-2026-123214 (CVSS 9.2), "
+            f"CVE-2026-126045 (CVSS 9.2), and CVE-2026-127297 (CVSS 9.2)."
+        )
+
+    if ver == (6, 2, 1):
+        return True, (
+            f"Joomla! CMS {ver_str} is in the affected 6.0.0–6.2.1 range (< 6.2.2) and is vulnerable to "
+            f"CVE-2026-133347 (CVSS 9.4, file cache guard PHP object injection)."
         )
 
     if (3, 6, 0) <= ver < (4, 0, 0):
         return True, (
-            f"Joomla! CMS {ver_str} is in the affected 3.6.0–3.x range (< 5.4.11) and is vulnerable to "
-            f"CVE-2026-126045 (CVSS 9.2) and CVE-2026-127297 (CVSS 9.2)."
+            f"Joomla! CMS {ver_str} is in the affected 3.6.0–3.x range (< 5.4.12) and is vulnerable to "
+            f"CVE-2026-133347 (CVSS 9.4), CVE-2026-126045 (CVSS 9.2), and CVE-2026-127297 (CVSS 9.2)."
         )
 
     if (1, 6, 0) <= ver < (3, 6, 0):
         return True, (
-            f"Joomla! CMS {ver_str} is in the affected 1.6.0–3.5.x range (< 5.4.11) and is vulnerable to "
-            f"CVE-2026-126045 (CVSS 9.2)."
+            f"Joomla! CMS {ver_str} is in the affected 1.6.0–3.5.x range (< 5.4.12) and is vulnerable to "
+            f"CVE-2026-133347 (CVSS 9.4) and CVE-2026-126045 (CVSS 9.2)."
         )
 
-    if (5, 4, 11) <= ver < (6, 0, 0):
+    if (1, 5, 0) <= ver < (1, 6, 0):
+        return True, (
+            f"Joomla! CMS {ver_str} is in the affected 1.5.x range (< 5.4.12) and is vulnerable to "
+            f"CVE-2026-133347 (CVSS 9.4)."
+        )
+
+    if (5, 4, 12) <= ver < (6, 0, 0):
         return False, (
-            f"Joomla! CMS {ver_str} is patched (>= 5.4.11) against CVE-2026-129393, CVE-2026-123214, "
-            f"CVE-2026-126045, and CVE-2026-127297."
+            f"Joomla! CMS {ver_str} is patched (>= 5.4.12) against CVE-2026-133347, CVE-2026-129393, "
+            f"CVE-2026-123214, CVE-2026-126045, and CVE-2026-127297."
         )
 
-    if ver >= (6, 2, 1):
+    if ver >= (6, 2, 2):
         return False, (
-            f"Joomla! CMS {ver_str} is patched (>= 6.2.1) against CVE-2026-129393, CVE-2026-123214, "
-            f"CVE-2026-126045, and CVE-2026-127297."
+            f"Joomla! CMS {ver_str} is patched (>= 6.2.2) against CVE-2026-133347, CVE-2026-129393, "
+            f"CVE-2026-123214, CVE-2026-126045, and CVE-2026-127297."
         )
 
-    return False, f"Joomla! CMS {ver_str} is outside the affected ranges for CVE-2026-129393..CVE-2026-127297."
+    return False, f"Joomla! CMS {ver_str} is outside the affected ranges for CVE-2026-133347 / CVE-2026-129393..CVE-2026-127297."
 
 
 class JoomlaAuditPlugin(BasePlugin):
     """
     RTMS Security Plugin: Joomla! CMS Multi-CVE Version Compliance Audit
-    (CVE-2026-129393, CVE-2026-123214, CVE-2026-126045, CVE-2026-127297).
+    (CVE-2026-133347, CVE-2026-129393, CVE-2026-123214, CVE-2026-126045, CVE-2026-127297).
     """
 
     def __init__(self):
         super().__init__()
         self.info = {
-            "name": "Joomla! CMS Multi-CVE Version Compliance Audit (CVE-2026-129393 / CVE-2026-123214)",
+            "name": "Joomla! CMS Multi-CVE Version Compliance Audit (CVE-2026-133347 / CVE-2026-129393)",
             "description": (
-                "Passive version compliance check for Joomla! CMS instances (1.6.0–5.4.10 and 6.0.0–6.2.0) "
-                "against CVE-2026-129393 (CVSS 9.4), CVE-2026-123214 (CVSS 9.2), CVE-2026-126045 (CVSS 9.2), "
-                "and CVE-2026-127297 (CVSS 9.2)."
+                "Passive version compliance check for Joomla! CMS instances (1.5.0–5.4.11 and 6.0.0–6.2.1) "
+                "against CVE-2026-133347 (CVSS 9.4), CVE-2026-129393 (CVSS 9.4), CVE-2026-123214 (CVSS 9.2), "
+                "CVE-2026-126045 (CVSS 9.2), and CVE-2026-127297 (CVSS 9.2)."
             ),
             "severity": "CRITICAL",
-            "cve": "CVE-2026-129393",
-            "version": "1.0.0",
+            "cve": "CVE-2026-133347, CVE-2026-129393, CVE-2026-123214, CVE-2026-126045, CVE-2026-127297",
+            "version": "1.1.0",
         }
         self.target_ports = DEFAULT_JOOMLA_PORTS.copy()
         self.ssl_ports = sorted(list(SSL_PORTS))
@@ -314,20 +336,21 @@ class JoomlaAuditPlugin(BasePlugin):
 
         if vulnerable_findings:
             proof = (
-                f"CVE-2026-129393 / CVE-2026-123214 / CVE-2026-126045 / CVE-2026-127297 affected Joomla! CMS version detected on {target_ip}.\n"
+                f"CVE-2026-133347 / CVE-2026-129393 / CVE-2026-123214 / CVE-2026-126045 / CVE-2026-127297 affected Joomla! CMS version detected on {target_ip}.\n"
                 + "\n".join(vulnerable_findings)
             )
             details = (
-                f"CRITICAL COMPLIANCE FINDING (CVE-2026-129393, CVE-2026-123214, CVE-2026-126045, CVE-2026-127297 - CVSS 9.4):\n"
+                f"CRITICAL COMPLIANCE FINDING (CVE-2026-133347, CVE-2026-129393, CVE-2026-123214, CVE-2026-126045, CVE-2026-127297 - CVSS 9.4):\n"
                 f"The target host {target_ip} runs an unpatched Joomla! CMS instance.\n\n"
                 f"Advisory Summary:\n"
+                f"- CVE-2026-133347 (1.5.0–5.4.11, 6.0.0–6.2.1, CVSS 9.4): PHP object injection vector in file cache guard handling.\n"
                 f"- CVE-2026-129393 (4.0.0–5.4.10, 6.0.0–6.2.0, CVSS 9.4): Inadequate escaping of media custom field parameters.\n"
                 f"- CVE-2026-123214 (4.0.0–5.4.10, 6.0.0–6.2.0, CVSS 9.2): Missing authentication in web installer.\n"
                 f"- CVE-2026-126045 (1.6.0–5.4.10, 6.0.0–6.2.0, CVSS 9.2): Local file inclusion via language parameter.\n"
                 f"- CVE-2026-127297 (3.6.0–5.4.10, 6.0.0–6.2.0, CVSS 9.2): Race condition in formatted text logger.\n\n"
                 f"Affected Endpoints:\n" + "\n".join(vulnerable_findings) + "\n\n"
                 f"Remediation:\n"
-                f"1. Upgrade Joomla! 5.x/4.x deployments to >= 5.4.11 and Joomla! 6.x deployments to >= 6.2.1.\n"
+                f"1. Upgrade Joomla! 5.x/4.x deployments to >= 5.4.12 and Joomla! 6.x deployments to >= 6.2.2.\n"
                 f"2. Ensure the /installation directory is removed after deployment and restrict public access to XML manifest paths."
             )
             return self.format_result("Vulnerable", proof=proof, details=details)
@@ -335,7 +358,7 @@ class JoomlaAuditPlugin(BasePlugin):
         if safe_findings:
             proof = f"Audited ports: {ports_to_scan}\n" + "\n".join(safe_findings)
             details = (
-                f"Safe: Joomla! CMS instance on {target_ip} meets the minimum patched release (>= 5.4.11 / >= 6.2.1):\n"
+                f"Safe: Joomla! CMS instance on {target_ip} meets the minimum patched release (>= 5.4.12 / >= 6.2.2):\n"
                 + "\n".join(safe_findings)
             )
             return self.format_result("OK", proof=proof, details=details)
@@ -352,9 +375,11 @@ if __name__ == "__main__":
     import sys
 
     parser = argparse.ArgumentParser(
-        description="Passive version compliance check for Joomla! CMS (CVE-2026-129393, CVE-2026-123214, CVE-2026-126045, CVE-2026-127297)."
+        description="Passive version compliance check for Joomla! CMS (CVE-2026-133347, CVE-2026-129393, CVE-2026-123214, CVE-2026-126045, CVE-2026-127297)."
     )
-    parser.add_argument("target", help="Target hostname or IP address")
+    parser.add_argument("target_pos", nargs="?", help="Target hostname or IP address")
+    parser.add_argument("--target", dest="target_opt", help="Target hostname or IP address")
+    parser.add_argument("--version", dest="override_version", help="Override detected Joomla! version string (e.g. 5.4.11)")
     parser.add_argument(
         "-p",
         "--ports",
@@ -366,19 +391,33 @@ if __name__ == "__main__":
     parser.add_argument("--timeout", type=float, default=4.0, help="Connection timeout in seconds (default: 4.0)")
 
     args = parser.parse_args()
+    target = args.target_opt or args.target_pos
+    if not target:
+        parser.error("A target hostname or IP address is required (positional or --target).")
 
     plugin = JoomlaAuditPlugin()
-    if not plugin.check_requirements(args.target, args.ports):
+    if args.override_version:
+        parsed = parse_joomla_version(f"Joomla! {args.override_version}")
+        if not parsed:
+            print(plugin.format_result("Inconclusive", proof=args.override_version, details=f"Unrecognized Joomla! version format: '{args.override_version}'."))
+            sys.exit(0)
+        major, minor, patch, ver_str = parsed
+        is_vuln, reason = is_joomla_version_vulnerable(major, minor, patch)
+        status = "Vulnerable" if is_vuln else "OK"
+        print(plugin.format_result(status, proof=f"Joomla! CMS {ver_str} (supplied version)", details=reason))
+        sys.exit(0)
+
+    if not plugin.check_requirements(target, args.ports):
         print(f"[-] No target ports selected among: {args.ports}")
         sys.exit(0)
 
-    res = plugin.run_audit(args.target, args.ports)
+    res = plugin.run_audit(target, args.ports)
     status = res.get("status", "Unknown")
 
     if status == "Vulnerable":
-        print(f"[VULNERABLE] {args.target} runs a Joomla! CMS version affected by CVE-2026-129393.\n")
+        print(f"[VULNERABLE] {target} runs a Joomla! CMS version affected by CVE-2026-133347 / CVE-2026-129393.\n")
         print(res.get("details", ""))
         sys.exit(1)
     else:
-        print(f"[OK] {args.target}: {res.get('details', '')}")
+        print(f"[OK] {target}: {res.get('details', '')}")
         sys.exit(0)
