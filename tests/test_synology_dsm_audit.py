@@ -1,22 +1,35 @@
 """
-test_synology_dsm_audit.py - Unit tests for Synology DiskStation Manager (DSM)
-Version Compliance Audit (CVE-2026-120382 / CVE-2026-76954).
+test_synology_dsm_audit.py - Unit tests for Synology DiskStation Manager (DSM),
+Central Management System (CMS), and MailPlus Server Multi-CVE Compliance Audit.
 """
 
 from plugins.synology_dsm.synology_dsm_cve_2026_76954_audit import (
     SynologyDSMAuditPlugin,
     parse_synology_dsm_version,
+    parse_synology_package_version,
     is_synology_dsm_version_vulnerable,
+    is_synology_cms_version_vulnerable,
+    is_synology_mailplus_version_vulnerable,
 )
 
 
 def test_plugin_metadata():
     plugin = SynologyDSMAuditPlugin()
-    assert "CVE-2026-120382" in plugin.info["cve"]
-    assert "CVE-2026-76954" in plugin.info["cve"]
+    for cve in (
+        "CVE-2026-13136",
+        "CVE-2025-15660",
+        "CVE-2026-13660",
+        "CVE-2026-18919",
+        "CVE-2026-19214",
+        "CVE-2026-19215",
+        "CVE-2026-19216",
+        "CVE-2026-120382",
+        "CVE-2026-76954",
+    ):
+        assert cve in plugin.info["cve"]
     assert plugin.info["severity"] == "CRITICAL"
     assert "Synology" in plugin.info["name"]
-    assert plugin.info["version"] == "1.1.0"
+    assert plugin.info["version"] == "1.2.0"
 
 
 def test_version_parsing():
@@ -46,6 +59,10 @@ def test_version_parsing():
     )
     assert parse_synology_dsm_version("Apache/2.4.58") is None
 
+    assert parse_synology_package_version("CMS 3.2.0-1256") == (3, 2, 0, 1256, "3.2.0-1256")
+    assert parse_synology_package_version("MailPlus Server 4.0.1-21662") == (4, 0, 1, 21662, "4.0.1-21662")
+    assert parse_synology_package_version("2.1.5-0743") == (2, 1, 5, 743, "2.1.5-0743")
+
 
 def test_version_vulnerability_logic():
     vuln_711, reason_711 = is_synology_dsm_version_vulnerable(7, 1, 1, 42962, 9)
@@ -69,21 +86,69 @@ def test_version_vulnerability_logic():
 
     vuln_722, _ = is_synology_dsm_version_vulnerable(7, 2, 2, 72806, 10)
     assert vuln_722 is True
-
     safe_722, _ = is_synology_dsm_version_vulnerable(7, 2, 2, 72806, 11)
     assert safe_722 is False
 
     vuln_732, _ = is_synology_dsm_version_vulnerable(7, 3, 2, 86009, 5)
     assert vuln_732 is True
-
     safe_732, _ = is_synology_dsm_version_vulnerable(7, 3, 2, 86009, 6)
     assert safe_732 is False
 
     vuln_741, _ = is_synology_dsm_version_vulnerable(7, 4, 1, 90080, 1)
     assert vuln_741 is True
-
     safe_741, _ = is_synology_dsm_version_vulnerable(7, 4, 1, 90080, 2)
     assert safe_741 is False
+
+
+def test_cms_and_mailplus_vulnerability_logic():
+    v_cms_2, r_cms_2 = is_synology_cms_version_vulnerable(2, 1, 5, 743, "2.1.5-0743")
+    assert v_cms_2 is True
+    assert "CVE-2026-18919" in r_cms_2
+    assert "CVE-2026-13660" in r_cms_2
+
+    v_cms_31, r_cms_31 = is_synology_cms_version_vulnerable(3, 1, 2, 1024, "3.1.2-1024")
+    assert v_cms_31 is True
+    assert "CVE-2026-19216" in r_cms_31
+
+    v_cms_320, r_cms_320 = is_synology_cms_version_vulnerable(3, 2, 0, 1256, "3.2.0-1256")
+    assert v_cms_320 is True
+    assert "CVE-2026-13660" in r_cms_320
+
+    v_cms_320_patched_auth, r_cms_320_sqli = is_synology_cms_version_vulnerable(3, 2, 0, 1257, "3.2.0-1257")
+    assert v_cms_320_patched_auth is True
+    assert "CVE-2026-18919" in r_cms_320_sqli
+
+    safe_cms, _ = is_synology_cms_version_vulnerable(3, 2, 1, 1259, "3.2.1-1259")
+    assert safe_cms is False
+
+    v_mp_2_both, r_mp_2_both = is_synology_mailplus_version_vulnerable(4, 0, 0, 21656, "4.0.0-21656")
+    assert v_mp_2_both is True
+    assert "CVE-2026-13136" in r_mp_2_both
+    assert "CVE-2025-15660" in r_mp_2_both
+
+    v_mp_2_auth, r_mp_2_auth = is_synology_mailplus_version_vulnerable(4, 0, 1, 21662, "4.0.1-21662")
+    assert v_mp_2_auth is True
+    assert "CVE-2026-13136" in r_mp_2_auth
+
+    safe_mp_2, _ = is_synology_mailplus_version_vulnerable(4, 0, 1, 21663, "4.0.1-21663")
+    assert safe_mp_2 is False
+
+    v_mp_3_both, _ = is_synology_mailplus_version_vulnerable(4, 0, 0, 31656, "4.0.0-31656")
+    assert v_mp_3_both is True
+    v_mp_3_auth, _ = is_synology_mailplus_version_vulnerable(4, 0, 1, 31662, "4.0.1-31662")
+    assert v_mp_3_auth is True
+    safe_mp_3, _ = is_synology_mailplus_version_vulnerable(4, 0, 1, 31663, "4.0.1-31663")
+    assert safe_mp_3 is False
+
+
+def test_evaluate_supplied_version():
+    plugin = SynologyDSMAuditPlugin()
+    assert plugin.evaluate_supplied_version("4.0.0-21656")["status"] == "Vulnerable"
+    assert plugin.evaluate_supplied_version("4.0.1-21663")["status"] == "OK"
+    assert plugin.evaluate_supplied_version("3.2.0-1256")["status"] == "Vulnerable"
+    assert plugin.evaluate_supplied_version("3.2.1-1259")["status"] == "OK"
+    assert plugin.evaluate_supplied_version("7.2.2-72806-9")["status"] == "Vulnerable"
+    assert plugin.evaluate_supplied_version("7.2.2-72806-11")["status"] == "OK"
 
 
 def test_inspect_target_port_vulnerable(mocker):
@@ -117,6 +182,7 @@ def test_run_audit_vulnerable_and_safe(mocker):
         return_value={
             "port": 5000,
             "service_detected": True,
+            "component": "Synology DSM",
             "version": "7.2.2-72806-9",
             "source": "Synology DSM /webman/index.cgi desktop portal",
             "is_vulnerable": True,
@@ -133,10 +199,11 @@ def test_run_audit_vulnerable_and_safe(mocker):
         return_value={
             "port": 5000,
             "service_detected": True,
-            "version": "7.2.2-72806-10",
+            "component": "Synology DSM",
+            "version": "7.2.2-72806-11",
             "source": "Synology DSM /webman/index.cgi desktop portal",
             "is_vulnerable": False,
-            "reason": "Patched >= 7.2.2-72806-10",
+            "reason": "Patched >= 7.2.2-72806-11",
         },
     )
     res_safe = plugin.run_audit("10.0.0.20", [5000])

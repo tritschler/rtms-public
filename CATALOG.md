@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-177-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-411%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-186-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-430%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -21,7 +21,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **WatchGuard Fireware OS & SonicWall SMA1000 Audit** | **CVE-2026-93866** | `CRITICAL 10.0` | Fireware OS `< 12.11.9` / `< 2026.2.1`, SonicWall SMA1000 `< 12.4.3-03312` | [`plugins/watchguard_fireware/`](plugins/watchguard_fireware/) | `python plugins/watchguard_fireware/watchguard_fireware_cve_2026_93866_audit.py <target>` |
 | **SonicWall GMS Internal File Read Audit** | **CVE-2026-109593** | `CRITICAL 9.1` | SonicWall Global Management System `<= 9.5.2` | [`plugins/sonicwall_gms/`](plugins/sonicwall_gms/) | `python plugins/sonicwall_gms/sonicwall_gms_cve_2026_109593_audit.py <target>` |
 | **Barracuda Email Security Gateway Auth Bypass Audit** | **CVE-2026-116606** | `CRITICAL 9.3` | Barracuda Email Security Gateway `< 9.4.0.030` | [`plugins/barracuda_esg/`](plugins/barracuda_esg/) | `python plugins/barracuda_esg/barracuda_esg_cve_2026_116606_audit.py <target>` |
-| **Synology DiskStation Manager Version Audit** | **CVE-2026-120382** / **CVE-2026-76954** | `CRITICAL 9.8` | Synology DSM `< 7.1.1-42962-10`, `< 7.2.1-69057-14`, `< 7.2.2-72806-11`, `< 7.3.2-86009-6`, `< 7.4.1-90080-2` | [`plugins/synology_dsm/`](plugins/synology_dsm/) | `python plugins/synology_dsm/synology_dsm_cve_2026_76954_audit.py <target>` |
+| **Synology DSM, CMS & MailPlus Server Multi-CVE Audit** | **CVE-2026-13136** / **CVE-2026-18919** / **CVE-2026-120382** / **CVE-2026-76954** | `CRITICAL 10.0` | Synology DSM `< 7.1.1-42962-10`–`7.4.1-90080-2`, CMS `< 3.2.1-1259`, MailPlus `< 4.0.1-21663`/`31663` (9 CVEs) | [`plugins/synology_dsm/`](plugins/synology_dsm/) | `python plugins/synology_dsm/synology_dsm_cve_2026_76954_audit.py <target>` |
 | **F5 BIG-IP TMOS & APM Version Compliance Audit** | **CVE-2026-123637** | `CRITICAL 9.3` | F5 BIG-IP `17.1.x < 17.1.3.6`, `17.5.x < 17.5.1.10`, `21.1.x < 21.1.0.2` (7 CVEs) | [`plugins/f5_bigip/`](plugins/f5_bigip/) | `python plugins/f5_bigip/f5_bigip_cve_2026_123637_audit.py <target>` |
 | **HPE Aruba AirWave Management Platform Compliance Audit** | **CVE-2026-133973** / **CVE-2026-133971** | `CRITICAL 9.8` | HPE Networking Management Software (AirWave) `8.3.0.0`–`8.3.0.7` (`< 8.3.0.8`) (3 CVEs) | [`plugins/hpe_airwave/`](plugins/hpe_airwave/) | `python plugins/hpe_airwave/hpe_airwave_cve_2026_133973_audit.py <target>` |
 | **HPE ArubaOS Wireless Controller & Gateway RCE Audit** | **CVE-2026-95787** | `CRITICAL 10.0` | HPE ArubaOS `10.4.0.0`–`10.4.1.13`, `10.7.0.0`–`10.7.2.6`, `10.8.0.0`–`10.8.1.1` | [`plugins/hpe_arubaos/`](plugins/hpe_arubaos/) | `python plugins/hpe_arubaos/hpe_arubaos_cve_2026_95787_audit.py --target <target>` |
@@ -76,7 +76,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Oracle MySQL Server & Cluster Compliance Audit** | **CVE-2026-114952** | `CRITICAL 9.1` | MySQL Server `8.4.0`–`8.4.13`, `9.7.0`–`9.7.4`, `26.10` & Cluster `8.0.0`–`8.0.50` | [`plugins/mysql/`](plugins/mysql/) | `python plugins/mysql/mysql_cve_2026_114952_audit.py <target>` |
 | **Oracle WebLogic Server Version Compliance Audit** | **CVE-2026-91569** | `CRITICAL 10.0` | Oracle WebLogic Server `12.2.1.4.0`, `14.1.1.0.0`, `14.1.2.0.0`, `15.1.1.0.0` (7 CVEs) | [`plugins/oracle_weblogic/`](plugins/oracle_weblogic/) | `python plugins/oracle_weblogic/oracle_weblogic_cve_2026_91569_audit.py <target>` |
 | **NGINX Open Source & NGINX Plus Version Compliance Audit** | **CVE-2026-121810** | `CRITICAL 9.2` | NGINX Open Source `< 1.30.7`, `1.31.0`–`1.31.8` (`< 1.31.9`) & NGINX Plus (5 CVEs) | [`plugins/nginx/`](plugins/nginx/) | `python plugins/nginx/nginx_cve_2026_121810_audit.py <target>` |
-| **JetBrains TeamCity Version Compliance Audit** | **CVE-2026-132234** / **CVE-2026-132891** | `CRITICAL 9.9` | JetBrains TeamCity `< 2025.11.8` & `2026.1.0`–`2026.1.3` (`< 2026.1.4`) (5 CVEs) | [`plugins/jetbrains_teamcity/`](plugins/jetbrains_teamcity/) | `python plugins/jetbrains_teamcity/jetbrains_teamcity_cve_2026_132234_audit.py <target>` |
+| **JetBrains TeamCity Version Compliance Audit** | **CVE-2026-136858** / **CVE-2026-132234** / **CVE-2026-132891** | `CRITICAL 9.9` | JetBrains TeamCity `< 2026.1.7`, `2026.2.x < 2026.2.3`, `< 2026.3` (6 CVEs) | [`plugins/jetbrains_teamcity/`](plugins/jetbrains_teamcity/) | `python plugins/jetbrains_teamcity/jetbrains_teamcity_cve_2026_132234_audit.py <target>` |
 | **PHP & PHP-FPM Multi-CVE Version Compliance Audit** | **CVE-2026-129289** | `CRITICAL 9.2` | PHP / PHP-FPM `8.2 < 8.2.36`, `8.3 < 8.3.37`, `8.4 < 8.4.28`, `8.5 < 8.5.13` (7 CVEs) | [`plugins/php_fpm/`](plugins/php_fpm/) | `python plugins/php_fpm/php_fpm_cve_2026_129289_audit.py <target>` |
 | **Apache Tomcat Multi-CVE Version Compliance Audit** | **CVE-2026-133325** | `CRITICAL 9.8` | Apache Tomcat `< 11.0.30`, `< 10.1.63`, `< 9.0.125`, EOL `<= 8.5.100` (4 CVEs) | [`plugins/apache_tomcat/`](plugins/apache_tomcat/) | `python plugins/apache_tomcat/apache_tomcat_cve_2026_133325_audit.py <target>` |
 | **Postgres Enterprise Manager (PEM) Multi-CVE Audit** | **CVE-2026-132660** | `CRITICAL 9.4` | EDB Postgres Enterprise Manager (PEM) `< 10.6.1` (3 CVEs) | [`plugins/postgres_enterprise_manager/`](plugins/postgres_enterprise_manager/) | `python plugins/postgres_enterprise_manager/postgres_enterprise_manager_cve_2026_132660_audit.py <target>` |
@@ -113,6 +113,9 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Google Gemini CLI & `run-gemini-cli` GitHub Action Workflow Audit** | **CVE-2026-85259** | `CRITICAL 10.0` | Google Gemini CLI & `run-gemini-cli` GitHub Action `< 2026-05-12` | [`plugins/google_gemini_cli/`](plugins/google_gemini_cli/) | `python plugins/google_gemini_cli/google_gemini_cli_cve_2026_85259_audit.py --target <target>` |
 | **Android 17 QPR2 8-CVE Security Patch Level Compliance Audit** | **CVE-2026-58983** / **CVE-2026-58982** / **CVE-2026-49929** / **CVE-2026-59024** | `CRITICAL 9.8` | Android `17-qpr2` / Security Patch Level `< 2026-12-05` (8 CVEs) | [`plugins/android/`](plugins/android/) | `python plugins/android/android_cve_2026_58983_audit.py --target <target>` |
 | **ARTEX Auth Rate-Limiting & First-Run Setup Bypass Audit** | **CVE-2026-140365** / **CVE-2026-140422** | `CRITICAL 9.2` | ARTEX `0.4.0` to `< 0.5.1` (`< 0.5.0` for CVE-2026-140422) (2 CVEs) | [`plugins/artex/`](plugins/artex/) | `python plugins/artex/artex_cve_2026_140365_audit.py --target <target>` |
+| **Spring Boot Actuator & Request Matcher Compliance Audit** | **CVE-2026-59411** / **CVE-2026-59414** | `CRITICAL 9.1` | Spring Boot `< 2.7.36`, `3.0–3.4 < 3.4.19`, `3.5 < 3.5.18`, `4.0 < 4.0.9.1/4.0.10`, `4.1 < 4.1.2.1/4.1.3` (2 CVEs) | [`plugins/spring_boot/`](plugins/spring_boot/) | `python plugins/spring_boot/spring_boot_cve_2026_59411_audit.py --target <target>` |
+| **Docker MCP Gateway Auth & Dynamic Tool Authorization Audit** | **CVE-2026-76092** / **CVE-2026-76099** | `CRITICAL 9.2` | Docker MCP Gateway `0.9.3` to `< 0.43.1` (2 CVEs) | [`plugins/mcp_gateway/`](plugins/mcp_gateway/) | `python plugins/mcp_gateway/mcp_gateway_cve_2026_76092_audit.py --target <target>` |
+| **Django ORM Lookup SQL Injection Compliance Audit** | **CVE-2026-132092** | `CRITICAL 9.3` | Django `5.2 < 5.2.20`, `6.0 < 6.0.11`, `6.1 < 6.1.4` (and EOL `< 5.2.0`) | [`plugins/django/`](plugins/django/) | `python plugins/django/django_cve_2026_132092_audit.py --target <target>` |
 
 ---
 
@@ -161,11 +164,12 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **MONEO ERP WebSocket JSON-RPC Session Bypass Audit** | **CVE-2026-59103** | `CRITICAL 9.3` | MONEO ERP `< 2026.11.28` | [`plugins/moneo_erp/`](plugins/moneo_erp/) | `python plugins/moneo_erp/moneo_erp_cve_2026_59103_audit.py --target <target>` |
 | **POSTAL 2 Workshop Mod Sandbox Escape Build Audit** | **CVE-2026-138154** | `CRITICAL 9.3` | POSTAL 2 `< build 26810491` | [`plugins/postal2/`](plugins/postal2/) | `python plugins/postal2/postal2_cve_2026_138154_audit.py --target <target>` |
 | **Ghost CMS Brute-Force Protection Bypass Compliance Audit** | **CVE-2026-140406** | `CRITICAL 9.2` | Ghost `1.0.0-alpha.8` to `< 6.76.0` | [`plugins/ghost/`](plugins/ghost/) | `python plugins/ghost/ghost_cve_2026_140406_audit.py --target <target>` |
+| **Dolibarr ERP CRM WebDAV Auth & Path Traversal Audit** | **CVE-2026-142691** | `CRITICAL 9.2` | Dolibarr ERP CRM `8.0.0` through `24.0.4` (`< 24.0.5`) | [`plugins/dolibarr/`](plugins/dolibarr/) | `python plugins/dolibarr/dolibarr_cve_2026_142691_audit.py --target <target>` |
 
 ---
 
-## 🌐 5. WordPress & WooCommerce Ecosystem (52 Plugins)
+## 🌐 5. WordPress & WooCommerce Ecosystem (57 Plugins)
 
-All 52 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
+All 57 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
 
 👉 **[Open the WordPress & WooCommerce Security Plugins Catalog (`plugins/wordpress/README.md`)](plugins/wordpress/README.md)**
