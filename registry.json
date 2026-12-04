@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 187,
-  "total_cves": 431,
+  "total_plugins": 193,
+  "total_cves": 452,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -105,6 +105,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/android/README.md",
       "sha256": "0e5875f47578a82dc1792df96623f4f223e31b072a00a2fa37478469f92841fc",
       "cli_usage": "python3 plugins/android/android_cve_2026_58983_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "apache_camel",
+      "title": "Apache Camel (camel-netty-http) Auth Compliance Audit",
+      "description": "Passive version compliance check for Apache Camel camel-netty-http shared NettyHttpSecurityConfiguration authentication flaw (CVE-2026-115689, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-115689"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "Apache Camel 4.0.0–<4.18.6, 4.19.0–<4.22.3, 4.23.0–<4.24.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/apache_camel",
+      "script_path": "plugins/apache_camel/apache_camel_cve_2026_115689_audit.py",
+      "readme_path": "plugins/apache_camel/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_camel/apache_camel_cve_2026_115689_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_camel/README.md",
+      "sha256": "2b9228ef23911cd1b5f0f34fcbc06aae16d011eb85f0f5682c7811ffb7b43739",
+      "cli_usage": "python3 plugins/apache_camel/apache_camel_cve_2026_115689_audit.py --target <target>"
     },
     {
       "plugin_id": "apache_ofbiz",
@@ -1409,8 +1429,8 @@
     },
     {
       "plugin_id": "linux_kernel",
-      "title": "Linux Kernel 15-CVE Critical Compliance Audit",
-      "description": "Passive kernel version check for 15 Linux kernel critical CVEs across dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph/libceph, rds, nilfs2, and netfilter (CVE-2026-139768, CVSS 9.8)",
+      "title": "Linux Kernel 18-CVE Critical Compliance Audit",
+      "description": "Linux Kernel 18-CVE Passive Compliance Audit",
       "domain": "enterprise",
       "cves": [
         "CVE-2026-100051",
@@ -1424,6 +1444,9 @@
         "CVE-2026-139121",
         "CVE-2026-139281",
         "CVE-2026-139768",
+        "CVE-2026-143152",
+        "CVE-2026-143156",
+        "CVE-2026-143211",
         "CVE-2026-99858",
         "CVE-2026-99891",
         "CVE-2026-99894",
@@ -1431,14 +1454,14 @@
       ],
       "severity": "CRITICAL",
       "cvss": 9.8,
-      "affected_systems": "Linux Kernel < 6.12.119, < 6.18.65, < 7.3.6 across dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (15 CVEs)",
+      "affected_systems": "Linux Kernel < 6.12.119, < 6.18.65, < 7.3.6 across tcp/ktls, xprtrdma, ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (18 CVEs)",
       "patched_version": "",
       "plugin_dir": "plugins/linux_kernel",
       "script_path": "plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py",
       "readme_path": "plugins/linux_kernel/README.md",
       "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py",
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/linux_kernel/README.md",
-      "sha256": "90b9b8b7cbcef456b1d3060d75fef241739f3c0e7a14e932203c7fcf5844a010",
+      "sha256": "f1facdfc2a33acc158b6c77f8ff91b70027f81240f5b88b8448db0e44f486e5d",
       "cli_usage": "python3 plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target <target>"
     },
     {
@@ -2161,6 +2184,46 @@
       "cli_usage": "python3 plugins/pulp_python/pulp_python_cve_2026_126984_audit.py --target <target>"
     },
     {
+      "plugin_id": "python_certifi",
+      "title": "Python certifi Revoked emSign Root CA Store Audit",
+      "description": "Passive version compliance check for Python certifi root CA store containing revoked emSign certificates (CVE-2026-144304, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-144304"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "Python certifi 2019.03.09 to < 2026.10.18",
+      "patched_version": "",
+      "plugin_dir": "plugins/python_certifi",
+      "script_path": "plugins/python_certifi/python_certifi_cve_2026_144304_audit.py",
+      "readme_path": "plugins/python_certifi/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/python_certifi/python_certifi_cve_2026_144304_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/python_certifi/README.md",
+      "sha256": "224aa6a54ffd9fb2fbe3d6a411da254546a508d36f32db5a7285205ceabe8508",
+      "cli_usage": "python3 plugins/python_certifi/python_certifi_cve_2026_144304_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "rabbitmq",
+      "title": "RabbitMQ Management OIDC Token Proxy Auth Audit",
+      "description": "Passive version compliance check for RabbitMQ management plugin OIDC/OAuth2 token-endpoint proxy authentication bypass (CVE-2026-144233, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-144233"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "RabbitMQ rabbitmq-server 4.2.9–<4.2.13, 4.3.3–<4.3.8, 4.4.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/rabbitmq",
+      "script_path": "plugins/rabbitmq/rabbitmq_cve_2026_144233_audit.py",
+      "readme_path": "plugins/rabbitmq/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/rabbitmq/rabbitmq_cve_2026_144233_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/rabbitmq/README.md",
+      "sha256": "5e36468f39ea0946b0f9e08be0006b26f3b1ff8aa09ffa9064e2a87337915975",
+      "cli_usage": "python3 plugins/rabbitmq/rabbitmq_cve_2026_144233_audit.py --target <target>"
+    },
+    {
       "plugin_id": "rancher",
       "title": "SUSE Rancher Manager Meta-Proxy & Fleet Audit",
       "description": "Audit HTTP/HTTPS endpoints for SUSE Rancher Manager vulnerabilities (CVE-2026-88811 / CVE-2026-94290).",
@@ -2660,6 +2723,33 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/umami/README.md",
       "sha256": "251afa06ad0d01569a4d8ab44d1b4bf3f3acb0396743e27296f128ae2e528148",
       "cli_usage": "python3 plugins/umami/umami_cve_2026_138445_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "veeam",
+      "title": "Veeam Backup & Replication & Veeam ONE Multi-CVE Audit",
+      "description": "Passive version compliance check for Veeam Backup & Replication and Veeam ONE authorization & privilege escalation advisories (8 CVEs, CVSS 9.5)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-105479",
+        "CVE-2026-107668",
+        "CVE-2026-107670",
+        "CVE-2026-108144",
+        "CVE-2026-108145",
+        "CVE-2026-87904",
+        "CVE-2026-93025",
+        "CVE-2026-93027"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.5,
+      "affected_systems": "Veeam B&R 12 < 12.3.2.4934, 13.0 < 13.1.2 & Veeam ONE 13.0 < 13.1.0.7940 (8 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/veeam",
+      "script_path": "plugins/veeam/veeam_cve_2026_108144_audit.py",
+      "readme_path": "plugins/veeam/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/veeam/veeam_cve_2026_108144_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/veeam/README.md",
+      "sha256": "a3082035ec986e9a2ea2c3b09349807bdba007d552480e4e2b6f2ce2928092fe",
+      "cli_usage": "python3 plugins/veeam/veeam_cve_2026_108144_audit.py --target <target>"
     },
     {
       "plugin_id": "vite",
@@ -3591,6 +3681,26 @@
       "cli_usage": "python3 plugins/wordpress/wp_nexter_blocks_pro/wp_nexter_blocks_pro_cve_2026_125294_audit.py --target <target>"
     },
     {
+      "plugin_id": "wp_nik_voice_ticketing_ai",
+      "title": "Nik Voice Ticketing AI Unrestricted File Upload Audit",
+      "description": "Passive version check for WordPress Nik Voice Ticketing AI unrestricted file upload (CVE-2026-143966, CVSS 9.3)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-143966"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Nik Voice Ticketing AI (nik-voice-ticketing-ai) < 1.2.5",
+      "patched_version": "1.2.5+",
+      "plugin_dir": "plugins/wordpress/wp_nik_voice_ticketing_ai",
+      "script_path": "plugins/wordpress/wp_nik_voice_ticketing_ai/wp_nik_voice_ticketing_ai_cve_2026_143966_audit.py",
+      "readme_path": "plugins/wordpress/wp_nik_voice_ticketing_ai/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_nik_voice_ticketing_ai/wp_nik_voice_ticketing_ai_cve_2026_143966_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_nik_voice_ticketing_ai/README.md",
+      "sha256": "f90c581cec70d6ef3538e3b575a570bad07431f72453e7195c4d6868540c8528",
+      "cli_usage": "python3 plugins/wordpress/wp_nik_voice_ticketing_ai/wp_nik_voice_ticketing_ai_cve_2026_143966_audit.py --target <target>"
+    },
+    {
       "plugin_id": "wp_payever_gateway",
       "title": "payever WooCommerce Gateway Arbitrary File Upload Audit",
       "description": "Audit web endpoints for WordPress payever WooCommerce Gateway Arbitrary File Upload (CVE-2026-93754).",
@@ -3969,6 +4079,31 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xen_orchestra/README.md",
       "sha256": "a374bafd2c91c25b67862f8032bb4c22850c5c3314b8c81e353e7cb5d3460341",
       "cli_usage": "python3 plugins/xen_orchestra/xen_orchestra_cve_2026_133469_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "zimbra",
+      "title": "Zimbra Collaboration Suite (ZCS) Multi-CVE Audit",
+      "description": "Passive version compliance check for Zimbra Collaboration Suite (ZCS) OnlyOffice JWT authorization and Classic Web Client / XML sanitizer stored XSS (6 CVEs, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-137834",
+        "CVE-2026-137835",
+        "CVE-2026-137836",
+        "CVE-2026-137837",
+        "CVE-2026-93646",
+        "CVE-2026-93648"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Zimbra Collaboration Suite 10.1.0 through 10.1.21 (OnlyOffice JWT 10.1.16–10.1.20) (6 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/zimbra",
+      "script_path": "plugins/zimbra/zimbra_cve_2026_93646_audit.py",
+      "readme_path": "plugins/zimbra/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/zimbra/zimbra_cve_2026_93646_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/zimbra/README.md",
+      "sha256": "38b91d0a1a84ad2dc24aad00edf7180fdd8fdae7d918a23774dfe0ebe900926a",
+      "cli_usage": "python3 plugins/zimbra/zimbra_cve_2026_93646_audit.py --target <target>"
     },
     {
       "plugin_id": "zitadel",

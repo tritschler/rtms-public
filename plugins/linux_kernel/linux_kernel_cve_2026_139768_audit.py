@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """
-RTMS Audit Plugin — Linux Kernel Multi-CVE Critical Compliance Audit (15 Critical CVEs)
-Target CVEs (Nov 30, 2026 NVD Batch — CVSS 9.1 to 9.8):
+RTMS Audit Plugin — Linux Kernel Multi-CVE Critical Compliance Audit (18 Critical CVEs)
+Target CVEs (Nov 30 & Dec 3, 2026 NVD Batches — CVSS 9.1 to 9.8):
+  - CVE-2026-143152 (CVSS 9.8): tcp/ktls slab use-after-free when coalescing segments after FIN (since 3.18).
+  - CVE-2026-143156 (CVSS 9.8): xprtrdma unmap_sync/disconnect race condition (since 5.7).
+  - CVE-2026-143211 (CVSS 9.3): ptp/kvm/x86 shared clock_pair page freed on encryption failure
+    (5.15.175–<5.15.227, 6.1.121–<6.2, and 6.4+).
   - CVE-2026-139768 (CVSS 9.8): dlm buffer overflow (fixed in 6.12.119, 6.18.65, 7.3.6).
   - CVE-2026-139281 (CVSS 9.1): netfilter nf_conntrack IPv6 offset truncation (since 2.6.15).
   - CVE-2026-139121 (CVSS 9.8): blk-mq hctxs locking flaw (since 5.13 & backports 4.14.233+).
@@ -26,6 +30,7 @@ import argparse
 import platform
 import re
 import socket
+import sys
 from typing import Dict, List, Optional, Tuple
 
 try:
@@ -44,16 +49,19 @@ LINUX_KERNEL_CVE_SPECS: List[Tuple[str, float, str, Tuple[int, int, int]]] = [
     ("CVE-2026-139281", 9.1, "netfilter/nf_conntrack", (2, 6, 15)),
     ("CVE-2026-138871", 9.1, "nilfs2", (2, 6, 30)),
     ("CVE-2026-99891", 9.1, "ceph", (2, 6, 34)),
+    ("CVE-2026-143152", 9.8, "tcp/ktls", (3, 18, 0)),
     ("CVE-2026-139120", 9.8, "blk-mq", (4, 6, 0)),
     ("CVE-2026-100051", 9.8, "rds", (4, 10, 0)),
     ("CVE-2026-99895", 9.1, "libceph", (4, 13, 0)),
     ("CVE-2026-99894", 9.8, "libceph", (4, 13, 0)),
     ("CVE-2026-138816", 9.8, "nvme-rdma", (4, 15, 0)),
     ("CVE-2026-99858", 9.8, "nvmet-rdma", (4, 19, 0)),
+    ("CVE-2026-143156", 9.8, "xprtrdma", (5, 7, 0)),
     ("CVE-2026-139115", 9.8, "block/rnbd-srv", (5, 8, 0)),
     ("CVE-2026-139113", 9.8, "rnbd-srv", (5, 8, 0)),
     ("CVE-2026-139112", 9.8, "rnbd-srv", (5, 8, 0)),
     ("CVE-2026-139121", 9.8, "blk-mq", (5, 13, 0)),
+    ("CVE-2026-143211", 9.3, "ptp/kvm/x86", (6, 4, 0)),
     ("CVE-2026-100100", 9.8, "nvmet", (6, 16, 0)),
 ]
 
@@ -65,6 +73,12 @@ _CVE_139121_BACKPORTS: List[Tuple[Tuple[int, int, int], Tuple[int, int, int]]] =
     ((5, 10, 38), (5, 11, 0)),
     ((5, 11, 22), (5, 12, 0)),
     ((5, 12, 5), (5, 13, 0)),
+]
+
+# Backported vulnerable ranges for CVE-2026-143211 prior to 6.4
+_CVE_143211_BACKPORTS: List[Tuple[Tuple[int, int, int], Tuple[int, int, int]]] = [
+    ((5, 15, 175), (5, 15, 227)),
+    ((6, 1, 121), (6, 2, 0)),
 ]
 
 # Stable / LTS patched kernel baselines from the Nov 30, 2026 NVD advisory batch
@@ -102,11 +116,20 @@ def _matches_139121(version: Tuple[int, int, int]) -> bool:
     return False
 
 
+def _matches_143211(version: Tuple[int, int, int]) -> bool:
+    if version >= (6, 4, 0):
+        return True
+    for start, end in _CVE_143211_BACKPORTS:
+        if start <= version < end:
+            return True
+    return False
+
+
 def is_linux_kernel_vulnerable(
     version: Tuple[int, int, int],
 ) -> Tuple[bool, str, List[str], float]:
     """
-    Evaluate a Linux kernel version against the 15 critical CVEs in the Nov 30, 2026 batch.
+    Evaluate a Linux kernel version against the 18 critical CVEs in the Nov 30 & Dec 3, 2026 batches.
     Returns (is_vulnerable, recommended_fixed_version, matching_cves, max_cvss).
     """
     if version >= (7, 4, 0):
@@ -131,6 +154,8 @@ def is_linux_kernel_vulnerable(
     for cve_id, cvss, _subsys, min_ver in LINUX_KERNEL_CVE_SPECS:
         if cve_id == "CVE-2026-139121":
             applies = _matches_139121(version)
+        elif cve_id == "CVE-2026-143211":
+            applies = _matches_143211(version)
         else:
             applies = version >= min_ver
         if applies:
@@ -144,11 +169,12 @@ def is_linux_kernel_vulnerable(
 class LinuxKernelAuditPlugin(BasePlugin):
     name = "linux_kernel_cve_2026_139768_audit"
     description = (
-        "Passive kernel version check for 15 Linux kernel critical CVEs across dlm, blk-mq, "
-        "rnbd-srv, nvme/nvmet, ceph/libceph, rds, nilfs2, and netfilter (CVE-2026-139768, CVSS 9.8)"
+        "Passive kernel version check for 18 Linux kernel critical CVEs across tcp/ktls, xprtrdma, "
+        "ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph/libceph, rds, nilfs2, and netfilter "
+        "(CVE-2026-143152 / CVE-2026-143156 / CVE-2026-139768, CVSS 9.8)"
     )
     author = "RTMS Security Team"
-    version = "1.0.0"
+    version = "1.1.0"
 
     def __init__(self, target: str = "", options: Optional[Dict] = None):
         self.target = target
@@ -156,12 +182,19 @@ class LinuxKernelAuditPlugin(BasePlugin):
         self.info = {
             "name": "linux_kernel_cve_2026_139768_audit",
             "description": (
-                "Passive kernel version check for 15 Linux kernel critical CVEs across dlm, blk-mq, "
-                "rnbd-srv, nvme/nvmet, ceph/libceph, rds, nilfs2, and netfilter (CVE-2026-139768, CVSS 9.8)"
+                "Passive kernel version check for 18 Linux kernel critical CVEs across tcp/ktls, xprtrdma, "
+                "ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph/libceph, rds, nilfs2, and netfilter "
+                "(CVE-2026-143152 / CVE-2026-143156 / CVE-2026-139768, CVSS 9.8)"
             ),
             "severity": "CRITICAL",
-            "cve": ", ".join(ALL_LINUX_KERNEL_CVES),
-            "version": "1.0.0",
+            "cve": (
+                "CVE-2026-143152, CVE-2026-143156, CVE-2026-143211, CVE-2026-139768, "
+                "CVE-2026-139281, CVE-2026-138871, CVE-2026-99891, CVE-2026-139120, "
+                "CVE-2026-100051, CVE-2026-99895, CVE-2026-99894, CVE-2026-138816, "
+                "CVE-2026-99858, CVE-2026-139115, CVE-2026-139113, CVE-2026-139112, "
+                "CVE-2026-139121, CVE-2026-100100"
+            ),
+            "version": "1.1.0",
         }
 
     def check_requirements(self, target_ip: str = "", target_services: object = None) -> bool:
@@ -177,7 +210,7 @@ class LinuxKernelAuditPlugin(BasePlugin):
         evidence: List[str] = []
         host = self._extract_host().lower()
 
-        if host in ("localhost", "127.0.0.1", "::1") and platform.system().lower() == "linux":
+        if host in ("localhost", "127.0.0.1", "::1") and sys.platform.startswith("linux"):
             rel = platform.release()
             evidence.append(f"Local Linux platform.release(): {rel}")
             return rel, evidence
@@ -275,7 +308,7 @@ class LinuxKernelAuditPlugin(BasePlugin):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Linux Kernel 15-CVE Passive Compliance Audit")
+    parser = argparse.ArgumentParser(description="Linux Kernel 18-CVE Passive Compliance Audit")
     parser.add_argument("--target", required=True, help="Target hostname or IP (use 'localhost' for local Linux)")
     parser.add_argument("--version", dest="kernel_version", help="Kernel release string (e.g. '6.12.118-generic')")
     args = parser.parse_args()

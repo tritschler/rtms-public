@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-186-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-430%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-192-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-451%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -51,6 +51,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Mendix OIDC Provider JWT Integrity Validation Bypass Audit** | **CVE-2026-124981** | `CRITICAL 9.4` | Mendix OIDC Provider `< V4.3.0` (Mendix 9), `< V6.0.0` (Mendix 10/11) | [`plugins/mendix_oidc/`](plugins/mendix_oidc/) | `python plugins/mendix_oidc/mendix_oidc_cve_2026_124981_audit.py --target <target>` |
 | **FreeIPA & 389 Directory Server Multi-CVE Compliance Audit** | **CVE-2026-108122** / **CVE-2026-115422** / **CVE-2026-90958** / **CVE-2026-107934** | `CRITICAL 9.8` | FreeIPA `< 4.13.0` (RHEL 6–10), 389 Directory Server `< 3.2.0`, RHDS 11–13 (4 CVEs) | [`plugins/freeipa_389ds/`](plugins/freeipa_389ds/) | `python plugins/freeipa_389ds/freeipa_389ds_cve_2026_108122_audit.py --target <target>` |
 | **ZITADEL IAM Login V2 Auth & OIDC/SAML Session Audit** | **CVE-2026-140409** / **CVE-2026-140412** | `CRITICAL 9.1` | ZITADEL `4.0.0` to `< 4.20.3` (2 CVEs) | [`plugins/zitadel/`](plugins/zitadel/) | `python plugins/zitadel/zitadel_cve_2026_140409_audit.py --target <target>` |
+| **Python `certifi` Revoked emSign Root CA Store Audit** | **CVE-2026-144304** | `CRITICAL 9.1` | Python `certifi` `2019.03.09` to `< 2026.10.18` | [`plugins/python_certifi/`](plugins/python_certifi/) | `python plugins/python_certifi/python_certifi_cve_2026_144304_audit.py --target <target>` |
 
 ---
 
@@ -107,7 +108,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Umami Reports API Filter SQL Injection Compliance Audit** | **CVE-2026-138445** | `CRITICAL 9.4` | Umami `<= 3.5.0` | [`plugins/umami/`](plugins/umami/) | `python plugins/umami/umami_cve_2026_138445_audit.py --target <target>` |
 | **David-Crty Databasement Toast Template Neutralization Compliance Audit** | **CVE-2026-138223** | `CRITICAL 10.0` | David-Crty Databasement `<= 1.7.12` (`< 1.7.13`) | [`plugins/databasement/`](plugins/databasement/) | `python plugins/databasement/databasement_cve_2026_138223_audit.py --target <target>` |
 | **Red Hat OpenShift (`openshift-apiserver`) Authorization Compliance Audit** | **CVE-2026-140094** | `CRITICAL 9.9` | Red Hat OpenShift Container Platform `4.x` (`< 4.21.0`) & `5.0.0` | [`plugins/redhat_openshift/`](plugins/redhat_openshift/) | `python plugins/redhat_openshift/redhat_openshift_cve_2026_140094_audit.py --target <target>` |
-| **Linux Kernel 15-CVE Critical Compliance Audit** | **CVE-2026-139768** / **CVE-2026-139121** / **CVE-2026-100100** | `CRITICAL 9.8` | Linux Kernel `< 6.12.119`, `< 6.18.65`, `< 7.3.6` across dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (15 CVEs) | [`plugins/linux_kernel/`](plugins/linux_kernel/) | `python plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target <target>` |
+| **Linux Kernel 18-CVE Critical Compliance Audit** | **CVE-2026-143152** / **CVE-2026-143156** / **CVE-2026-143211** / **CVE-2026-139768** | `CRITICAL 9.8` | Linux Kernel `< 6.12.119`, `< 6.18.65`, `< 7.3.6` across tcp/ktls, xprtrdma, ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (18 CVEs) | [`plugins/linux_kernel/`](plugins/linux_kernel/) | `python plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target <target>` |
 | **Jupyter MCP Server Management Middleware Compliance Audit** | **CVE-2026-137189** | `CRITICAL 9.3` | Datalayer Jupyter MCP Server `< 2.1.3` | [`plugins/jupyter_mcp_server/`](plugins/jupyter_mcp_server/) | `python plugins/jupyter_mcp_server/jupyter_mcp_server_cve_2026_137189_audit.py --target <target>` |
 | **Vite & `vite-plus` Dev Server Virtual Module Escaping Audit** | **CVE-2026-140097** | `CRITICAL 9.1` | Vite `4.0.0`–`< 6.4.6`, `7.0.0`–`< 7.3.8`, `8.0.0`–`< 8.1.7`, `8.2.0`–`< 8.2.5`, `8.3.0`–`< 8.3.7` & `vite-plus < 1.5.1` | [`plugins/vite/`](plugins/vite/) | `python plugins/vite/vite_cve_2026_140097_audit.py --target <target>` |
 | **Google Gemini CLI & `run-gemini-cli` GitHub Action Workflow Audit** | **CVE-2026-85259** | `CRITICAL 10.0` | Google Gemini CLI & `run-gemini-cli` GitHub Action `< 2026-05-12` | [`plugins/google_gemini_cli/`](plugins/google_gemini_cli/) | `python plugins/google_gemini_cli/google_gemini_cli_cve_2026_85259_audit.py --target <target>` |
@@ -116,6 +117,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Spring Boot Actuator & Request Matcher Compliance Audit** | **CVE-2026-59411** / **CVE-2026-59414** | `CRITICAL 9.1` | Spring Boot `< 2.7.36`, `3.0–3.4 < 3.4.19`, `3.5 < 3.5.18`, `4.0 < 4.0.9.1/4.0.10`, `4.1 < 4.1.2.1/4.1.3` (2 CVEs) | [`plugins/spring_boot/`](plugins/spring_boot/) | `python plugins/spring_boot/spring_boot_cve_2026_59411_audit.py --target <target>` |
 | **Docker MCP Gateway Auth & Dynamic Tool Authorization Audit** | **CVE-2026-76092** / **CVE-2026-76099** | `CRITICAL 9.2` | Docker MCP Gateway `0.9.3` to `< 0.43.1` (2 CVEs) | [`plugins/mcp_gateway/`](plugins/mcp_gateway/) | `python plugins/mcp_gateway/mcp_gateway_cve_2026_76092_audit.py --target <target>` |
 | **Django ORM Lookup SQL Injection Compliance Audit** | **CVE-2026-132092** | `CRITICAL 9.3` | Django `5.2 < 5.2.20`, `6.0 < 6.0.11`, `6.1 < 6.1.4` (and EOL `< 5.2.0`) | [`plugins/django/`](plugins/django/) | `python plugins/django/django_cve_2026_132092_audit.py --target <target>` |
+| **RabbitMQ Management OIDC Token Proxy Auth Audit** | **CVE-2026-144233** | `CRITICAL 9.1` | RabbitMQ `rabbitmq-server` `4.2.9–<4.2.13`, `4.3.3–<4.3.8`, `4.4.0` | [`plugins/rabbitmq/`](plugins/rabbitmq/) | `python plugins/rabbitmq/rabbitmq_cve_2026_144233_audit.py --target <target>` |
+| **Apache Camel (`camel-netty-http`) Auth Compliance Audit** | **CVE-2026-115689** | `CRITICAL 9.1` | Apache Camel `4.0.0–<4.18.6`, `4.19.0–<4.22.3`, `4.23.0–<4.24.0` | [`plugins/apache_camel/`](plugins/apache_camel/) | `python plugins/apache_camel/apache_camel_cve_2026_115689_audit.py --target <target>` |
 
 ---
 
@@ -165,11 +168,13 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **POSTAL 2 Workshop Mod Sandbox Escape Build Audit** | **CVE-2026-138154** | `CRITICAL 9.3` | POSTAL 2 `< build 26810491` | [`plugins/postal2/`](plugins/postal2/) | `python plugins/postal2/postal2_cve_2026_138154_audit.py --target <target>` |
 | **Ghost CMS Brute-Force Protection Bypass Compliance Audit** | **CVE-2026-140406** | `CRITICAL 9.2` | Ghost `1.0.0-alpha.8` to `< 6.76.0` | [`plugins/ghost/`](plugins/ghost/) | `python plugins/ghost/ghost_cve_2026_140406_audit.py --target <target>` |
 | **Dolibarr ERP CRM WebDAV Auth & Path Traversal Audit** | **CVE-2026-142691** | `CRITICAL 9.2` | Dolibarr ERP CRM `8.0.0` through `24.0.4` (`< 24.0.5`) | [`plugins/dolibarr/`](plugins/dolibarr/) | `python plugins/dolibarr/dolibarr_cve_2026_142691_audit.py --target <target>` |
+| **Zimbra Collaboration Suite (ZCS) Multi-CVE Audit** | **CVE-2026-93646** / **CVE-2026-93648** / **CVE-2026-137837** | `CRITICAL 9.8` | Zimbra Collaboration Suite `10.1.0` through `10.1.21` (OnlyOffice JWT `10.1.16–10.1.20`) (6 CVEs) | [`plugins/zimbra/`](plugins/zimbra/) | `python plugins/zimbra/zimbra_cve_2026_93646_audit.py --target <target>` |
+| **Veeam Backup & Replication & Veeam ONE Multi-CVE Audit** | **CVE-2026-108144** / **CVE-2026-87904** / **CVE-2026-107668** | `CRITICAL 9.5` | Veeam B&R `12 < 12.3.2.4934`, `13.0 < 13.1.2` & Veeam ONE `13.0 < 13.1.0.7940` (8 CVEs) | [`plugins/veeam/`](plugins/veeam/) | `python plugins/veeam/veeam_cve_2026_108144_audit.py --target <target>` |
 
 ---
 
-## 🌐 5. WordPress & WooCommerce Ecosystem (57 Plugins)
+## 🌐 5. WordPress & WooCommerce Ecosystem (58 Plugins)
 
-All 57 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
+All 58 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
 
 👉 **[Open the WordPress & WooCommerce Security Plugins Catalog (`plugins/wordpress/README.md`)](plugins/wordpress/README.md)**
