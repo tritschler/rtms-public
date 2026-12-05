@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-192-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-451%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-195-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-462%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -170,6 +170,9 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Dolibarr ERP CRM WebDAV Auth & Path Traversal Audit** | **CVE-2026-142691** | `CRITICAL 9.2` | Dolibarr ERP CRM `8.0.0` through `24.0.4` (`< 24.0.5`) | [`plugins/dolibarr/`](plugins/dolibarr/) | `python plugins/dolibarr/dolibarr_cve_2026_142691_audit.py --target <target>` |
 | **Zimbra Collaboration Suite (ZCS) Multi-CVE Audit** | **CVE-2026-93646** / **CVE-2026-93648** / **CVE-2026-137837** | `CRITICAL 9.8` | Zimbra Collaboration Suite `10.1.0` through `10.1.21` (OnlyOffice JWT `10.1.16–10.1.20`) (6 CVEs) | [`plugins/zimbra/`](plugins/zimbra/) | `python plugins/zimbra/zimbra_cve_2026_93646_audit.py --target <target>` |
 | **Veeam Backup & Replication & Veeam ONE Multi-CVE Audit** | **CVE-2026-108144** / **CVE-2026-87904** / **CVE-2026-107668** | `CRITICAL 9.5` | Veeam B&R `12 < 12.3.2.4934`, `13.0 < 13.1.2` & Veeam ONE `13.0 < 13.1.0.7940` (8 CVEs) | [`plugins/veeam/`](plugins/veeam/) | `python plugins/veeam/veeam_cve_2026_108144_audit.py --target <target>` |
+| **dotCMS 8-CVE Critical Compliance Audit** | **CVE-2026-126099** / **CVE-2026-115523** / **CVE-2026-126106** | `CRITICAL 9.4` | dotCMS `< 26.11.09-01` & `25.07.10 LTS < v28` (8 CVEs) | [`plugins/dotcms/`](plugins/dotcms/) | `python plugins/dotcms/dotcms_cve_2026_126099_audit.py --target <target>` |
+| **ZohoCorp ManageEngine Applications Manager Management Socket RCE Audit** | **CVE-2026-121827** | `CRITICAL 9.8` | ManageEngine Applications Manager `<= 182800` (`< 182801`) | [`plugins/manageengine_appmanager/`](plugins/manageengine_appmanager/) | `python plugins/manageengine_appmanager/manageengine_appmanager_cve_2026_121827_audit.py --target <target>` |
+| **ZKTeco BioTime Pro Command Injection & Crypto Key Audit** | **CVE-2026-118323** / **CVE-2026-118325** | `CRITICAL 9.3` | ZKTeco BioTime Pro `< 2.0.2` (2 CVEs) | [`plugins/zkteco_biotime_pro/`](plugins/zkteco_biotime_pro/) | `python plugins/zkteco_biotime_pro/zkteco_biotime_pro_cve_2026_118323_audit.py --target <target>` |
 
 ---
 

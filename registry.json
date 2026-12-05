@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 193,
-  "total_cves": 452,
+  "total_plugins": 196,
+  "total_cves": 463,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -663,6 +663,33 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dolibarr/README.md",
       "sha256": "698e2feeaf10dc63a823f3076329823ad2cb6b9b8014f728d21c19dd1336faaf",
       "cli_usage": "python3 plugins/dolibarr/dolibarr_cve_2026_142691_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "dotcms",
+      "title": "dotCMS 8-CVE Critical Compliance Audit",
+      "description": "Passive version compliance check for dotCMS Velocity sandbox, WebDAV path traversal, push-publishing, SAML, lock-check, and native auth bypass advisories (8 CVEs, CVSS 9.4)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-115523",
+        "CVE-2026-115977",
+        "CVE-2026-115991",
+        "CVE-2026-126099",
+        "CVE-2026-126106",
+        "CVE-2026-126111",
+        "CVE-2026-64883",
+        "CVE-2026-64884"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.4,
+      "affected_systems": "dotCMS < 26.11.09-01 & 25.07.10 LTS < v28 (8 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/dotcms",
+      "script_path": "plugins/dotcms/dotcms_cve_2026_126099_audit.py",
+      "readme_path": "plugins/dotcms/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dotcms/dotcms_cve_2026_126099_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dotcms/README.md",
+      "sha256": "8e8e7517a9edfab870495c85824c3625bdf39d407c19fcf50a9a6decc8b8a170",
+      "cli_usage": "python3 plugins/dotcms/dotcms_cve_2026_126099_audit.py --target <target>"
     },
     {
       "plugin_id": "drupal",
@@ -1503,6 +1530,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mailcow/README.md",
       "sha256": "fdde48004cc512e92035e0a0d5c39c031a186b74950317239cb8866a1b00d0dd",
       "cli_usage": "python3 plugins/mailcow/mailcow_cve_2026_125757_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "manageengine_appmanager",
+      "title": "ZohoCorp ManageEngine Applications Manager Management Socket RCE Audit",
+      "description": "Passive build compliance check for ZohoCorp ManageEngine Applications Manager management socket remote command execution (CVE-2026-121827, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-121827"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "ManageEngine Applications Manager <= 182800 (< 182801)",
+      "patched_version": "",
+      "plugin_dir": "plugins/manageengine_appmanager",
+      "script_path": "plugins/manageengine_appmanager/manageengine_appmanager_cve_2026_121827_audit.py",
+      "readme_path": "plugins/manageengine_appmanager/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/manageengine_appmanager/manageengine_appmanager_cve_2026_121827_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/manageengine_appmanager/README.md",
+      "sha256": "ddb6a5379e9b7f51113486dd7e352d83ddf2eb3ba8b526be86737e3184b15a30",
+      "cli_usage": "python3 plugins/manageengine_appmanager/manageengine_appmanager_cve_2026_121827_audit.py --target <target>"
     },
     {
       "plugin_id": "manageengine_itsm",
@@ -4125,6 +4172,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/zitadel/README.md",
       "sha256": "c0ec7277ed5bd08971a5cf9a18d232da0af64d3fdf5b8f44e7178be8cce589df",
       "cli_usage": "python3 plugins/zitadel/zitadel_cve_2026_140409_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "zkteco_biotime_pro",
+      "title": "ZKTeco BioTime Pro Command Injection & Crypto Key Audit",
+      "description": "Passive version compliance check for ZKTeco BioTime Pro OS command injection and hard-coded password reset cryptographic key (CVE-2026-118323, CVE-2026-118325, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-118323",
+        "CVE-2026-118325"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "ZKTeco BioTime Pro < 2.0.2 (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/zkteco_biotime_pro",
+      "script_path": "plugins/zkteco_biotime_pro/zkteco_biotime_pro_cve_2026_118323_audit.py",
+      "readme_path": "plugins/zkteco_biotime_pro/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/zkteco_biotime_pro/zkteco_biotime_pro_cve_2026_118323_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/zkteco_biotime_pro/README.md",
+      "sha256": "16a0e5ff9adbe49619053dc0a67f9b28e1cbb6838faaf8cec63c1d78b3848471",
+      "cli_usage": "python3 plugins/zkteco_biotime_pro/zkteco_biotime_pro_cve_2026_118323_audit.py --target <target>"
     }
   ]
 }
