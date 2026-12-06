@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 196,
-  "total_cves": 463,
+  "total_plugins": 201,
+  "total_cves": 470,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -240,23 +240,24 @@
     },
     {
       "plugin_id": "artex",
-      "title": "ARTEX Auth Rate-Limiting & First-Run Setup Bypass Audit",
-      "description": "Passive version compliance check for ARTEX authentication rate-limiting and first-run setup bypass flaws (CVE-2026-140365, CVE-2026-140422, CVSS 9.2)",
+      "title": "ARTEX Auth Rate-Limiting, First-Run Setup & IP Pinning Audit",
+      "description": "ARTEX CVE-2026-140365 / CVE-2026-140422 / CVE-2026-145659 Passive Audit",
       "domain": "enterprise",
       "cves": [
         "CVE-2026-140365",
-        "CVE-2026-140422"
+        "CVE-2026-140422",
+        "CVE-2026-145659"
       ],
       "severity": "CRITICAL",
-      "cvss": 9.2,
-      "affected_systems": "ARTEX 0.4.0 to < 0.5.1 (< 0.5.0 for CVE-2026-140422) (2 CVEs)",
+      "cvss": 9.3,
+      "affected_systems": "ARTEX 0.4.0 to < 0.5.1 & 0.6.0 to < 0.7.0 (3 CVEs)",
       "patched_version": "",
       "plugin_dir": "plugins/artex",
       "script_path": "plugins/artex/artex_cve_2026_140365_audit.py",
       "readme_path": "plugins/artex/README.md",
       "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/artex/artex_cve_2026_140365_audit.py",
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/artex/README.md",
-      "sha256": "fb67aad07f3803426cf66b41bd0067bd002cbdc3a9ce51bd0c2e72e1640d12e9",
+      "sha256": "4945af15107eb235ff4f0d8294fe91446ef068f5094fdaf9e1bfa482c53cca0e",
       "cli_usage": "python3 plugins/artex/artex_cve_2026_140365_audit.py --target <target>"
     },
     {
@@ -1492,6 +1493,26 @@
       "cli_usage": "python3 plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target <target>"
     },
     {
+      "plugin_id": "litellm",
+      "title": "BerriAI LiteLLM Proxy File Read Compliance Audit",
+      "description": "Passive version compliance check for BerriAI LiteLLM Enterprise proxy unauthenticated file read vulnerability (CVE-2026-145672, CVSS 10.0)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-145672"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "BerriAI LiteLLM < 1.103.10, 1.104.x < 1.104.8, 1.105.x < 1.105.6, 1.106.x < 1.106.5",
+      "patched_version": "",
+      "plugin_dir": "plugins/litellm",
+      "script_path": "plugins/litellm/litellm_cve_2026_145672_audit.py",
+      "readme_path": "plugins/litellm/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/litellm/litellm_cve_2026_145672_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/litellm/README.md",
+      "sha256": "0e0d16f90481b87e6c2c28740954361a93fdabe8c21a26ee446ad855a3f93a8d",
+      "cli_usage": "python3 plugins/litellm/litellm_cve_2026_145672_audit.py --target <target>"
+    },
+    {
       "plugin_id": "llama_cpp",
       "title": "llama.cpp ggml RPC Server Heap Out-of-Bounds Write Audit",
       "description": "Passive version check for llama.cpp ggml RPC server heap out-of-bounds write (CVE-2026-137567, CVSS 9.3)",
@@ -2485,6 +2506,27 @@
       "cli_usage": "python3 plugins/siyuan/siyuan_cve_2026_137471_audit.py --target <target>"
     },
     {
+      "plugin_id": "snipe_it",
+      "title": "Snipe-IT Stored XSS & Custom CSS Injection Audit",
+      "description": "Passive version compliance check for Snipe-IT stored XSS and Custom CSS sanitizer bypass vulnerabilities (CVE-2026-145620, CVE-2026-145627, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-145620",
+        "CVE-2026-145627"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Snipe-IT < 8.8.0 (8.7.0–< 8.8.0 for CVE-2026-145627) (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/snipe_it",
+      "script_path": "plugins/snipe_it/snipe_it_cve_2026_145620_audit.py",
+      "readme_path": "plugins/snipe_it/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/snipe_it/snipe_it_cve_2026_145620_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/snipe_it/README.md",
+      "sha256": "74817cd0e3f3b78f57a4c99e11dac346bf9a055e04abf36b87cf5119750cb2f4",
+      "cli_usage": "python3 plugins/snipe_it/snipe_it_cve_2026_145620_audit.py --target <target>"
+    },
+    {
       "plugin_id": "sogo_groupware",
       "title": "Alinto SOGo Groupware SAML & Sieve Audit",
       "description": "Passive version compliance check for Alinto SOGo Groupware (CVE-2026-127131 & CVE-2026-127111).",
@@ -3144,6 +3186,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_base_booking/README.md",
       "sha256": "8832bdf4281cf10f010c44c2c9031080d035b840df153bca880a1c7c1ee097d0",
       "cli_usage": "python3 plugins/wordpress/wp_base_booking/wp_base_booking_cve_2026_124970_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wp_booknetic",
+      "title": "Booknetic SQL Injection Compliance Audit",
+      "description": "Passive version check for WordPress Booknetic SQL injection vulnerability (CVE-2026-138480, CVSS 9.3)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-138480"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Booknetic (booknetic) < 6.2.0",
+      "patched_version": "6.2.0+",
+      "plugin_dir": "plugins/wordpress/wp_booknetic",
+      "script_path": "plugins/wordpress/wp_booknetic/wp_booknetic_cve_2026_138480_audit.py",
+      "readme_path": "plugins/wordpress/wp_booknetic/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_booknetic/wp_booknetic_cve_2026_138480_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_booknetic/README.md",
+      "sha256": "6745a32829fe9a6c67b70f769e45fe99cc6ae85f07e160262773a8407ee24ba7",
+      "cli_usage": "python3 plugins/wordpress/wp_booknetic/wp_booknetic_cve_2026_138480_audit.py --target <target>"
     },
     {
       "plugin_id": "wp_chatterbug_forms",
@@ -3848,6 +3910,26 @@
       "cli_usage": "python3 plugins/wordpress/wp_product_input_fields_woocommerce/wp_product_input_fields_woocommerce_cve_2026_104998_audit.py --target <target>"
     },
     {
+      "plugin_id": "wp_quiz_master_next",
+      "title": "Quiz And Survey Master Object Injection Audit",
+      "description": "Passive version check for WordPress Quiz And Survey Master deserialization / object injection vulnerability (CVE-2026-141056, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-141056"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Quiz And Survey Master (quiz-master-next) < 11.3.3",
+      "patched_version": "11.3.3+",
+      "plugin_dir": "plugins/wordpress/wp_quiz_master_next",
+      "script_path": "plugins/wordpress/wp_quiz_master_next/wp_quiz_master_next_cve_2026_141056_audit.py",
+      "readme_path": "plugins/wordpress/wp_quiz_master_next/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_quiz_master_next/wp_quiz_master_next_cve_2026_141056_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_quiz_master_next/README.md",
+      "sha256": "d6443f9c94a040ea21004bba7c85c79e203e614eff7de38c18105ff2b59bd6c0",
+      "cli_usage": "python3 plugins/wordpress/wp_quiz_master_next/wp_quiz_master_next_cve_2026_141056_audit.py --target <target>"
+    },
+    {
       "plugin_id": "wp_registration_form_woocommerce",
       "title": "Registration Form for WooCommerce Privilege Escalation Audit",
       "description": "Audit web endpoints for WordPress Registration Form for WooCommerce Privilege Escalation (CVE-2026-119075).",
@@ -4086,6 +4168,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_webinar_ignition/README.md",
       "sha256": "6ee62133178076c9b8659630d4a268e8d7b1753c0efa28639b4c9114796e63ce",
       "cli_usage": "python3 plugins/wordpress/wp_webinar_ignition/wp_webinar_ignition_cve_2026_135933_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wp_woocommerce_multilingual",
+      "title": "WooCommerce Multilingual & Multicurrency Code Injection Audit",
+      "description": "Passive version check for WordPress WooCommerce Multilingual & Multicurrency code injection vulnerability (CVE-2026-141060, CVSS 9.4)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-141060"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.4,
+      "affected_systems": "WooCommerce Multilingual & Multicurrency (woocommerce-multilingual) < 5.9.2",
+      "patched_version": "5.9.2+",
+      "plugin_dir": "plugins/wordpress/wp_woocommerce_multilingual",
+      "script_path": "plugins/wordpress/wp_woocommerce_multilingual/wp_woocommerce_multilingual_cve_2026_141060_audit.py",
+      "readme_path": "plugins/wordpress/wp_woocommerce_multilingual/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_woocommerce_multilingual/wp_woocommerce_multilingual_cve_2026_141060_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_woocommerce_multilingual/README.md",
+      "sha256": "69600382016055d601eb945fe4e2fd3b6c68627497878a1f61564f376f0c7ef5",
+      "cli_usage": "python3 plugins/wordpress/wp_woocommerce_multilingual/wp_woocommerce_multilingual_cve_2026_141060_audit.py --target <target>"
     },
     {
       "plugin_id": "wp_woocommerce_wishlist",

@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-195-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-462%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-200-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-469%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -113,12 +113,13 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Vite & `vite-plus` Dev Server Virtual Module Escaping Audit** | **CVE-2026-140097** | `CRITICAL 9.1` | Vite `4.0.0`–`< 6.4.6`, `7.0.0`–`< 7.3.8`, `8.0.0`–`< 8.1.7`, `8.2.0`–`< 8.2.5`, `8.3.0`–`< 8.3.7` & `vite-plus < 1.5.1` | [`plugins/vite/`](plugins/vite/) | `python plugins/vite/vite_cve_2026_140097_audit.py --target <target>` |
 | **Google Gemini CLI & `run-gemini-cli` GitHub Action Workflow Audit** | **CVE-2026-85259** | `CRITICAL 10.0` | Google Gemini CLI & `run-gemini-cli` GitHub Action `< 2026-05-12` | [`plugins/google_gemini_cli/`](plugins/google_gemini_cli/) | `python plugins/google_gemini_cli/google_gemini_cli_cve_2026_85259_audit.py --target <target>` |
 | **Android 17 QPR2 8-CVE Security Patch Level Compliance Audit** | **CVE-2026-58983** / **CVE-2026-58982** / **CVE-2026-49929** / **CVE-2026-59024** | `CRITICAL 9.8` | Android `17-qpr2` / Security Patch Level `< 2026-12-05` (8 CVEs) | [`plugins/android/`](plugins/android/) | `python plugins/android/android_cve_2026_58983_audit.py --target <target>` |
-| **ARTEX Auth Rate-Limiting & First-Run Setup Bypass Audit** | **CVE-2026-140365** / **CVE-2026-140422** | `CRITICAL 9.2` | ARTEX `0.4.0` to `< 0.5.1` (`< 0.5.0` for CVE-2026-140422) (2 CVEs) | [`plugins/artex/`](plugins/artex/) | `python plugins/artex/artex_cve_2026_140365_audit.py --target <target>` |
+| **ARTEX Auth Rate-Limiting, First-Run Setup & IP Pinning Audit** | **CVE-2026-145659** / **CVE-2026-140365** / **CVE-2026-140422** | `CRITICAL 9.3` | ARTEX `0.4.0` to `< 0.5.1` & `0.6.0` to `< 0.7.0` (3 CVEs) | [`plugins/artex/`](plugins/artex/) | `python plugins/artex/artex_cve_2026_140365_audit.py --target <target>` |
 | **Spring Boot Actuator & Request Matcher Compliance Audit** | **CVE-2026-59411** / **CVE-2026-59414** | `CRITICAL 9.1` | Spring Boot `< 2.7.36`, `3.0–3.4 < 3.4.19`, `3.5 < 3.5.18`, `4.0 < 4.0.9.1/4.0.10`, `4.1 < 4.1.2.1/4.1.3` (2 CVEs) | [`plugins/spring_boot/`](plugins/spring_boot/) | `python plugins/spring_boot/spring_boot_cve_2026_59411_audit.py --target <target>` |
 | **Docker MCP Gateway Auth & Dynamic Tool Authorization Audit** | **CVE-2026-76092** / **CVE-2026-76099** | `CRITICAL 9.2` | Docker MCP Gateway `0.9.3` to `< 0.43.1` (2 CVEs) | [`plugins/mcp_gateway/`](plugins/mcp_gateway/) | `python plugins/mcp_gateway/mcp_gateway_cve_2026_76092_audit.py --target <target>` |
 | **Django ORM Lookup SQL Injection Compliance Audit** | **CVE-2026-132092** | `CRITICAL 9.3` | Django `5.2 < 5.2.20`, `6.0 < 6.0.11`, `6.1 < 6.1.4` (and EOL `< 5.2.0`) | [`plugins/django/`](plugins/django/) | `python plugins/django/django_cve_2026_132092_audit.py --target <target>` |
 | **RabbitMQ Management OIDC Token Proxy Auth Audit** | **CVE-2026-144233** | `CRITICAL 9.1` | RabbitMQ `rabbitmq-server` `4.2.9–<4.2.13`, `4.3.3–<4.3.8`, `4.4.0` | [`plugins/rabbitmq/`](plugins/rabbitmq/) | `python plugins/rabbitmq/rabbitmq_cve_2026_144233_audit.py --target <target>` |
 | **Apache Camel (`camel-netty-http`) Auth Compliance Audit** | **CVE-2026-115689** | `CRITICAL 9.1` | Apache Camel `4.0.0–<4.18.6`, `4.19.0–<4.22.3`, `4.23.0–<4.24.0` | [`plugins/apache_camel/`](plugins/apache_camel/) | `python plugins/apache_camel/apache_camel_cve_2026_115689_audit.py --target <target>` |
+| **BerriAI LiteLLM Proxy File Read Compliance Audit** | **CVE-2026-145672** | `CRITICAL 10.0` | BerriAI LiteLLM `< 1.103.10`, `1.104.x < 1.104.8`, `1.105.x < 1.105.6`, `1.106.x < 1.106.5` | [`plugins/litellm/`](plugins/litellm/) | `python plugins/litellm/litellm_cve_2026_145672_audit.py --target <target>` |
 
 ---
 
@@ -173,11 +174,12 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **dotCMS 8-CVE Critical Compliance Audit** | **CVE-2026-126099** / **CVE-2026-115523** / **CVE-2026-126106** | `CRITICAL 9.4` | dotCMS `< 26.11.09-01` & `25.07.10 LTS < v28` (8 CVEs) | [`plugins/dotcms/`](plugins/dotcms/) | `python plugins/dotcms/dotcms_cve_2026_126099_audit.py --target <target>` |
 | **ZohoCorp ManageEngine Applications Manager Management Socket RCE Audit** | **CVE-2026-121827** | `CRITICAL 9.8` | ManageEngine Applications Manager `<= 182800` (`< 182801`) | [`plugins/manageengine_appmanager/`](plugins/manageengine_appmanager/) | `python plugins/manageengine_appmanager/manageengine_appmanager_cve_2026_121827_audit.py --target <target>` |
 | **ZKTeco BioTime Pro Command Injection & Crypto Key Audit** | **CVE-2026-118323** / **CVE-2026-118325** | `CRITICAL 9.3` | ZKTeco BioTime Pro `< 2.0.2` (2 CVEs) | [`plugins/zkteco_biotime_pro/`](plugins/zkteco_biotime_pro/) | `python plugins/zkteco_biotime_pro/zkteco_biotime_pro_cve_2026_118323_audit.py --target <target>` |
+| **Snipe-IT Stored XSS & Custom CSS Injection Audit** | **CVE-2026-145620** / **CVE-2026-145627** | `CRITICAL 9.3` | Snipe-IT `< 8.8.0` (`8.7.0`–`< 8.8.0` for CVE-2026-145627) (2 CVEs) | [`plugins/snipe_it/`](plugins/snipe_it/) | `python plugins/snipe_it/snipe_it_cve_2026_145620_audit.py --target <target>` |
 
 ---
 
-## 🌐 5. WordPress & WooCommerce Ecosystem (58 Plugins)
+## 🌐 5. WordPress & WooCommerce Ecosystem (61 Plugins)
 
-All 58 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
+All 61 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
 
 👉 **[Open the WordPress & WooCommerce Security Plugins Catalog (`plugins/wordpress/README.md`)](plugins/wordpress/README.md)**

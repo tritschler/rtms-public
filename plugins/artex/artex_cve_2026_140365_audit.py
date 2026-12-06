@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
-RTMS Audit Plugin — ARTEX Authentication & First-Run Setup Compliance Audit
+RTMS Audit Plugin — ARTEX Authentication, First-Run Setup & IP Pinning Compliance Audit
 Target CVEs:
+  - CVE-2026-145659 (CVSS v4.0: 9.3, Critical): ARTEX 0.6.0 before 0.7.0 contains
+    an IP pinning bypass vulnerability letting proxy-routed requests skip the
+    target gate's approved-address check.
   - CVE-2026-140365 (CVSS v4.0: 9.2, Critical): ARTEX 0.4.0 before 0.5.1 lacks
     rate limiting, lockout, or backoff on authentication and permits weak
     8-character admin passwords.
@@ -9,9 +12,10 @@ Target CVEs:
     contains an authentication bypass in uninitialized first-run setup handling.
 
 Affected Versions:
-  - ARTEX 0.4.0 to < 0.5.0: affected by CVE-2026-140365 and CVE-2026-140422
-  - ARTEX 0.5.0 to < 0.5.1: affected by CVE-2026-140365
-  - Fixed in: 0.5.1+
+  - ARTEX 0.4.0 to < 0.5.0: affected by CVE-2026-140365 and CVE-2026-140422 (fixed in 0.5.1)
+  - ARTEX 0.5.0 to < 0.5.1: affected by CVE-2026-140365 (fixed in 0.5.1)
+  - ARTEX 0.6.0 to < 0.7.0: affected by CVE-2026-145659 (fixed in 0.7.0)
+  - Latest patched baseline: 0.7.0+
 
 Strictly read-only passive version compliance check via public ARTEX health/version
 endpoints (default port 8787) or supplied version string.
@@ -33,7 +37,7 @@ except ImportError:
             self.options = options or {}
 
 
-ARTEX_CVES: List[str] = ["CVE-2026-140365", "CVE-2026-140422"]
+ARTEX_CVES: List[str] = ["CVE-2026-140365", "CVE-2026-140422", "CVE-2026-145659"]
 
 
 def parse_artex_version(text: str) -> Optional[Tuple[int, int, int]]:
@@ -64,24 +68,33 @@ def is_artex_version_vulnerable(version: Tuple[int, int, int]) -> Tuple[bool, st
     Return (is_vulnerable, fixed_version, matching_cves) for ARTEX:
       - 0.4.0 <= version < 0.5.0 -> CVE-2026-140365, CVE-2026-140422 (fixed in 0.5.1)
       - 0.5.0 <= version < 0.5.1 -> CVE-2026-140365 (fixed in 0.5.1)
-      - >= 0.5.1 or < 0.4.0 -> Not affected
+      - 0.6.0 <= version < 0.7.0 -> CVE-2026-145659 (fixed in 0.7.0)
+      - Otherwise (< 0.4.0, 0.5.1–0.5.x, >= 0.7.0) -> Not affected
     """
     matched: List[str] = []
     if (0, 4, 0) <= version < (0, 5, 1):
         matched.append("CVE-2026-140365")
     if (0, 4, 0) <= version < (0, 5, 0):
         matched.append("CVE-2026-140422")
-    return (len(matched) > 0, "0.5.1", matched)
+    if (0, 6, 0) <= version < (0, 7, 0):
+        matched.append("CVE-2026-145659")
+
+    if "CVE-2026-145659" in matched:
+        return (True, "0.7.0", matched)
+    if matched:
+        return (True, "0.5.1", matched)
+    return (False, "0.7.0", matched)
 
 
 class ArtexAuditPlugin(BasePlugin):
     name = "artex_cve_2026_140365_audit"
     description = (
-        "Passive version compliance check for ARTEX authentication rate-limiting and first-run "
-        "setup bypass flaws (CVE-2026-140365, CVE-2026-140422, CVSS 9.2)"
+        "Passive version compliance check for ARTEX authentication rate-limiting, first-run "
+        "setup bypass, and proxy IP pinning bypass flaws (CVE-2026-140365, CVE-2026-140422, "
+        "CVE-2026-145659, CVSS 9.3)"
     )
     author = "RTMS Security Team"
-    version = "1.0.0"
+    version = "1.1.0"
 
     def __init__(self, target: str = "", options: Optional[Dict] = None):
         self.target = target
@@ -89,12 +102,13 @@ class ArtexAuditPlugin(BasePlugin):
         self.info = {
             "name": "artex_cve_2026_140365_audit",
             "description": (
-                "Passive version compliance check for ARTEX authentication rate-limiting and first-run "
-                "setup bypass flaws (CVE-2026-140365, CVE-2026-140422, CVSS 9.2)"
+                "Passive version compliance check for ARTEX authentication rate-limiting, first-run "
+                "setup bypass, and proxy IP pinning bypass flaws (CVE-2026-140365, CVE-2026-140422, "
+                "CVE-2026-145659, CVSS 9.3)"
             ),
             "severity": "CRITICAL",
-            "cve": "CVE-2026-140365, CVE-2026-140422",
-            "version": "1.0.0",
+            "cve": "CVE-2026-140365, CVE-2026-140422, CVE-2026-145659",
+            "version": "1.1.0",
         }
 
     def check_requirements(self, target_ip: str = "", target_services: object = None) -> bool:
@@ -164,7 +178,7 @@ class ArtexAuditPlugin(BasePlugin):
                 "cve": list(ARTEX_CVES),
                 "severity": "INFO",
                 "finding": "Could not passively determine ARTEX version.",
-                "remediation": "Upgrade ARTEX to version 0.5.1 or later and restrict access to port 8787.",
+                "remediation": "Upgrade ARTEX to version 0.7.0 or later and restrict access to port 8787.",
                 "evidence": evidence,
             }
 
@@ -177,7 +191,7 @@ class ArtexAuditPlugin(BasePlugin):
                 "cve": list(ARTEX_CVES),
                 "severity": "INFO",
                 "finding": f"Unrecognized ARTEX version format: '{raw_version}'.",
-                "remediation": "Upgrade ARTEX to version 0.5.1 or later.",
+                "remediation": "Upgrade ARTEX to version 0.7.0 or later.",
                 "evidence": evidence,
             }
 
@@ -185,13 +199,14 @@ class ArtexAuditPlugin(BasePlugin):
         ver_display = f"{parsed[0]}.{parsed[1]}.{parsed[2]}"
 
         if vuln:
+            cvss_score = 9.3 if "CVE-2026-145659" in matched_cves else 9.2
             return {
                 "plugin": self.name,
                 "target": self.target,
                 "status": "Vulnerable",
                 "cve": matched_cves,
                 "severity": "CRITICAL",
-                "cvss": 9.2,
+                "cvss": cvss_score,
                 "detected_version": ver_display,
                 "fixed_version": fixed,
                 "finding": (
@@ -199,8 +214,8 @@ class ArtexAuditPlugin(BasePlugin):
                     f"(fixed in {fixed})."
                 ),
                 "remediation": (
-                    f"Upgrade ARTEX to version {fixed} or later immediately and restrict network "
-                    f"exposure of the administration port."
+                    f"Upgrade ARTEX to version {fixed} or later (latest patched baseline 0.7.0+) "
+                    f"immediately and restrict network exposure of the administration port."
                 ),
                 "evidence": evidence,
             }
@@ -213,14 +228,18 @@ class ArtexAuditPlugin(BasePlugin):
             "severity": "NONE",
             "detected_version": ver_display,
             "fixed_version": fixed,
-            "finding": f"ARTEX {ver_display} is not within the affected 0.4.0–<0.5.1 version range.",
+            "finding": (
+                f"ARTEX {ver_display} is not within the affected 0.4.0–<0.5.1 or 0.6.0–<0.7.0 version ranges."
+            ),
             "remediation": "No action required.",
             "evidence": evidence,
         }
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="ARTEX CVE-2026-140365 / CVE-2026-140422 Passive Audit")
+    parser = argparse.ArgumentParser(
+        description="ARTEX CVE-2026-140365 / CVE-2026-140422 / CVE-2026-145659 Passive Audit"
+    )
     parser.add_argument("--target", required=True, help="Target ARTEX URL or hostname (default port 8787)")
     parser.add_argument("--version", dest="artex_version", help="Override detected ARTEX version string")
     args = parser.parse_args()
