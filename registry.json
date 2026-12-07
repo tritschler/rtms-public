@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 201,
-  "total_cves": 470,
+  "total_plugins": 204,
+  "total_cves": 473,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -1659,6 +1659,26 @@
       "cli_usage": "python3 plugins/mediawiki/mediawiki_cve_2026_132726_audit.py --target <target>"
     },
     {
+      "plugin_id": "memphis",
+      "title": "Memphis Broker Default Root Credential Compliance Audit",
+      "description": "Passive version compliance check for Memphis broker hardcoded default root password vulnerability (CVE-2026-145825, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-145825"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Memphis <= 1.4.4",
+      "patched_version": "",
+      "plugin_dir": "plugins/memphis",
+      "script_path": "plugins/memphis/memphis_cve_2026_145825_audit.py",
+      "readme_path": "plugins/memphis/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/memphis/memphis_cve_2026_145825_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/memphis/README.md",
+      "sha256": "b33a6181553f7683744ef2cf3c2d99d8864aafd6a51d40ee1e8e52feddebce89",
+      "cli_usage": "python3 plugins/memphis/memphis_cve_2026_145825_audit.py --target <target>"
+    },
+    {
       "plugin_id": "mendix_oidc",
       "title": "Mendix OIDC Provider JWT Integrity Validation Bypass Audit",
       "description": "Passive version check for Mendix OIDC Provider JWT token introspection validation bypass (CVE-2026-124981, CVSS 9.4)",
@@ -1796,6 +1816,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nable_ncentral/README.md",
       "sha256": "7b5d29d11114d959aa2d5422fffa5438483daac999176e855bbb5d33db4e2f77",
       "cli_usage": "python3 plugins/nable_ncentral/nable_ncentral_cve_2026_129280_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "nebulagraph",
+      "title": "NebulaGraph MetaService Authentication Compliance Audit",
+      "description": "Passive version compliance check for NebulaGraph metad Thrift MetaService missing authentication vulnerability (CVE-2026-145810, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-145810"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "NebulaGraph <= 3.8.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/nebulagraph",
+      "script_path": "plugins/nebulagraph/nebulagraph_cve_2026_145810_audit.py",
+      "readme_path": "plugins/nebulagraph/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nebulagraph/nebulagraph_cve_2026_145810_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nebulagraph/README.md",
+      "sha256": "42c5edf667f4955e6e27fbca51b2a83bc1af51d2c9778ffbc59a95931c99271e",
+      "cli_usage": "python3 plugins/nebulagraph/nebulagraph_cve_2026_145810_audit.py --target <target>"
     },
     {
       "plugin_id": "nexus_repository",
@@ -2484,6 +2524,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/sharepoint/README.md",
       "sha256": "e6bdb6ce529a89d98f595637288e363664a9319f433b870964303c38742188d4",
       "cli_usage": "python3 plugins/sharepoint/sharepoint_cve_2026_120002_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "shibboleth_sp",
+      "title": "Shibboleth Service Provider / OpenSAML C++ SAML Validation Audit",
+      "description": "Passive version compliance check for OpenSAML C++ and Shibboleth Service Provider SAML access control bypass vulnerability (CVE-2026-145755, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-145755"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "OpenSAML C++ < 3.3.2 / Shibboleth SP < 3.6.1 (Windows)",
+      "patched_version": "",
+      "plugin_dir": "plugins/shibboleth_sp",
+      "script_path": "plugins/shibboleth_sp/shibboleth_sp_cve_2026_145755_audit.py",
+      "readme_path": "plugins/shibboleth_sp/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/shibboleth_sp/shibboleth_sp_cve_2026_145755_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/shibboleth_sp/README.md",
+      "sha256": "fc39c7cf040f6a341e425a278f1e46d4ea461c7e39785c724cced373c6ccccbe",
+      "cli_usage": "python3 plugins/shibboleth_sp/shibboleth_sp_cve_2026_145755_audit.py --target <target>"
     },
     {
       "plugin_id": "siyuan",

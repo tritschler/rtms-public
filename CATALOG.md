@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-200-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-469%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-203-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-472%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -52,6 +52,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **FreeIPA & 389 Directory Server Multi-CVE Compliance Audit** | **CVE-2026-108122** / **CVE-2026-115422** / **CVE-2026-90958** / **CVE-2026-107934** | `CRITICAL 9.8` | FreeIPA `< 4.13.0` (RHEL 6–10), 389 Directory Server `< 3.2.0`, RHDS 11–13 (4 CVEs) | [`plugins/freeipa_389ds/`](plugins/freeipa_389ds/) | `python plugins/freeipa_389ds/freeipa_389ds_cve_2026_108122_audit.py --target <target>` |
 | **ZITADEL IAM Login V2 Auth & OIDC/SAML Session Audit** | **CVE-2026-140409** / **CVE-2026-140412** | `CRITICAL 9.1` | ZITADEL `4.0.0` to `< 4.20.3` (2 CVEs) | [`plugins/zitadel/`](plugins/zitadel/) | `python plugins/zitadel/zitadel_cve_2026_140409_audit.py --target <target>` |
 | **Python `certifi` Revoked emSign Root CA Store Audit** | **CVE-2026-144304** | `CRITICAL 9.1` | Python `certifi` `2019.03.09` to `< 2026.10.18` | [`plugins/python_certifi/`](plugins/python_certifi/) | `python plugins/python_certifi/python_certifi_cve_2026_144304_audit.py --target <target>` |
+| **Shibboleth Service Provider / OpenSAML C++ SAML Validation Audit** | **CVE-2026-145755** | `CRITICAL 9.1` | OpenSAML C++ `< 3.3.2` / Shibboleth SP `< 3.6.1` (Windows) | [`plugins/shibboleth_sp/`](plugins/shibboleth_sp/) | `python plugins/shibboleth_sp/shibboleth_sp_cve_2026_145755_audit.py --target <target>` |
 
 ---
 
@@ -120,6 +121,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **RabbitMQ Management OIDC Token Proxy Auth Audit** | **CVE-2026-144233** | `CRITICAL 9.1` | RabbitMQ `rabbitmq-server` `4.2.9–<4.2.13`, `4.3.3–<4.3.8`, `4.4.0` | [`plugins/rabbitmq/`](plugins/rabbitmq/) | `python plugins/rabbitmq/rabbitmq_cve_2026_144233_audit.py --target <target>` |
 | **Apache Camel (`camel-netty-http`) Auth Compliance Audit** | **CVE-2026-115689** | `CRITICAL 9.1` | Apache Camel `4.0.0–<4.18.6`, `4.19.0–<4.22.3`, `4.23.0–<4.24.0` | [`plugins/apache_camel/`](plugins/apache_camel/) | `python plugins/apache_camel/apache_camel_cve_2026_115689_audit.py --target <target>` |
 | **BerriAI LiteLLM Proxy File Read Compliance Audit** | **CVE-2026-145672** | `CRITICAL 10.0` | BerriAI LiteLLM `< 1.103.10`, `1.104.x < 1.104.8`, `1.105.x < 1.105.6`, `1.106.x < 1.106.5` | [`plugins/litellm/`](plugins/litellm/) | `python plugins/litellm/litellm_cve_2026_145672_audit.py --target <target>` |
+| **NebulaGraph MetaService Authentication Compliance Audit** | **CVE-2026-145810** | `CRITICAL 9.3` | NebulaGraph `<= 3.8.0` | [`plugins/nebulagraph/`](plugins/nebulagraph/) | `python plugins/nebulagraph/nebulagraph_cve_2026_145810_audit.py --target <target>` |
+| **Memphis Broker Default Root Credential Compliance Audit** | **CVE-2026-145825** | `CRITICAL 9.3` | Memphis `<= 1.4.4` | [`plugins/memphis/`](plugins/memphis/) | `python plugins/memphis/memphis_cve_2026_145825_audit.py --target <target>` |
 
 ---
 
