@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 204,
-  "total_cves": 473,
+  "total_plugins": 210,
+  "total_cves": 484,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -1457,8 +1457,8 @@
     },
     {
       "plugin_id": "linux_kernel",
-      "title": "Linux Kernel 18-CVE Critical Compliance Audit",
-      "description": "Linux Kernel 18-CVE Passive Compliance Audit",
+      "title": "Linux Kernel 21-CVE Critical Compliance Audit",
+      "description": "Linux Kernel 21-CVE Passive Compliance Audit",
       "domain": "enterprise",
       "cves": [
         "CVE-2026-100051",
@@ -1475,6 +1475,9 @@
         "CVE-2026-143152",
         "CVE-2026-143156",
         "CVE-2026-143211",
+        "CVE-2026-143522",
+        "CVE-2026-143551",
+        "CVE-2026-143754",
         "CVE-2026-99858",
         "CVE-2026-99891",
         "CVE-2026-99894",
@@ -1482,14 +1485,14 @@
       ],
       "severity": "CRITICAL",
       "cvss": 9.8,
-      "affected_systems": "Linux Kernel < 6.12.119, < 6.18.65, < 7.3.6 across tcp/ktls, xprtrdma, ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (18 CVEs)",
+      "affected_systems": "Linux Kernel < 6.12.121, < 6.18.67, < 7.3.8 across net/decapsulation, RDMA/srpt, bcm4908_enet, tcp/ktls, xprtrdma, ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (21 CVEs)",
       "patched_version": "",
       "plugin_dir": "plugins/linux_kernel",
       "script_path": "plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py",
       "readme_path": "plugins/linux_kernel/README.md",
       "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py",
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/linux_kernel/README.md",
-      "sha256": "f1facdfc2a33acc158b6c77f8ff91b70027f81240f5b88b8448db0e44f486e5d",
+      "sha256": "d3a3af0f42542a5985ffcb90841a709c9182425a3c51dba5b552e2a6fd05e078",
       "cli_usage": "python3 plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target <target>"
     },
     {
@@ -1697,6 +1700,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mendix_oidc/README.md",
       "sha256": "9582c646957db94bfc5da7833519111e56ee0c709b62c4ac3cc13c955bfa3070",
       "cli_usage": "python3 plugins/mendix_oidc/mendix_oidc_cve_2026_124981_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "microsoft_exchange",
+      "title": "Microsoft Exchange Server XSS & Spoofing Compliance Audit",
+      "description": "Passive version compliance check for Microsoft Exchange Server 2016/2019/SE XSS spoofing vulnerability (CVE-2026-145693, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-145693"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Exchange Server 2016 (CU1–CU23), 2019 (CU1–CU15), SE <= 15.02.2562.057",
+      "patched_version": "",
+      "plugin_dir": "plugins/microsoft_exchange",
+      "script_path": "plugins/microsoft_exchange/microsoft_exchange_cve_2026_145693_audit.py",
+      "readme_path": "plugins/microsoft_exchange/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/microsoft_exchange/microsoft_exchange_cve_2026_145693_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/microsoft_exchange/README.md",
+      "sha256": "d7463d1ddbe83d4894156eb5bc46847dbb0abeeb85fb174be91ed9b87723ff23",
+      "cli_usage": "python3 plugins/microsoft_exchange/microsoft_exchange_cve_2026_145693_audit.py --target <target>"
     },
     {
       "plugin_id": "mitel_openscape",
@@ -1922,6 +1945,27 @@
       "cli_usage": "python3 plugins/nomachine/nomachine_cve_2026_114549_audit.py --target <target>"
     },
     {
+      "plugin_id": "onlyoffice_workspace",
+      "title": "ONLYOFFICE Workspace Auth Token & ViewState Integrity Audit",
+      "description": "Passive version compliance check for ONLYOFFICE Workspace shared default token signing key and ViewState integrity flaws (CVE-2026-142118 / CVE-2026-142119, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-142118",
+        "CVE-2026-142119"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "ONLYOFFICE Workspace <= 12.8.0 (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/onlyoffice_workspace",
+      "script_path": "plugins/onlyoffice_workspace/onlyoffice_workspace_cve_2026_142118_audit.py",
+      "readme_path": "plugins/onlyoffice_workspace/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/onlyoffice_workspace/onlyoffice_workspace_cve_2026_142118_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/onlyoffice_workspace/README.md",
+      "sha256": "41e513a0924cd255257574adec4ae46edec8c725ec84e0c48c39f40b27ebc21e",
+      "cli_usage": "python3 plugins/onlyoffice_workspace/onlyoffice_workspace_cve_2026_142118_audit.py --target <target>"
+    },
+    {
       "plugin_id": "openam",
       "title": "OpenAM Live Session Token & Auth Bypass Audit",
       "description": "Audit HTTP/HTTPS endpoints for OpenAM CVE-2026-123551 / CVE-2026-123550 / CVE-2026-123549.",
@@ -1942,6 +1986,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/openam/README.md",
       "sha256": "a5f2dd541db8105261c67b94489e48628dfe9167b1513f58a7e150b7b465e6ef",
       "cli_usage": "python3 plugins/openam/openam_cve_2026_123551_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "openbao",
+      "title": "OpenBao Inline Auth & Workflow Operation Validation Audit",
+      "description": "Passive version compliance check for OpenBao inline authentication and workflow request validation vulnerability (CVE-2026-104088, CVSS 9.2)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-104088"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "OpenBao < 2.6.2",
+      "patched_version": "",
+      "plugin_dir": "plugins/openbao",
+      "script_path": "plugins/openbao/openbao_cve_2026_104088_audit.py",
+      "readme_path": "plugins/openbao/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/openbao/openbao_cve_2026_104088_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/openbao/README.md",
+      "sha256": "0928131718ad6d2675824afe9cc89aa289d7f3b448341a0996ac7a690dabbf72",
+      "cli_usage": "python3 plugins/openbao/openbao_cve_2026_104088_audit.py --target <target>"
     },
     {
       "plugin_id": "opencti",
@@ -2452,6 +2516,67 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/redpanda_connect/README.md",
       "sha256": "5604397f3a3d37f611d903bbea0d34191b7a00042d9d6a43396b3c336684b434",
       "cli_usage": "python3 plugins/redpanda_connect/redpanda_connect_cve_2026_123270_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "sap_cloud_sdk_js",
+      "title": "SAP Cloud SDK for JavaScript OpenAPI Generator Code Injection Audit",
+      "description": "Passive version compliance check for SAP Cloud SDK for JavaScript OpenAPI Generator code injection vulnerability (CVE-2026-120166, CVSS 9.6)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-120166"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.6,
+      "affected_systems": "@sap-cloud-sdk/openapi-generator >= 1.41.0, < 4.9.2",
+      "patched_version": "",
+      "plugin_dir": "plugins/sap_cloud_sdk_js",
+      "script_path": "plugins/sap_cloud_sdk_js/sap_cloud_sdk_js_cve_2026_120166_audit.py",
+      "readme_path": "plugins/sap_cloud_sdk_js/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/sap_cloud_sdk_js/sap_cloud_sdk_js_cve_2026_120166_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/sap_cloud_sdk_js/README.md",
+      "sha256": "30ae727d66c025ee4100382cd8a2748931bd7a0bf910dbc0cb294cafc3d65db2",
+      "cli_usage": "python3 plugins/sap_cloud_sdk_js/sap_cloud_sdk_js_cve_2026_120166_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "sap_commerce_cloud",
+      "title": "SAP Commerce Cloud yForms External Access Configuration Audit",
+      "description": "Passive version compliance check for SAP Commerce Cloud yForms unintended external access configuration flaw (CVE-2026-120171, CVSS 10.0)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-120171"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "SAP Commerce Cloud COM_CLOUD 2211-JDK21",
+      "patched_version": "",
+      "plugin_dir": "plugins/sap_commerce_cloud",
+      "script_path": "plugins/sap_commerce_cloud/sap_commerce_cloud_cve_2026_120171_audit.py",
+      "readme_path": "plugins/sap_commerce_cloud/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/sap_commerce_cloud/sap_commerce_cloud_cve_2026_120171_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/sap_commerce_cloud/README.md",
+      "sha256": "379b998daa6d4ff4a5ff9a304d5554543eacdc4bdc297b8ae518b8e83e173adf",
+      "cli_usage": "python3 plugins/sap_commerce_cloud/sap_commerce_cloud_cve_2026_120171_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "sap_hana",
+      "title": "SAP HANA & Web Dispatcher EPP Memory Corruption Audit",
+      "description": "Passive version compliance check for SAP HANA HDB 2.00 SQL protocol handler and SAP Web Dispatcher EPP memory corruption flaws (CVE-2026-120172 / CVE-2026-120161, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-120161",
+        "CVE-2026-120172"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "SAP HANA HDB 2.00, Web Dispatcher 7.22_EXT/7.53/7.54/7.77/7.93, CONTSERV, XSA (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/sap_hana",
+      "script_path": "plugins/sap_hana/sap_hana_cve_2026_120172_audit.py",
+      "readme_path": "plugins/sap_hana/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/sap_hana/sap_hana_cve_2026_120172_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/sap_hana/README.md",
+      "sha256": "ee1e95284c267b03a4fe3f05eddc50b1a1d297a9adc1b27904af7273804f9215",
+      "cli_usage": "python3 plugins/sap_hana/sap_hana_cve_2026_120172_audit.py --target <target>"
     },
     {
       "plugin_id": "sap_netweaver",

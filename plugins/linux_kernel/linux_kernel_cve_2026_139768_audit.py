@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
-RTMS Audit Plugin — Linux Kernel Multi-CVE Critical Compliance Audit (18 Critical CVEs)
-Target CVEs (Nov 30 & Dec 3, 2026 NVD Batches — CVSS 9.1 to 9.8):
+RTMS Audit Plugin — Linux Kernel Multi-CVE Critical Compliance Audit (21 Critical CVEs)
+Target CVEs (Nov 30, Dec 3 & Dec 7, 2026 NVD Batches — CVSS 9.1 to 9.8):
+  - CVE-2026-143754 (CVSS 9.8): net/bcm4908_enet unordered TX ring index accesses (since 5.13; fixed in 6.1.194, 6.6.164, 6.12.121, 6.18.67, 7.3.8).
+  - CVE-2026-143551 (CVSS 9.4): RDMA/srpt indirect RDMA context counter overflow (since 4.7; fixed in 6.1.194, 6.6.164, 6.12.121, 6.18.67, 7.3.8).
+  - CVE-2026-143522 (CVSS 9.8): net receive header offset overflow during decapsulation (since 3.11; fixed in 6.1.194, 6.6.164, 6.12.121, 6.18.67, 7.3.8).
   - CVE-2026-143152 (CVSS 9.8): tcp/ktls slab use-after-free when coalescing segments after FIN (since 3.18).
   - CVE-2026-143156 (CVSS 9.8): xprtrdma unmap_sync/disconnect race condition (since 5.7).
   - CVE-2026-143211 (CVSS 9.3): ptp/kvm/x86 shared clock_pair page freed on encryption failure
@@ -49,8 +52,10 @@ LINUX_KERNEL_CVE_SPECS: List[Tuple[str, float, str, Tuple[int, int, int]]] = [
     ("CVE-2026-139281", 9.1, "netfilter/nf_conntrack", (2, 6, 15)),
     ("CVE-2026-138871", 9.1, "nilfs2", (2, 6, 30)),
     ("CVE-2026-99891", 9.1, "ceph", (2, 6, 34)),
+    ("CVE-2026-143522", 9.8, "net/decapsulation", (3, 11, 0)),
     ("CVE-2026-143152", 9.8, "tcp/ktls", (3, 18, 0)),
     ("CVE-2026-139120", 9.8, "blk-mq", (4, 6, 0)),
+    ("CVE-2026-143551", 9.4, "RDMA/srpt", (4, 7, 0)),
     ("CVE-2026-100051", 9.8, "rds", (4, 10, 0)),
     ("CVE-2026-99895", 9.1, "libceph", (4, 13, 0)),
     ("CVE-2026-99894", 9.8, "libceph", (4, 13, 0)),
@@ -61,6 +66,7 @@ LINUX_KERNEL_CVE_SPECS: List[Tuple[str, float, str, Tuple[int, int, int]]] = [
     ("CVE-2026-139113", 9.8, "rnbd-srv", (5, 8, 0)),
     ("CVE-2026-139112", 9.8, "rnbd-srv", (5, 8, 0)),
     ("CVE-2026-139121", 9.8, "blk-mq", (5, 13, 0)),
+    ("CVE-2026-143754", 9.8, "net/bcm4908_enet", (5, 13, 0)),
     ("CVE-2026-143211", 9.3, "ptp/kvm/x86", (6, 4, 0)),
     ("CVE-2026-100100", 9.8, "nvmet", (6, 16, 0)),
 ]
@@ -81,11 +87,28 @@ _CVE_143211_BACKPORTS: List[Tuple[Tuple[int, int, int], Tuple[int, int, int]]] =
     ((6, 1, 121), (6, 2, 0)),
 ]
 
-# Stable / LTS patched kernel baselines from the Nov 30, 2026 NVD advisory batch
-LINUX_PATCHED_BRANCHES: Dict[Tuple[int, int], Tuple[int, int, int]] = {
+# Stable / LTS patched kernel baselines
+_LINUX_PATCHED_BRANCHES_NOV_DEC3: Dict[Tuple[int, int], Tuple[int, int, int]] = {
     (6, 12): (6, 12, 119),
     (6, 18): (6, 18, 65),
     (7, 3): (7, 3, 6),
+}
+
+_LINUX_PATCHED_BRANCHES_DEC7: Dict[Tuple[int, int], Tuple[int, int, int]] = {
+    (6, 1): (6, 1, 194),
+    (6, 6): (6, 6, 164),
+    (6, 12): (6, 12, 121),
+    (6, 18): (6, 18, 67),
+    (7, 3): (7, 3, 8),
+}
+
+_DEC7_LINUX_CVES = {"CVE-2026-143522", "CVE-2026-143551", "CVE-2026-143754"}
+
+# Overall fully-patched baselines covering all 21 CVEs
+LINUX_PATCHED_BRANCHES: Dict[Tuple[int, int], Tuple[int, int, int]] = {
+    (6, 12): (6, 12, 121),
+    (6, 18): (6, 18, 67),
+    (7, 3): (7, 3, 8),
 }
 
 ALL_LINUX_KERNEL_CVES: List[str] = [spec[0] for spec in LINUX_KERNEL_CVE_SPECS]
@@ -129,11 +152,11 @@ def is_linux_kernel_vulnerable(
     version: Tuple[int, int, int],
 ) -> Tuple[bool, str, List[str], float]:
     """
-    Evaluate a Linux kernel version against the 18 critical CVEs in the Nov 30 & Dec 3, 2026 batches.
+    Evaluate a Linux kernel version against the 21 critical CVEs in the Nov 30, Dec 3, and Dec 7, 2026 batches.
     Returns (is_vulnerable, recommended_fixed_version, matching_cves, max_cvss).
     """
     if version >= (7, 4, 0):
-        return False, "7.3.6", [], 0.0
+        return False, "7.3.8", [], 0.0
 
     branch = (version[0], version[1])
     if branch in LINUX_PATCHED_BRANCHES:
@@ -142,22 +165,31 @@ def is_linux_kernel_vulnerable(
         if version >= fixed_tuple:
             return False, fixed_str, [], 0.0
     else:
-        if version < (6, 12, 119):
-            fixed_str = "6.12.119"
-        elif version < (6, 18, 65):
-            fixed_str = "6.18.65"
+        if version < (6, 12, 121):
+            fixed_str = "6.12.121"
+        elif version < (6, 18, 67):
+            fixed_str = "6.18.67"
         else:
-            fixed_str = "7.3.6"
+            fixed_str = "7.3.8"
 
     matching: List[str] = []
     max_cvss = 0.0
     for cve_id, cvss, _subsys, min_ver in LINUX_KERNEL_CVE_SPECS:
-        if cve_id == "CVE-2026-139121":
-            applies = _matches_139121(version)
-        elif cve_id == "CVE-2026-143211":
-            applies = _matches_143211(version)
+        if cve_id in _DEC7_LINUX_CVES:
+            if branch in _LINUX_PATCHED_BRANCHES_DEC7 and version >= _LINUX_PATCHED_BRANCHES_DEC7[branch]:
+                applies = False
+            else:
+                applies = version >= min_ver
         else:
-            applies = version >= min_ver
+            if branch in _LINUX_PATCHED_BRANCHES_NOV_DEC3 and version >= _LINUX_PATCHED_BRANCHES_NOV_DEC3[branch]:
+                applies = False
+            elif cve_id == "CVE-2026-139121":
+                applies = _matches_139121(version)
+            elif cve_id == "CVE-2026-143211":
+                applies = _matches_143211(version)
+            else:
+                applies = version >= min_ver
+
         if applies:
             matching.append(cve_id)
             if cvss > max_cvss:
@@ -169,12 +201,12 @@ def is_linux_kernel_vulnerable(
 class LinuxKernelAuditPlugin(BasePlugin):
     name = "linux_kernel_cve_2026_139768_audit"
     description = (
-        "Passive kernel version check for 18 Linux kernel critical CVEs across tcp/ktls, xprtrdma, "
-        "ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph/libceph, rds, nilfs2, and netfilter "
-        "(CVE-2026-143152 / CVE-2026-143156 / CVE-2026-139768, CVSS 9.8)"
+        "Passive kernel version check for 21 Linux kernel critical CVEs across net/decapsulation, "
+        "RDMA/srpt, bcm4908_enet, tcp/ktls, xprtrdma, ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, "
+        "ceph/libceph, rds, nilfs2, and netfilter (CVE-2026-143754 / CVE-2026-143522 / CVE-2026-139768, CVSS 9.8)"
     )
     author = "RTMS Security Team"
-    version = "1.1.0"
+    version = "1.2.0"
 
     def __init__(self, target: str = "", options: Optional[Dict] = None):
         self.target = target
@@ -182,19 +214,20 @@ class LinuxKernelAuditPlugin(BasePlugin):
         self.info = {
             "name": "linux_kernel_cve_2026_139768_audit",
             "description": (
-                "Passive kernel version check for 18 Linux kernel critical CVEs across tcp/ktls, xprtrdma, "
-                "ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph/libceph, rds, nilfs2, and netfilter "
-                "(CVE-2026-143152 / CVE-2026-143156 / CVE-2026-139768, CVSS 9.8)"
+                "Passive kernel version check for 21 Linux kernel critical CVEs across net/decapsulation, "
+                "RDMA/srpt, bcm4908_enet, tcp/ktls, xprtrdma, ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, "
+                "ceph/libceph, rds, nilfs2, and netfilter (CVE-2026-143754 / CVE-2026-143522 / CVE-2026-139768, CVSS 9.8)"
             ),
             "severity": "CRITICAL",
             "cve": (
+                "CVE-2026-143754, CVE-2026-143551, CVE-2026-143522, "
                 "CVE-2026-143152, CVE-2026-143156, CVE-2026-143211, CVE-2026-139768, "
                 "CVE-2026-139281, CVE-2026-138871, CVE-2026-99891, CVE-2026-139120, "
                 "CVE-2026-100051, CVE-2026-99895, CVE-2026-99894, CVE-2026-138816, "
                 "CVE-2026-99858, CVE-2026-139115, CVE-2026-139113, CVE-2026-139112, "
                 "CVE-2026-139121, CVE-2026-100100"
             ),
-            "version": "1.1.0",
+            "version": "1.2.0",
         }
 
     def check_requirements(self, target_ip: str = "", target_services: object = None) -> bool:
@@ -253,7 +286,7 @@ class LinuxKernelAuditPlugin(BasePlugin):
                 "cve": list(ALL_LINUX_KERNEL_CVES),
                 "severity": "INFO",
                 "finding": "Could not passively determine Linux kernel version (provide --version from uname -r or host inventory).",
-                "remediation": "Upgrade Linux kernel to 6.12.119+, 6.18.65+, 7.3.6+, or distribution security kernel.",
+                "remediation": "Upgrade Linux kernel to 6.12.121+, 6.18.67+, 7.3.8+, or distribution security kernel.",
                 "evidence": evidence,
             }
 
@@ -266,7 +299,7 @@ class LinuxKernelAuditPlugin(BasePlugin):
                 "cve": list(ALL_LINUX_KERNEL_CVES),
                 "severity": "INFO",
                 "finding": f"Unrecognized Linux kernel version format: '{raw_version}'.",
-                "remediation": "Upgrade Linux kernel to 6.12.119+, 6.18.65+, or 7.3.6+.",
+                "remediation": "Upgrade Linux kernel to 6.12.121+, 6.18.67+, or 7.3.8+.",
                 "evidence": evidence,
             }
 
@@ -308,9 +341,9 @@ class LinuxKernelAuditPlugin(BasePlugin):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Linux Kernel 18-CVE Passive Compliance Audit")
+    parser = argparse.ArgumentParser(description="Linux Kernel 21-CVE Passive Compliance Audit")
     parser.add_argument("--target", required=True, help="Target hostname or IP (use 'localhost' for local Linux)")
-    parser.add_argument("--version", dest="kernel_version", help="Kernel release string (e.g. '6.12.118-generic')")
+    parser.add_argument("--version", dest="kernel_version", help="Kernel release string (e.g. '6.12.120-generic')")
     args = parser.parse_args()
     opts = {"kernel_version": args.kernel_version} if args.kernel_version else {}
     print(LinuxKernelAuditPlugin(args.target, opts).run_audit())

@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-203-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-472%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-209-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-483%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -53,6 +53,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **ZITADEL IAM Login V2 Auth & OIDC/SAML Session Audit** | **CVE-2026-140409** / **CVE-2026-140412** | `CRITICAL 9.1` | ZITADEL `4.0.0` to `< 4.20.3` (2 CVEs) | [`plugins/zitadel/`](plugins/zitadel/) | `python plugins/zitadel/zitadel_cve_2026_140409_audit.py --target <target>` |
 | **Python `certifi` Revoked emSign Root CA Store Audit** | **CVE-2026-144304** | `CRITICAL 9.1` | Python `certifi` `2019.03.09` to `< 2026.10.18` | [`plugins/python_certifi/`](plugins/python_certifi/) | `python plugins/python_certifi/python_certifi_cve_2026_144304_audit.py --target <target>` |
 | **Shibboleth Service Provider / OpenSAML C++ SAML Validation Audit** | **CVE-2026-145755** | `CRITICAL 9.1` | OpenSAML C++ `< 3.3.2` / Shibboleth SP `< 3.6.1` (Windows) | [`plugins/shibboleth_sp/`](plugins/shibboleth_sp/) | `python plugins/shibboleth_sp/shibboleth_sp_cve_2026_145755_audit.py --target <target>` |
+| **OpenBao Inline Auth & Workflow Operation Validation Audit** | **CVE-2026-104088** | `CRITICAL 9.2` | OpenBao `< 2.6.2` | [`plugins/openbao/`](plugins/openbao/) | `python plugins/openbao/openbao_cve_2026_104088_audit.py --target <target>` |
 
 ---
 
@@ -109,7 +110,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Umami Reports API Filter SQL Injection Compliance Audit** | **CVE-2026-138445** | `CRITICAL 9.4` | Umami `<= 3.5.0` | [`plugins/umami/`](plugins/umami/) | `python plugins/umami/umami_cve_2026_138445_audit.py --target <target>` |
 | **David-Crty Databasement Toast Template Neutralization Compliance Audit** | **CVE-2026-138223** | `CRITICAL 10.0` | David-Crty Databasement `<= 1.7.12` (`< 1.7.13`) | [`plugins/databasement/`](plugins/databasement/) | `python plugins/databasement/databasement_cve_2026_138223_audit.py --target <target>` |
 | **Red Hat OpenShift (`openshift-apiserver`) Authorization Compliance Audit** | **CVE-2026-140094** | `CRITICAL 9.9` | Red Hat OpenShift Container Platform `4.x` (`< 4.21.0`) & `5.0.0` | [`plugins/redhat_openshift/`](plugins/redhat_openshift/) | `python plugins/redhat_openshift/redhat_openshift_cve_2026_140094_audit.py --target <target>` |
-| **Linux Kernel 18-CVE Critical Compliance Audit** | **CVE-2026-143152** / **CVE-2026-143156** / **CVE-2026-143211** / **CVE-2026-139768** | `CRITICAL 9.8` | Linux Kernel `< 6.12.119`, `< 6.18.65`, `< 7.3.6` across tcp/ktls, xprtrdma, ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (18 CVEs) | [`plugins/linux_kernel/`](plugins/linux_kernel/) | `python plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target <target>` |
+| **Linux Kernel 21-CVE Critical Compliance Audit** | **CVE-2026-143754** / **CVE-2026-143551** / **CVE-2026-143522** / **CVE-2026-139768** | `CRITICAL 9.8` | Linux Kernel `< 6.12.121`, `< 6.18.67`, `< 7.3.8` across net/decapsulation, RDMA/srpt, bcm4908_enet, tcp/ktls, xprtrdma, ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (21 CVEs) | [`plugins/linux_kernel/`](plugins/linux_kernel/) | `python plugins/linux_kernel/linux_kernel_cve_2026_139768_audit.py --target <target>` |
 | **Jupyter MCP Server Management Middleware Compliance Audit** | **CVE-2026-137189** | `CRITICAL 9.3` | Datalayer Jupyter MCP Server `< 2.1.3` | [`plugins/jupyter_mcp_server/`](plugins/jupyter_mcp_server/) | `python plugins/jupyter_mcp_server/jupyter_mcp_server_cve_2026_137189_audit.py --target <target>` |
 | **Vite & `vite-plus` Dev Server Virtual Module Escaping Audit** | **CVE-2026-140097** | `CRITICAL 9.1` | Vite `4.0.0`–`< 6.4.6`, `7.0.0`–`< 7.3.8`, `8.0.0`–`< 8.1.7`, `8.2.0`–`< 8.2.5`, `8.3.0`–`< 8.3.7` & `vite-plus < 1.5.1` | [`plugins/vite/`](plugins/vite/) | `python plugins/vite/vite_cve_2026_140097_audit.py --target <target>` |
 | **Google Gemini CLI & `run-gemini-cli` GitHub Action Workflow Audit** | **CVE-2026-85259** | `CRITICAL 10.0` | Google Gemini CLI & `run-gemini-cli` GitHub Action `< 2026-05-12` | [`plugins/google_gemini_cli/`](plugins/google_gemini_cli/) | `python plugins/google_gemini_cli/google_gemini_cli_cve_2026_85259_audit.py --target <target>` |
@@ -123,6 +124,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **BerriAI LiteLLM Proxy File Read Compliance Audit** | **CVE-2026-145672** | `CRITICAL 10.0` | BerriAI LiteLLM `< 1.103.10`, `1.104.x < 1.104.8`, `1.105.x < 1.105.6`, `1.106.x < 1.106.5` | [`plugins/litellm/`](plugins/litellm/) | `python plugins/litellm/litellm_cve_2026_145672_audit.py --target <target>` |
 | **NebulaGraph MetaService Authentication Compliance Audit** | **CVE-2026-145810** | `CRITICAL 9.3` | NebulaGraph `<= 3.8.0` | [`plugins/nebulagraph/`](plugins/nebulagraph/) | `python plugins/nebulagraph/nebulagraph_cve_2026_145810_audit.py --target <target>` |
 | **Memphis Broker Default Root Credential Compliance Audit** | **CVE-2026-145825** | `CRITICAL 9.3` | Memphis `<= 1.4.4` | [`plugins/memphis/`](plugins/memphis/) | `python plugins/memphis/memphis_cve_2026_145825_audit.py --target <target>` |
+| **SAP Cloud SDK for JavaScript OpenAPI Generator Code Injection Audit** | **CVE-2026-120166** | `CRITICAL 9.6` | `@sap-cloud-sdk/openapi-generator` `>= 1.41.0, < 4.9.2` | [`plugins/sap_cloud_sdk_js/`](plugins/sap_cloud_sdk_js/) | `python plugins/sap_cloud_sdk_js/sap_cloud_sdk_js_cve_2026_120166_audit.py --target <target>` |
 
 ---
 
@@ -178,6 +180,10 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **ZohoCorp ManageEngine Applications Manager Management Socket RCE Audit** | **CVE-2026-121827** | `CRITICAL 9.8` | ManageEngine Applications Manager `<= 182800` (`< 182801`) | [`plugins/manageengine_appmanager/`](plugins/manageengine_appmanager/) | `python plugins/manageengine_appmanager/manageengine_appmanager_cve_2026_121827_audit.py --target <target>` |
 | **ZKTeco BioTime Pro Command Injection & Crypto Key Audit** | **CVE-2026-118323** / **CVE-2026-118325** | `CRITICAL 9.3` | ZKTeco BioTime Pro `< 2.0.2` (2 CVEs) | [`plugins/zkteco_biotime_pro/`](plugins/zkteco_biotime_pro/) | `python plugins/zkteco_biotime_pro/zkteco_biotime_pro_cve_2026_118323_audit.py --target <target>` |
 | **Snipe-IT Stored XSS & Custom CSS Injection Audit** | **CVE-2026-145620** / **CVE-2026-145627** | `CRITICAL 9.3` | Snipe-IT `< 8.8.0` (`8.7.0`–`< 8.8.0` for CVE-2026-145627) (2 CVEs) | [`plugins/snipe_it/`](plugins/snipe_it/) | `python plugins/snipe_it/snipe_it_cve_2026_145620_audit.py --target <target>` |
+| **Microsoft Exchange Server XSS & Spoofing Compliance Audit** | **CVE-2026-145693** | `CRITICAL 9.3` | Exchange Server 2016 (`CU1–CU23`), 2019 (`CU1–CU15`), SE `<= 15.02.2562.057` | [`plugins/microsoft_exchange/`](plugins/microsoft_exchange/) | `python plugins/microsoft_exchange/microsoft_exchange_cve_2026_145693_audit.py --target <target>` |
+| **ONLYOFFICE Workspace Auth Token & ViewState Integrity Audit** | **CVE-2026-142118** / **CVE-2026-142119** | `CRITICAL 9.8` | ONLYOFFICE Workspace `<= 12.8.0` (2 CVEs) | [`plugins/onlyoffice_workspace/`](plugins/onlyoffice_workspace/) | `python plugins/onlyoffice_workspace/onlyoffice_workspace_cve_2026_142118_audit.py --target <target>` |
+| **SAP HANA & Web Dispatcher EPP Memory Corruption Audit** | **CVE-2026-120172** / **CVE-2026-120161** | `CRITICAL 9.1` | SAP HANA `HDB 2.00`, Web Dispatcher `7.22_EXT`/`7.53`/`7.54`/`7.77`/`7.93`, CONTSERV, XSA (2 CVEs) | [`plugins/sap_hana/`](plugins/sap_hana/) | `python plugins/sap_hana/sap_hana_cve_2026_120172_audit.py --target <target>` |
+| **SAP Commerce Cloud yForms External Access Configuration Audit** | **CVE-2026-120171** | `CRITICAL 10.0` | SAP Commerce Cloud `COM_CLOUD 2211-JDK21` | [`plugins/sap_commerce_cloud/`](plugins/sap_commerce_cloud/) | `python plugins/sap_commerce_cloud/sap_commerce_cloud_cve_2026_120171_audit.py --target <target>` |
 
 ---
 

@@ -1,11 +1,14 @@
-# Linux Kernel — 18-CVE Critical Compliance Audit
+# Linux Kernel — 21-CVE Critical Compliance Audit
 
 ## Overview
-Passive compliance plugin verifying whether a **Linux kernel** version is affected by the **18 Critical CVEs** (`CVSS 9.1–9.8`) published in the November 30 & December 3, 2026 NVD advisory batches across `tcp/ktls`, `xprtrdma`, `ptp/kvm/x86`, `dlm`, `blk-mq`, `rnbd-srv`, `nvme-rdma`, `nvmet`, `nvmet-rdma`, `rds`, `ceph`/`libceph`, `nilfs2`, and `netfilter/nf_conntrack`.
+Passive compliance plugin verifying whether a **Linux kernel** version is affected by the **21 Critical CVEs** (`CVSS 9.1–9.8`) published in the November 30, December 3, and December 7, 2026 NVD advisory batches across `net/decapsulation`, `RDMA/srpt`, `net/bcm4908_enet`, `tcp/ktls`, `xprtrdma`, `ptp/kvm/x86`, `dlm`, `blk-mq`, `rnbd-srv`, `nvme-rdma`, `nvmet`, `nvmet-rdma`, `rds`, `ceph`/`libceph`, `nilfs2`, and `netfilter/nf_conntrack`.
 
 ## Covered CVEs & Affected Ranges
 | CVE | CVSS | Subsystem | Introduced Version | Patched Baselines |
 | :--- | :---: | :--- | :--- | :--- |
+| `CVE-2026-143754` | 9.8 | `net/bcm4908_enet` | `5.13+` | `6.1.194+`, `6.6.164+`, `6.12.121+`, `6.18.67+`, `7.3.8+` |
+| `CVE-2026-143551` | 9.4 | `RDMA/srpt` | `4.7+` | `6.1.194+`, `6.6.164+`, `6.12.121+`, `6.18.67+`, `7.3.8+` |
+| `CVE-2026-143522` | 9.8 | `net/decapsulation` | `3.11+` | `6.1.194+`, `6.6.164+`, `6.12.121+`, `6.18.67+`, `7.3.8+` |
 | `CVE-2026-143152` | 9.8 | `tcp/ktls` | `3.18+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
 | `CVE-2026-143156` | 9.8 | `xprtrdma` | `5.7+` | `6.12.119+`, `6.18.65+`, `7.3.6+` |
 | `CVE-2026-143211` | 9.3 | `ptp/kvm/x86` | `6.4+` (& backports `5.15.175–<5.15.227`, `6.1.121–<6.2`) | `5.15.227+`, `6.12.119+`, `6.18.65+`, `7.3.6+` |
