@@ -1,7 +1,7 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-209-brightgreen.svg)](README.md)
+[![Plugins](https://img.shields.io/badge/Plugins-210-brightgreen.svg)](README.md)
 [![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-483%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
@@ -54,6 +54,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Python `certifi` Revoked emSign Root CA Store Audit** | **CVE-2026-144304** | `CRITICAL 9.1` | Python `certifi` `2019.03.09` to `< 2026.10.18` | [`plugins/python_certifi/`](plugins/python_certifi/) | `python plugins/python_certifi/python_certifi_cve_2026_144304_audit.py --target <target>` |
 | **Shibboleth Service Provider / OpenSAML C++ SAML Validation Audit** | **CVE-2026-145755** | `CRITICAL 9.1` | OpenSAML C++ `< 3.3.2` / Shibboleth SP `< 3.6.1` (Windows) | [`plugins/shibboleth_sp/`](plugins/shibboleth_sp/) | `python plugins/shibboleth_sp/shibboleth_sp_cve_2026_145755_audit.py --target <target>` |
 | **OpenBao Inline Auth & Workflow Operation Validation Audit** | **CVE-2026-104088** | `CRITICAL 9.2` | OpenBao `< 2.6.2` | [`plugins/openbao/`](plugins/openbao/) | `python plugins/openbao/openbao_cve_2026_104088_audit.py --target <target>` |
+| **NSA PP-26-4956 Post-Quantum Cryptography (CNSA 2.0 / 1.0) Readiness Audit** | **NSA-PP-26-4956** | `HIGH` | TLS 1.3/1.2/1.1/1.0, X.509 Chains, SSH KEXINIT (CNSA 2.0 / RFC 10024 / CNSA 1.0) | [`plugins/nsa_pqc_cnsa_readiness/`](plugins/nsa_pqc_cnsa_readiness/) | `python plugins/nsa_pqc_cnsa_readiness/nsa_pqc_cnsa_readiness_audit.py --target <target>` |
 
 ---
 

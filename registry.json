@@ -4,7 +4,7 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 210,
+  "total_plugins": 211,
   "total_cves": 484,
   "plugins": [
     {
@@ -1943,6 +1943,24 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nomachine/README.md",
       "sha256": "29c333e4fafb4887bf84f369fef6f936302d99d9ccf125eb81daf806ab6a0f79",
       "cli_usage": "python3 plugins/nomachine/nomachine_cve_2026_114549_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "nsa_pqc_cnsa_readiness",
+      "title": "NSA PP-26-4956 Post-Quantum Cryptography (CNSA 2.0 / 1.0) Readiness Audit",
+      "description": "Passive cryptographic inventory and readiness audit for NSA Advisory PP-26-4956 (CNSA 2.0 / CNSA 1.0 / RFC 10024 PQC transition across TLS 1.3, X.509 chains, and SSH)",
+      "domain": "enterprise",
+      "cves": [],
+      "severity": "CRITICAL",
+      "cvss": 9.0,
+      "affected_systems": "TLS 1.3/1.2/1.1/1.0, X.509 Chains, SSH KEXINIT (CNSA 2.0 / RFC 10024 / CNSA 1.0)",
+      "patched_version": "",
+      "plugin_dir": "plugins/nsa_pqc_cnsa_readiness",
+      "script_path": "plugins/nsa_pqc_cnsa_readiness/nsa_pqc_cnsa_readiness_audit.py",
+      "readme_path": "plugins/nsa_pqc_cnsa_readiness/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nsa_pqc_cnsa_readiness/nsa_pqc_cnsa_readiness_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nsa_pqc_cnsa_readiness/README.md",
+      "sha256": "b2f6ec6a54fb0f9824ba36703e6fb74a438f45fa3c650cf3f87dbe9bf4545cad",
+      "cli_usage": "python3 plugins/nsa_pqc_cnsa_readiness/nsa_pqc_cnsa_readiness_audit.py --target <target>"
     },
     {
       "plugin_id": "onlyoffice_workspace",
