@@ -20,3 +20,6 @@ Passive, strictly read-only cryptographic inventory and compliance plugin for **
 python3 plugins/nsa_pqc_cnsa_readiness/nsa_pqc_cnsa_readiness_audit.py --target srv01.example.local
 python3 plugins/nsa_pqc_cnsa_readiness/nsa_pqc_cnsa_readiness_audit.py --target srv01.example.local --tls-ports 443 8443 --ssh-ports 22
 ```
+
+## Complementarity with RTMS Local Agent CBOM (`rtms-web`)
+While this network plugin audits externally exposed TLS/X.509/SSH handshakes, the **RTMS Local Agent CBOM collector** (`inventory.crypto_posture` + on-demand `query_type="crypto_posture"`) provides host-level visibility into OS crypto policies, running processes linking legacy `libssl 1.0/1.1`, local public X.509 stores, SSH host public keys/`sshd_config`, and Action 5 software readiness (`OpenSSL >= 3.5`, `OpenSSH >= 9.9`, `OpenJDK >= 24`) via `GET /api/assets/{asset_id}/pqc-readiness` and `GET /api/pqc/readiness-summary`.
