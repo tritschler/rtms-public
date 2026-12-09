@@ -4,19 +4,39 @@ google_chrome_cve_2026_126885_audit.py
 Standalone Defensive Version Compliance Tool & External Plugin for RTMS Suite.
 Performs passive, read-only HTTP/HTTPS version verification for Google Chrome / Headless Chromium
 services (Chrome DevTools Protocol /json/version, Selenium Grid / WebDriver /status, Browserless,
-and rendering services) against the November 2026 Chrome Security Bulletins (19 Critical CVEs):
+and rendering services) against the November–December 2026 Chrome Security Bulletins (90 Critical CVEs):
+  - Prior to 159.0.8154.58 (31 CVEs, CVSS 9.6 Critical):
+    CVE-2026-148121, CVE-2026-148114, CVE-2026-148106, CVE-2026-148083, CVE-2026-148079,
+    CVE-2026-148058, CVE-2026-148049, CVE-2026-148045, CVE-2026-148044, CVE-2026-148036,
+    CVE-2026-148031, CVE-2026-148023, CVE-2026-147998, CVE-2026-147982, CVE-2026-147970,
+    CVE-2026-147962, CVE-2026-147956, CVE-2026-147954, CVE-2026-147950, CVE-2026-147939,
+    CVE-2026-147933, CVE-2026-147913, CVE-2026-147911, CVE-2026-147905, CVE-2026-147897,
+    CVE-2026-147896, CVE-2026-147891, CVE-2026-147890, CVE-2026-147880, CVE-2026-147875,
+    CVE-2026-147870 (Use-After-Free & Buffer Overflow across Network, ANGLE, GPU, WebGL, Dawn,
+    Notifications, Extensions, Core, Browser, DNS, Permissions, Payments, WebView, and more).
+  - Prior to 158.0.8127.107 (40 CVEs, CVSS 9.6 Critical):
+    CVE-2026-141908, CVE-2026-141898, CVE-2026-141889, CVE-2026-141885, CVE-2026-141884,
+    CVE-2026-141874, CVE-2026-141870, CVE-2026-141869, CVE-2026-141861, CVE-2026-141859,
+    CVE-2026-141858, CVE-2026-141857, CVE-2026-141847, CVE-2026-141844, CVE-2026-141840,
+    CVE-2026-141837, CVE-2026-141830, CVE-2026-141823, CVE-2026-141805, CVE-2026-141796,
+    CVE-2026-141785, CVE-2026-141783, CVE-2026-141782, CVE-2026-141778, CVE-2026-141766,
+    CVE-2026-141742, CVE-2026-141736, CVE-2026-141729, CVE-2026-141725, CVE-2026-141722,
+    CVE-2026-141719, CVE-2026-141714, CVE-2026-141711, CVE-2026-141710, CVE-2026-141707,
+    CVE-2026-141702, CVE-2026-141701, CVE-2026-141700, CVE-2026-141691, CVE-2026-141685
+    (Use-After-Free & Buffer Overflow across ANGLE, Skia, FedCM, Browser, Network, QUIC,
+    WebRTC, Auth, Web Authentication, Blink AI, Autofill, Extensions, Views, and more).
   - Prior to 158.0.8127.88 (CVSS 9.6 Critical):
     CVE-2026-134401 (Improper input validation in Variations).
-  - Prior to 158.0.8127.36 (CVSS 9.6 Critical):
+  - Prior to 158.0.8127.36 (11 CVEs, CVSS 9.6 Critical):
     CVE-2026-131088, CVE-2026-131077, CVE-2026-131061, CVE-2026-131057, CVE-2026-131054,
     CVE-2026-131031, CVE-2026-131025, CVE-2026-130994, CVE-2026-130996, CVE-2026-130971,
     CVE-2026-130910 (WebAppInstalls, Tint, Color, ANGLE, GPU, WebGL sandbox escape flaws).
-  - Prior to 157.0.8103.78 (CVSS 9.6 Critical):
+  - Prior to 157.0.8103.78 (7 CVEs, CVSS 9.6 Critical):
     CVE-2026-126885, CVE-2026-126846, CVE-2026-126872, CVE-2026-126842, CVE-2026-126909,
     CVE-2026-126912, CVE-2026-126859 (ServiceWorker, Skia, FileSystem, ANGLE, Passwords).
 
 Affected Versions:
-  - Google Chrome / Chromium prior to 158.0.8127.88 (Fixed in 158.0.8127.88+)
+  - Google Chrome / Chromium prior to 159.0.8154.58 (Fixed in 159.0.8154.58+)
 
 License: MIT
 SPDX-License-Identifier: MIT
@@ -60,7 +80,33 @@ DEFAULT_CHROME_PORTS = [9222, 9229, 9515, 4444, 3000, 8080, 8443, 80, 443]
 SSL_PORTS = {443, 8443, 9443}
 MIN_PATCHED_CHROME_157 = (157, 0, 8103, 78)
 MIN_PATCHED_CHROME_158_36 = (158, 0, 8127, 36)
-MIN_PATCHED_CHROME = (158, 0, 8127, 88)
+MIN_PATCHED_CHROME_158_88 = (158, 0, 8127, 88)
+MIN_PATCHED_CHROME_158_107 = (158, 0, 8127, 107)
+MIN_PATCHED_CHROME = (159, 0, 8154, 58)
+
+CHROME_159_58_CVES: List[str] = [
+    "CVE-2026-147870", "CVE-2026-147875", "CVE-2026-147880", "CVE-2026-147890",
+    "CVE-2026-147891", "CVE-2026-147896", "CVE-2026-147897", "CVE-2026-147905",
+    "CVE-2026-147911", "CVE-2026-147913", "CVE-2026-147933", "CVE-2026-147939",
+    "CVE-2026-147950", "CVE-2026-147954", "CVE-2026-147956", "CVE-2026-147962",
+    "CVE-2026-147970", "CVE-2026-147982", "CVE-2026-147998", "CVE-2026-148023",
+    "CVE-2026-148031", "CVE-2026-148036", "CVE-2026-148044", "CVE-2026-148045",
+    "CVE-2026-148049", "CVE-2026-148058", "CVE-2026-148079", "CVE-2026-148083",
+    "CVE-2026-148106", "CVE-2026-148114", "CVE-2026-148121",
+]
+
+CHROME_158_107_CVES: List[str] = [
+    "CVE-2026-141685", "CVE-2026-141691", "CVE-2026-141700", "CVE-2026-141701",
+    "CVE-2026-141702", "CVE-2026-141707", "CVE-2026-141710", "CVE-2026-141711",
+    "CVE-2026-141714", "CVE-2026-141719", "CVE-2026-141722", "CVE-2026-141725",
+    "CVE-2026-141729", "CVE-2026-141736", "CVE-2026-141742", "CVE-2026-141766",
+    "CVE-2026-141778", "CVE-2026-141782", "CVE-2026-141783", "CVE-2026-141785",
+    "CVE-2026-141796", "CVE-2026-141805", "CVE-2026-141823", "CVE-2026-141830",
+    "CVE-2026-141837", "CVE-2026-141840", "CVE-2026-141844", "CVE-2026-141847",
+    "CVE-2026-141857", "CVE-2026-141858", "CVE-2026-141859", "CVE-2026-141861",
+    "CVE-2026-141869", "CVE-2026-141870", "CVE-2026-141874", "CVE-2026-141884",
+    "CVE-2026-141885", "CVE-2026-141889", "CVE-2026-141898", "CVE-2026-141908",
+]
 
 
 def parse_chrome_version(text: str) -> Optional[Tuple[int, int, int, int, str]]:
@@ -96,59 +142,84 @@ def parse_chrome_version(text: str) -> Optional[Tuple[int, int, int, int, str]]:
 
 def is_chrome_version_vulnerable(major: int, minor: int, build: int, patch: int) -> Tuple[bool, str]:
     """
-    Evaluates whether a Google Chrome / Chromium version tuple is prior to 158.0.8127.88
-    and affected by CVE-2026-134401 (< 158.0.8127.88), CVE-2026-131088..CVE-2026-130910 (< 158.0.8127.36),
-    and/or CVE-2026-126885..CVE-2026-126912 (< 157.0.8103.78) (CVSS 9.6 Critical).
+    Evaluates whether a Google Chrome / Chromium version tuple is prior to 159.0.8154.58
+    and affected by:
+      - < 159.0.8154.58: 31 CVEs (CVE-2026-147870..CVE-2026-148121)
+      - < 158.0.8127.107: 40 CVEs (CVE-2026-141685..CVE-2026-141908)
+      - < 158.0.8127.88: CVE-2026-134401
+      - < 158.0.8127.36: 11 CVEs (CVE-2026-130910..CVE-2026-131088)
+      - < 157.0.8103.78: 7 CVEs (CVE-2026-126842..CVE-2026-126912)
+    (90 CVEs total, CVSS 9.6 Critical).
     """
     ver_tuple = (major, minor, build, patch)
     ver_str = f"{major}.{minor}.{build}.{patch}"
 
     if ver_tuple < MIN_PATCHED_CHROME_157:
         return True, (
-            f"Google Chrome / Chromium {ver_str} is prior to 157.0.8103.78 and 158.0.8127.88, "
-            f"affected by 19 critical CVEs including CVE-2026-134401, CVE-2026-131088, CVE-2026-131077, "
-            f"CVE-2026-131061, CVE-2026-126885, CVE-2026-126846, CVE-2026-126872, CVE-2026-126842, "
-            f"CVE-2026-126909, CVE-2026-126912, and CVE-2026-126859 (CVSS 9.6 Sandbox Escape / Memory Corruption)."
+            f"Google Chrome / Chromium {ver_str} is prior to 157.0.8103.78 and 159.0.8154.58, "
+            f"affected by 90 critical CVEs including CVE-2026-148058, CVE-2026-141830, CVE-2026-134401, "
+            f"CVE-2026-131088, CVE-2026-131077, CVE-2026-131061, CVE-2026-126885, CVE-2026-126846, "
+            f"CVE-2026-126872, CVE-2026-126842, CVE-2026-126909, CVE-2026-126912, and CVE-2026-126859 "
+            f"(CVSS 9.6 Sandbox Escape / Memory Corruption)."
         )
 
     if ver_tuple < MIN_PATCHED_CHROME_158_36:
         return True, (
-            f"Google Chrome / Chromium {ver_str} is prior to 158.0.8127.36 and 158.0.8127.88, and is affected by "
-            f"CVE-2026-134401, CVE-2026-131088, CVE-2026-131077, CVE-2026-131061, CVE-2026-131057, "
-            f"CVE-2026-131054, CVE-2026-131031, CVE-2026-131025, CVE-2026-130994, CVE-2026-130996, "
-            f"CVE-2026-130971, and CVE-2026-130910 (CVSS 9.6 Sandbox Escape / Memory Corruption)."
+            f"Google Chrome / Chromium {ver_str} is prior to 158.0.8127.36 and 159.0.8154.58, and is affected by "
+            f"83 critical CVEs including CVE-2026-148058, CVE-2026-141830, CVE-2026-134401, "
+            f"CVE-2026-131088, CVE-2026-131077, CVE-2026-131061, CVE-2026-131057, CVE-2026-131054, "
+            f"CVE-2026-131031, CVE-2026-131025, CVE-2026-130994, CVE-2026-130996, CVE-2026-130971, "
+            f"and CVE-2026-130910 (CVSS 9.6 Sandbox Escape / Memory Corruption)."
+        )
+
+    if ver_tuple < MIN_PATCHED_CHROME_158_88:
+        return True, (
+            f"Google Chrome / Chromium {ver_str} is prior to 158.0.8127.88 and 159.0.8154.58, and is affected by "
+            f"72 critical CVEs including CVE-2026-134401, CVE-2026-141830..CVE-2026-141908, and "
+            f"CVE-2026-147870..CVE-2026-148121 (CVSS 9.6 Memory Corruption / Improper Input Validation)."
+        )
+
+    if ver_tuple < MIN_PATCHED_CHROME_158_107:
+        return True, (
+            f"Google Chrome / Chromium {ver_str} is prior to 158.0.8127.107 and 159.0.8154.58, and is affected by "
+            f"71 critical CVEs including 40 Chrome 158 CVEs (CVE-2026-141685..CVE-2026-141908) and "
+            f"31 Chrome 159 CVEs (CVE-2026-147870..CVE-2026-148121) (CVSS 9.6 Use-After-Free / Buffer Overflow)."
         )
 
     if ver_tuple < MIN_PATCHED_CHROME:
         return True, (
-            f"Google Chrome / Chromium {ver_str} is prior to 158.0.8127.88 and is affected by "
-            f"CVE-2026-134401 (CVSS 9.6 Improper Input Validation in Variations)."
+            f"Google Chrome / Chromium {ver_str} is prior to 159.0.8154.58 and is affected by "
+            f"31 critical CVEs (CVE-2026-147870..CVE-2026-148121, including CVE-2026-148058, "
+            f"CVE-2026-148106, CVE-2026-148121) (CVSS 9.6 Use-After-Free / Buffer Overflow)."
         )
 
     return False, (
-        f"Google Chrome / Chromium {ver_str} is patched (>= 158.0.8127.88) against "
-        f"CVE-2026-134401, CVE-2026-131088..CVE-2026-130910, and CVE-2026-126885..CVE-2026-126912."
+        f"Google Chrome / Chromium {ver_str} is patched (>= 159.0.8154.58) against all 90 tracked critical CVEs "
+        f"(CVE-2026-147870..CVE-2026-148121, CVE-2026-141685..CVE-2026-141908, CVE-2026-134401, "
+        f"CVE-2026-130910..CVE-2026-131088, and CVE-2026-126842..CVE-2026-126912)."
     )
 
 
 class GoogleChromeAuditPlugin(BasePlugin):
     """
     RTMS Security Plugin: Google Chrome / Chromium Headless & CDP Endpoint Compliance Audit
-    (CVE-2026-134401, CVE-2026-131088..CVE-2026-130910, and CVE-2026-126885..CVE-2026-126912).
+    (90 Critical CVEs across < 159.0.8154.58, < 158.0.8127.107, < 158.0.8127.88,
+    < 158.0.8127.36, and < 157.0.8103.78).
     """
 
     def __init__(self):
         super().__init__()
         self.info = {
-            "name": "Google Chrome & Headless Chromium Sandbox Escape Audit (CVE-2026-134401 / CVE-2026-126885)",
+            "name": "Google Chrome & Headless Chromium Sandbox Escape Audit (CVE-2026-148058 / CVE-2026-141830 / CVE-2026-126885)",
             "description": (
                 "Passive version compliance check for Google Chrome / Chromium CDP & WebDriver endpoints "
-                "(< 158.0.8127.88) against 19 critical CVEs including CVE-2026-134401, "
-                "CVE-2026-131088..CVE-2026-130910, and CVE-2026-126885..CVE-2026-126912 (CVSS 9.6)."
+                "(< 159.0.8154.58 / < 158.0.8127.107) against 90 critical CVEs including "
+                "CVE-2026-147870..CVE-2026-148121, CVE-2026-141685..CVE-2026-141908, CVE-2026-134401, "
+                "CVE-2026-130910..CVE-2026-131088, and CVE-2026-126842..CVE-2026-126912 (CVSS 9.6)."
             ),
             "severity": "CRITICAL",
             "cve": "CVE-2026-126885",
-            "version": "1.2.0",
+            "version": "1.3.0",
         }
         self.target_ports = DEFAULT_CHROME_PORTS.copy()
         self.ssl_ports = sorted(list(SSL_PORTS))
@@ -309,24 +380,25 @@ class GoogleChromeAuditPlugin(BasePlugin):
 
         if vulnerable_findings:
             proof = (
-                f"CVE-2026-134401 / CVE-2026-131088 / CVE-2026-126885 affected Google Chrome / Chromium version detected on {target_ip}.\n"
+                f"CVE-2026-148058 / CVE-2026-141830 / CVE-2026-134401 / CVE-2026-126885 affected Google Chrome / Chromium version detected on {target_ip}.\n"
                 + "\n".join(vulnerable_findings)
             )
             details = (
-                f"CRITICAL COMPLIANCE FINDING (CVE-2026-134401, CVE-2026-131088, CVE-2026-126885 & Related Advisories - CVSS 9.6):\n"
-                f"The target host {target_ip} exposes a Google Chrome / Headless Chromium instance prior to 158.0.8127.88.\n\n"
-                f"Advisory Summary:\n"
-                f"- CVE-2026-134401 (< 158.0.8127.88, CVSS 9.6): Improper input validation in Variations.\n"
-                f"- CVE-2026-131088, CVE-2026-131077, CVE-2026-131061, CVE-2026-131057, CVE-2026-131054, "
-                f"CVE-2026-131031, CVE-2026-131025, CVE-2026-130994, CVE-2026-130996, CVE-2026-130971, "
-                f"CVE-2026-130910 (< 158.0.8127.36, CVSS 9.6): Multiple Out-of-Bounds Read/Write, Buffer Overflow, "
-                f"and Use-After-Free flaws in WebAppInstalls, Tint, Color, ANGLE, GPU, and WebGL.\n"
-                f"- CVE-2026-126885, CVE-2026-126846, CVE-2026-126872, CVE-2026-126842, CVE-2026-126909, "
-                f"CVE-2026-126912, CVE-2026-126859 (< 157.0.8103.78, CVSS 9.6): Multiple flaws in ServiceWorker, "
-                f"Skia, ANGLE, FileSystem, and Passwords.\n\n"
+                f"CRITICAL COMPLIANCE FINDING (CVE-2026-148058, CVE-2026-141830, CVE-2026-134401, CVE-2026-126885 & Related Advisories - CVSS 9.6):\n"
+                f"The target host {target_ip} exposes a Google Chrome / Headless Chromium instance prior to 159.0.8154.58.\n\n"
+                f"Advisory Summary (90 Critical CVEs):\n"
+                f"- < 159.0.8154.58 (31 CVEs, CVSS 9.6): Use-After-Free and Buffer Overflow flaws across Network, Notifications, "
+                f"ANGLE, GPU, WebGL, Dawn, Core, Browser, DNS, Extensions, Permissions, Payments, and WebView "
+                f"(CVE-2026-147870..CVE-2026-148121).\n"
+                f"- < 158.0.8127.107 (40 CVEs, CVSS 9.6): Use-After-Free and Buffer Overflow flaws across ANGLE, Skia, FedCM, "
+                f"Browser, Network, QUIC, WebRTC, Auth, Web Authentication, Blink AI, Autofill, and Views "
+                f"(CVE-2026-141685..CVE-2026-141908).\n"
+                f"- < 158.0.8127.88 (1 CVE, CVSS 9.6): CVE-2026-134401 (Improper input validation in Variations).\n"
+                f"- < 158.0.8127.36 (11 CVEs, CVSS 9.6): CVE-2026-131088..CVE-2026-130910 (WebAppInstalls, Tint, Color, ANGLE, GPU, WebGL).\n"
+                f"- < 157.0.8103.78 (7 CVEs, CVSS 9.6): CVE-2026-126885..CVE-2026-126859 (ServiceWorker, Skia, ANGLE, FileSystem, Passwords).\n\n"
                 f"Affected Endpoints:\n" + "\n".join(vulnerable_findings) + "\n\n"
                 f"Remediation:\n"
-                f"1. Update Google Chrome / Chromium packages and container images to >= 158.0.8127.88.\n"
+                f"1. Update Google Chrome / Chromium packages and container images to >= 159.0.8154.58 (or >= 158.0.8127.107 for 158.x extended channel where applicable).\n"
                 f"2. Bind Chrome DevTools Protocol (--remote-debugging-port) to 127.0.0.1 and restrict external network access."
             )
             return self.format_result("Vulnerable", proof=proof, details=details)
@@ -334,7 +406,7 @@ class GoogleChromeAuditPlugin(BasePlugin):
         if safe_findings:
             proof = f"Audited ports: {ports_to_scan}\n" + "\n".join(safe_findings)
             details = (
-                f"Safe: Google Chrome / Chromium instance on {target_ip} meets the minimum patched release (>= 158.0.8127.88):\n"
+                f"Safe: Google Chrome / Chromium instance on {target_ip} meets the minimum patched release (>= 159.0.8154.58):\n"
                 + "\n".join(safe_findings)
             )
             return self.format_result("OK", proof=proof, details=details)

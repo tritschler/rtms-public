@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-210-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-483%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-212-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-558%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -72,7 +72,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Redpanda Connect Version Compliance Audit** | **CVE-2026-123270** | `CRITICAL 9.8` | Redpanda Connect `4.39`–`4.110` (`< 4.111.0`) | [`plugins/redpanda_connect/`](plugins/redpanda_connect/) | `python plugins/redpanda_connect/redpanda_connect_cve_2026_123270_audit.py <target>` |
 | **imgproxy ICO Loader Version Compliance Audit** | **CVE-2026-123614** | `CRITICAL 9.3` | imgproxy `4.0.0`–`4.0.15` (`< 4.0.16`) | [`plugins/imgproxy/`](plugins/imgproxy/) | `python plugins/imgproxy/imgproxy_cve_2026_123614_audit.py <target>` |
 | **vsftpd FTPS Data Channel Hijacking Audit** | **CVE-2026-119568** | `CRITICAL 9.1` | vsftpd `<= 3.0.5` (Ubuntu, Debian, RHEL) | [`plugins/vsftpd/`](plugins/vsftpd/) | `python plugins/vsftpd/vsftpd_cve_2026_119568_audit.py <target>` |
-| **Google Chrome & Headless Chromium Sandbox Audit** | **CVE-2026-134401** / **CVE-2026-131088** / **CVE-2026-126885** | `CRITICAL 9.6` | Google Chrome / Headless Chromium `< 158.0.8127.88` (19 CVEs) | [`plugins/google_chrome/`](plugins/google_chrome/) | `python plugins/google_chrome/google_chrome_cve_2026_126885_audit.py <target>` |
+| **Google Chrome & Headless Chromium Sandbox Audit** | **CVE-2026-148058** / **CVE-2026-141830** / **CVE-2026-134401** / **CVE-2026-126885** | `CRITICAL 9.6` | Google Chrome / Headless Chromium `< 159.0.8154.58` & `< 158.0.8127.107` (90 CVEs) | [`plugins/google_chrome/`](plugins/google_chrome/) | `python plugins/google_chrome/google_chrome_cve_2026_126885_audit.py <target>` |
 | **Dokploy PaaS Version Compliance Audit** | **CVE-2026-129433** | `CRITICAL 9.4` | Dokploy `< 0.31.1` (`<= 0.31.0`) | [`plugins/dokploy/`](plugins/dokploy/) | `python plugins/dokploy/dokploy_cve_2026_129433_audit.py <target>` |
 | **Apache TomEE & OpenEJB Version Compliance Audit** | **CVE-2026-87756** | `CRITICAL 9.8` | Apache TomEE / OpenEJB `< 10.3.0`, `11.0.0-M1` (9 CVEs) | [`plugins/apache_tomee/`](plugins/apache_tomee/) | `python plugins/apache_tomee/apache_tomee_cve_2026_87756_audit.py <target>` |
 | **AdminNeo Database Manager Compliance Audit** | **CVE-2026-130366** / **CVE-2026-130380** | `CRITICAL 9.2` | AdminNeo `< 5.9.1` | [`plugins/adminneo/`](plugins/adminneo/) | `python plugins/adminneo/adminneo_cve_2026_130366_audit.py <target>` |
@@ -126,6 +126,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **NebulaGraph MetaService Authentication Compliance Audit** | **CVE-2026-145810** | `CRITICAL 9.3` | NebulaGraph `<= 3.8.0` | [`plugins/nebulagraph/`](plugins/nebulagraph/) | `python plugins/nebulagraph/nebulagraph_cve_2026_145810_audit.py --target <target>` |
 | **Memphis Broker Default Root Credential Compliance Audit** | **CVE-2026-145825** | `CRITICAL 9.3` | Memphis `<= 1.4.4` | [`plugins/memphis/`](plugins/memphis/) | `python plugins/memphis/memphis_cve_2026_145825_audit.py --target <target>` |
 | **SAP Cloud SDK for JavaScript OpenAPI Generator Code Injection Audit** | **CVE-2026-120166** | `CRITICAL 9.6` | `@sap-cloud-sdk/openapi-generator` `>= 1.41.0, < 4.9.2` | [`plugins/sap_cloud_sdk_js/`](plugins/sap_cloud_sdk_js/) | `python plugins/sap_cloud_sdk_js/sap_cloud_sdk_js_cve_2026_120166_audit.py --target <target>` |
+| **Froxlor Server Management Panel Multi-CVE Compliance Audit** | **CVE-2026-147650** / **CVE-2026-147652** / **CVE-2026-147653** | `CRITICAL 9.4` | Froxlor `2.0.24` to `< 2.3.17` (3 CVEs) | [`plugins/froxlor/`](plugins/froxlor/) | `python plugins/froxlor/froxlor_cve_2026_147650_audit.py --target <target>` |
 
 ---
 
@@ -185,6 +186,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **ONLYOFFICE Workspace Auth Token & ViewState Integrity Audit** | **CVE-2026-142118** / **CVE-2026-142119** | `CRITICAL 9.8` | ONLYOFFICE Workspace `<= 12.8.0` (2 CVEs) | [`plugins/onlyoffice_workspace/`](plugins/onlyoffice_workspace/) | `python plugins/onlyoffice_workspace/onlyoffice_workspace_cve_2026_142118_audit.py --target <target>` |
 | **SAP HANA & Web Dispatcher EPP Memory Corruption Audit** | **CVE-2026-120172** / **CVE-2026-120161** | `CRITICAL 9.1` | SAP HANA `HDB 2.00`, Web Dispatcher `7.22_EXT`/`7.53`/`7.54`/`7.77`/`7.93`, CONTSERV, XSA (2 CVEs) | [`plugins/sap_hana/`](plugins/sap_hana/) | `python plugins/sap_hana/sap_hana_cve_2026_120172_audit.py --target <target>` |
 | **SAP Commerce Cloud yForms External Access Configuration Audit** | **CVE-2026-120171** | `CRITICAL 10.0` | SAP Commerce Cloud `COM_CLOUD 2211-JDK21` | [`plugins/sap_commerce_cloud/`](plugins/sap_commerce_cloud/) | `python plugins/sap_commerce_cloud/sap_commerce_cloud_cve_2026_120171_audit.py --target <target>` |
+| **HCL Commerce Critical Security Compliance Audit** | **CVE-2026-140900** | `CRITICAL 9.8` | HCL Commerce `8.0.0.0` through `8.0.4.30` | [`plugins/hcl_commerce/`](plugins/hcl_commerce/) | `python plugins/hcl_commerce/hcl_commerce_cve_2026_140900_audit.py --target <target>` |
 
 ---
 
