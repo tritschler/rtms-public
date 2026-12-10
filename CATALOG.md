@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-212-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-558%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-216-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-565%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -33,6 +33,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **D-Link R15 Upload Handler Firmware Compliance Audit** | **CVE-2026-138165** | `CRITICAL 9.3` | D-Link R15 `<= 1.22` | [`plugins/dlink_r15/`](plugins/dlink_r15/) | `python plugins/dlink_r15/dlink_r15_cve_2026_138165_audit.py --target <target>` |
 | **Tenda AC10U Web UI & ATE Service Firmware Compliance Audit** | **CVE-2026-138091** / **CVE-2026-138090** / **CVE-2026-138082** | `CRITICAL 9.3` | Tenda AC10U `<= 15.03.06.48` (3 CVEs) | [`plugins/tenda_ac10u/`](plugins/tenda_ac10u/) | `python plugins/tenda_ac10u/tenda_ac10u_cve_2026_138091_audit.py --target <target>` |
 | **D-Link Multi-Model Routers (DI-8100 / R18 / R95 / DSL-2640B / DIR-X1860Z) Firmware Compliance Audit** | **CVE-2026-138391** / **CVE-2026-138366** / **CVE-2026-138355** | `CRITICAL 10.0` | D-Link DI-8100 `<= 16.07.26A1`, R18 `<= 1.20.B01`, R95 `<= 1.04B04Beta`, DSL-2640B `<= 3.0.6.0.41`, DIR-X1860Z `<= 1.0.7.260821.161908` (14 CVEs) | [`plugins/dlink_routers/`](plugins/dlink_routers/) | `python plugins/dlink_routers/dlink_routers_cve_2026_138391_audit.py --target <target>` |
+| **Fortinet FortiWeb Path Traversal & Auth Bypass Compliance Audit** | **CVE-2026-142383** | `CRITICAL 9.8` | FortiWeb `7.2.12`, `7.4.10`–`7.4.12`, `7.6.5`–`7.6.9`, `8.0.2`–`8.0.5` | [`plugins/fortiweb/`](plugins/fortiweb/) | `python plugins/fortiweb/fortiweb_cve_2026_142383_audit.py --target <target>` |
 
 ---
 
@@ -55,6 +56,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Shibboleth Service Provider / OpenSAML C++ SAML Validation Audit** | **CVE-2026-145755** | `CRITICAL 9.1` | OpenSAML C++ `< 3.3.2` / Shibboleth SP `< 3.6.1` (Windows) | [`plugins/shibboleth_sp/`](plugins/shibboleth_sp/) | `python plugins/shibboleth_sp/shibboleth_sp_cve_2026_145755_audit.py --target <target>` |
 | **OpenBao Inline Auth & Workflow Operation Validation Audit** | **CVE-2026-104088** | `CRITICAL 9.2` | OpenBao `< 2.6.2` | [`plugins/openbao/`](plugins/openbao/) | `python plugins/openbao/openbao_cve_2026_104088_audit.py --target <target>` |
 | **NSA PP-26-4956 Post-Quantum Cryptography (CNSA 2.0 / 1.0) Readiness Audit** | **NSA-PP-26-4956** | `HIGH` | TLS 1.3/1.2/1.1/1.0, X.509 Chains, SSH KEXINIT (CNSA 2.0 / RFC 10024 / CNSA 1.0) | [`plugins/nsa_pqc_cnsa_readiness/`](plugins/nsa_pqc_cnsa_readiness/) | `python plugins/nsa_pqc_cnsa_readiness/nsa_pqc_cnsa_readiness_audit.py --target <target>` |
+| **Fortinet FortiAuthenticator Password Recovery Compliance Audit** | **CVE-2026-149138** | `CRITICAL 9.1` | FortiAuthenticator `6.6.0`–`6.6.11`, `8.0.0`–`8.0.4` | [`plugins/fortiauthenticator/`](plugins/fortiauthenticator/) | `python plugins/fortiauthenticator/fortiauthenticator_cve_2026_149138_audit.py --target <target>` |
 
 ---
 
@@ -127,6 +129,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Memphis Broker Default Root Credential Compliance Audit** | **CVE-2026-145825** | `CRITICAL 9.3` | Memphis `<= 1.4.4` | [`plugins/memphis/`](plugins/memphis/) | `python plugins/memphis/memphis_cve_2026_145825_audit.py --target <target>` |
 | **SAP Cloud SDK for JavaScript OpenAPI Generator Code Injection Audit** | **CVE-2026-120166** | `CRITICAL 9.6` | `@sap-cloud-sdk/openapi-generator` `>= 1.41.0, < 4.9.2` | [`plugins/sap_cloud_sdk_js/`](plugins/sap_cloud_sdk_js/) | `python plugins/sap_cloud_sdk_js/sap_cloud_sdk_js_cve_2026_120166_audit.py --target <target>` |
 | **Froxlor Server Management Panel Multi-CVE Compliance Audit** | **CVE-2026-147650** / **CVE-2026-147652** / **CVE-2026-147653** | `CRITICAL 9.4` | Froxlor `2.0.24` to `< 2.3.17` (3 CVEs) | [`plugins/froxlor/`](plugins/froxlor/) | `python plugins/froxlor/froxlor_cve_2026_147650_audit.py --target <target>` |
+| **NLnet Labs Unbound DNS-over-QUIC (DoQ) Multi-CVE Compliance Audit** | **CVE-2026-133569** / **CVE-2026-133557** | `CRITICAL 9.3` | NLnet Labs Unbound `1.22.0` through `1.26.2` (`< 1.26.3`, DoQ) (2 CVEs) | [`plugins/unbound/`](plugins/unbound/) | `python plugins/unbound/unbound_cve_2026_133569_audit.py --target <target>` |
 
 ---
 
@@ -187,6 +190,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **SAP HANA & Web Dispatcher EPP Memory Corruption Audit** | **CVE-2026-120172** / **CVE-2026-120161** | `CRITICAL 9.1` | SAP HANA `HDB 2.00`, Web Dispatcher `7.22_EXT`/`7.53`/`7.54`/`7.77`/`7.93`, CONTSERV, XSA (2 CVEs) | [`plugins/sap_hana/`](plugins/sap_hana/) | `python plugins/sap_hana/sap_hana_cve_2026_120172_audit.py --target <target>` |
 | **SAP Commerce Cloud yForms External Access Configuration Audit** | **CVE-2026-120171** | `CRITICAL 10.0` | SAP Commerce Cloud `COM_CLOUD 2211-JDK21` | [`plugins/sap_commerce_cloud/`](plugins/sap_commerce_cloud/) | `python plugins/sap_commerce_cloud/sap_commerce_cloud_cve_2026_120171_audit.py --target <target>` |
 | **HCL Commerce Critical Security Compliance Audit** | **CVE-2026-140900** | `CRITICAL 9.8` | HCL Commerce `8.0.0.0` through `8.0.4.30` | [`plugins/hcl_commerce/`](plugins/hcl_commerce/) | `python plugins/hcl_commerce/hcl_commerce_cve_2026_140900_audit.py --target <target>` |
+| **PaperCut NG/MF & Print Deploy Multi-CVE Compliance Audit** | **CVE-2026-94182** / **CVE-2026-85099** / **CVE-2026-6894** | `CRITICAL 9.3` | PaperCut NG/MF `< 25.0.14`, `26.0.0`–`< 26.0.7` & Print Deploy `< 1.10.4437` / Client `< 3104` (3 CVEs) | [`plugins/papercut_ngmf/`](plugins/papercut_ngmf/) | `python plugins/papercut_ngmf/papercut_ngmf_cve_2026_94182_audit.py --target <target>` |
 
 ---
 

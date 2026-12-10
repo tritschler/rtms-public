@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 213,
-  "total_cves": 559,
+  "total_plugins": 217,
+  "total_cves": 566,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -886,6 +886,26 @@
       "cli_usage": "python3 plugins/fortianalyzer/fortianalyzer_cve_2026_126229_audit.py --target <target>"
     },
     {
+      "plugin_id": "fortiauthenticator",
+      "title": "Fortinet FortiAuthenticator Password Recovery Compliance Audit",
+      "description": "Passive firmware version compliance check for Fortinet FortiAuthenticator weak password recovery mechanism (CVE-2026-149138, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-149138"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "FortiAuthenticator 6.6.0–6.6.11, 8.0.0–8.0.4",
+      "patched_version": "",
+      "plugin_dir": "plugins/fortiauthenticator",
+      "script_path": "plugins/fortiauthenticator/fortiauthenticator_cve_2026_149138_audit.py",
+      "readme_path": "plugins/fortiauthenticator/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/fortiauthenticator/fortiauthenticator_cve_2026_149138_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/fortiauthenticator/README.md",
+      "sha256": "4c640ab0bbd506f9a9b32f7612d2252d81b8c0f548e9adb5081a10cb32e727b8",
+      "cli_usage": "python3 plugins/fortiauthenticator/fortiauthenticator_cve_2026_149138_audit.py --target <target>"
+    },
+    {
       "plugin_id": "fortimail",
       "title": "Fortinet FortiMail Heap Overflow RCE Compliance Audit",
       "description": "Fortinet FortiMail Heap Overflow RCE Compliance Audit",
@@ -946,6 +966,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/fortios/README.md",
       "sha256": "793bde7c9517d77eec5e49685287b0532146d6c1acf0719afdadaa4d56e2b52d",
       "cli_usage": "python3 plugins/fortios/fortios_cve_2026_126259_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "fortiweb",
+      "title": "Fortinet FortiWeb Path Traversal & Auth Bypass Compliance Audit",
+      "description": "Passive firmware version compliance check for Fortinet FortiWeb path traversal and administrative authentication bypass (CVE-2026-142383, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-142383"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "FortiWeb 7.2.12, 7.4.10–7.4.12, 7.6.5–7.6.9, 8.0.2–8.0.5",
+      "patched_version": "",
+      "plugin_dir": "plugins/fortiweb",
+      "script_path": "plugins/fortiweb/fortiweb_cve_2026_142383_audit.py",
+      "readme_path": "plugins/fortiweb/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/fortiweb/fortiweb_cve_2026_142383_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/fortiweb/README.md",
+      "sha256": "8a89bb5aab797399d1d9d8f44adc5c713d2d09e051bdbaf864051a884b69d98d",
+      "cli_usage": "python3 plugins/fortiweb/fortiweb_cve_2026_142383_audit.py --target <target>"
     },
     {
       "plugin_id": "frankenphp",
@@ -2295,6 +2335,28 @@
       "cli_usage": "python3 plugins/oracle_weblogic/oracle_weblogic_cve_2026_91569_audit.py --target <target>"
     },
     {
+      "plugin_id": "papercut_ngmf",
+      "title": "PaperCut NG/MF & Print Deploy Multi-CVE Compliance Audit",
+      "description": "Passive version compliance check for PaperCut NG/MF and Print Deploy authentication and update verification flaws (CVE-2026-94182 / CVE-2026-85099 / CVE-2026-6894, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-6894",
+        "CVE-2026-85099",
+        "CVE-2026-94182"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "PaperCut NG/MF < 25.0.14, 26.0.0–< 26.0.7 & Print Deploy < 1.10.4437 / Client < 3104 (3 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/papercut_ngmf",
+      "script_path": "plugins/papercut_ngmf/papercut_ngmf_cve_2026_94182_audit.py",
+      "readme_path": "plugins/papercut_ngmf/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/papercut_ngmf/papercut_ngmf_cve_2026_94182_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/papercut_ngmf/README.md",
+      "sha256": "659b9ae3b384c65c44906e4686cad6c0e7108b38f6101de27bef961ba76e7a9c",
+      "cli_usage": "python3 plugins/papercut_ngmf/papercut_ngmf_cve_2026_94182_audit.py --target <target>"
+    },
+    {
       "plugin_id": "parse_server",
       "title": "Parse Server Google Play Games Auth Bypass Audit",
       "description": "Passive version check for Parse Server Google Play Games authentication bypass (CVE-2026-137465, CVSS 9.1)",
@@ -3128,6 +3190,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/umami/README.md",
       "sha256": "251afa06ad0d01569a4d8ab44d1b4bf3f3acb0396743e27296f128ae2e528148",
       "cli_usage": "python3 plugins/umami/umami_cve_2026_138445_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "unbound",
+      "title": "NLnet Labs Unbound DNS-over-QUIC (DoQ) Multi-CVE Compliance Audit",
+      "description": "Passive version compliance check for NLnet Labs Unbound DNS-over-QUIC (DoQ) memory management flaws (CVE-2026-133569 / CVE-2026-133557, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-133557",
+        "CVE-2026-133569"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "NLnet Labs Unbound 1.22.0 through 1.26.2 (< 1.26.3, DoQ) (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/unbound",
+      "script_path": "plugins/unbound/unbound_cve_2026_133569_audit.py",
+      "readme_path": "plugins/unbound/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/unbound/unbound_cve_2026_133569_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/unbound/README.md",
+      "sha256": "80b0c834931f464922add272d8de711c1f162b5a9d8238df44924f8b01b3c1ea",
+      "cli_usage": "python3 plugins/unbound/unbound_cve_2026_133569_audit.py --target <target>"
     },
     {
       "plugin_id": "veeam",
