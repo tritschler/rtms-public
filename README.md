@@ -3,27 +3,27 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python Version](https://img.shields.io/badge/Python-3.12%2B-brightgreen.svg)]()
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-216-brightgreen.svg)](CATALOG.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-565%2B-red.svg)](CATALOG.md)
+[![Plugins](https://img.shields.io/badge/Plugins-220-brightgreen.svg)](CATALOG.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-573%2B-red.svg)](CATALOG.md)
 
-Welcome to the official **RTMS Community Plugins** repository. This open-source hub currently provides **216 standalone security audit plugins** covering **565 critical CVEs** (`CVSS 9.0–10.0`), engineered for the **[RTMS Cybersecurity Suite](https://3ts.ai)** (Real-Time Monitoring & Security).
+Welcome to the official **RTMS Community Plugins** repository. This open-source hub currently provides **220 standalone security audit plugins** covering **573 critical CVEs** (`CVSS 9.0–10.0`), engineered for the **[RTMS Cybersecurity Suite](https://3ts.ai)** (Real-Time Monitoring & Security).
 
 Each plugin is developed to provide rapid, reliable, and strictly non-destructive detection of critical emerging vulnerabilities (`CVSS >= 9.0`) across enterprise networks.
 
 ---
 
-## 📚 Security Plugins Catalog (216 Plugins | 565 Critical CVEs)
+## 📚 Security Plugins Catalog (220 Plugins | 573 Critical CVEs)
 
 > 💡 **Full Searchable Index:** Browse **[`CATALOG.md`](CATALOG.md)** for the single-page master table, or expand a domain below.
 
 | Technology Domain | Modules | Representative Targets | Sub-Catalog / Reference |
 |:---|:---:|:---|:---|
 | **🛡️ Network, Firewalls & VPN Appliances** | `19` | FortiWeb, D-Link Routers (DI-8100 / R18 / R95 / DSL-2640B / DIR-X1860Z), D-Link DIR-629, D-Link R15, Tenda AC10U, TRENDnet TEW, SEPPmail, HPE ArubaOS, HPE Aruba AirWave, FortiMail, FortiAnalyzer, F5 BIG-IP, Citrix NetScaler, FortiOS, FortiManager, WatchGuard, SonicWall, Barracuda, Synology DSM / CMS / MailPlus (9 CVEs) | [View in `CATALOG.md`](CATALOG.md#-1-network-appliances-firewalls--vpn-gateways) |
-| **🔑 Identity, IAM, SSO & PKI** | `16` | FortiAuthenticator, NSA PP-26-4956 PQC / CNSA 2.0 Readiness (TLS/X.509/SSH), OpenBao, Shibboleth SP / OpenSAML C++, Python `certifi`, ZITADEL, FreeIPA & 389 Directory Server, Mendix OIDC Provider, Direk Tech Smart Portal, Oracle Access Manager (OAM), Keycloak, OpenAM, IBM API Connect, Cyrus SASL, eMudhra Weak CA | [View in `CATALOG.md`](CATALOG.md#-2-identity-iam-sso--pki-infrastructure) |
-| **⚙️ Web Servers, Runtimes, DevOps & Containers** | `66` | NLnet Labs Unbound (2 CVEs), Froxlor (3 CVEs), Google Chrome & Headless Chromium (90 CVEs), SAP Cloud SDK for JS OpenAPI Generator, NebulaGraph, Memphis, BerriAI LiteLLM, RabbitMQ, Apache Camel, Spring Boot, Docker MCP Gateway, Django, Google Gemini CLI, Android 17 QPR2 (8 CVEs), ARTEX (3 CVEs), Red Hat OpenShift, Linux Kernel (21 CVEs), Jupyter MCP Server, Vite & `vite-plus`, Umami, David-Crty Databasement, Google Cloud (GKE Fleet / Vertex AI / App Integration), Canonical LXD & pylxd, Coder, Pulp `pulp_python`, `llama.cpp`, Eclipse Ditto, Parse Server, HKUDS `nanobot`, LaraDashboard, Oracle Database, Azure DevOps Server, Eclipse Mosquitto, Xen Orchestra, ArangoDB, Camunda 8, Webmin, Wing FTP Server, Rclone, Jenkins, Mozilla Firefox & Thunderbird, FFmpeg, Cribl Stream, Fastify, SurrealDB, Apache Tomcat, PEM, PHP-FPM, NGINX, TeamCity (6 CVEs), MySQL, WebLogic, TomEE, AdminNeo, Arize Phoenix, FrankenPHP, Dokploy, GitLab, Red Hat Quay, Rancher, Nexus, pgAdmin 4 | [View in `CATALOG.md`](CATALOG.md#%EF%B8%8F-3-web-servers-runtimes-devops--containers) |
-| **🏢 Enterprise Apps, ERP, ITSM & Healthcare** | `54` | PaperCut NG/MF & Print Deploy (3 CVEs), HCL Commerce, Microsoft Exchange Server, ONLYOFFICE Workspace (2 CVEs), SAP HANA & Web Dispatcher EPP (2 CVEs), SAP Commerce Cloud yForms, Snipe-IT (2 CVEs), dotCMS (8 CVEs), ManageEngine Applications Manager, ZKTeco BioTime Pro (2 CVEs), Zimbra Collaboration Suite (6 CVEs), Veeam B&R & Veeam ONE (8 CVEs), Dolibarr ERP CRM, Ghost CMS, Drupal Core, MONEO ERP, POSTAL 2, VMware ESXi, RealVNC Server, Mitel OpenScape 4000, Budibase, ToolJet, Frappe Framework, Twenty CRM, SiYuan, Adobe AEM, Adobe Campaign, Oracle EBS & APEX, TYPO3 CMS, mailcow, FleetDM, N-able N-central, NocoDB, SolarWinds Serv-U, Joomla!, MediaWiki, Poste.io, Splunk, VMware vCenter, OpenCTI, phpMyFAQ, SAP NetWeaver, SharePoint, OpenEMR, GLPI, ManageEngine, Ivanti EPM, OFBiz, Craft CMS, SOGo, Payara, FreeSWITCH, NoMachine | [View in `CATALOG.md`](CATALOG.md#-4-enterprise-apps-erp-itsm-groupware--healthcare) |
-| **🌐 WordPress & WooCommerce Ecosystem** | `61` | WooCommerce Multilingual & Multicurrency, Quiz And Survey Master, Booknetic, Nik Voice Ticketing AI, WP Event Aggregator, ActivityPub, Listdom, Mobile App for WooCommerce, 3D Print Pricing Calculator, WP Remote Users Sync, WPMasterToolKit, MemberPress Discord Addon, Revertix, WebinarIgnition, Hello Clever Gateway, Media Library Assistant, Amelia, Ultimate Member, FunnelKit Automations, Simple Membership, WordPress File Upload, WP Job Portal, Sneeit Framework, WP Rocket, Simple Shopping Cart, Nexter Blocks Pro, miniOrange OTP Verification, Tribulant Newsletters, WP Duplicate, WP Photo Album Plus, Custom Block Builder, Auth Armor, Gravity Forms, Contact Form 7 & 27 more | 👉 **[`plugins/wordpress/README.md`](plugins/wordpress/README.md)** |
-| **📊 Total Public Repository** | **`216`** | **565 Critical CVEs Covered (`CVSS 9.0–10.0`)** | **[Full Master Index (`CATALOG.md`)](CATALOG.md)** |
+| **🔑 Identity, IAM, SSO & PKI** | `17` | Mbed TLS, FortiAuthenticator, NSA PP-26-4956 PQC / CNSA 2.0 Readiness (TLS/X.509/SSH), OpenBao, Shibboleth SP / OpenSAML C++, Python `certifi`, ZITADEL, FreeIPA & 389 Directory Server, Mendix OIDC Provider, Direk Tech Smart Portal, Oracle Access Manager (OAM), Keycloak, OpenAM, IBM API Connect, Cyrus SASL, eMudhra Weak CA | [View in `CATALOG.md`](CATALOG.md#-2-identity-iam-sso--pki-infrastructure) |
+| **⚙️ Web Servers, Runtimes, DevOps & Containers** | `66` | NLnet Labs Unbound (2 CVEs), Froxlor (3 CVEs), Google Chrome & Headless Chromium (90 CVEs), SAP Cloud SDK for JS OpenAPI Generator, NebulaGraph, Memphis, BerriAI LiteLLM, RabbitMQ, Apache Camel, Spring Boot, Docker MCP Gateway, Django, Google Gemini CLI, Android 17 QPR2 (8 CVEs), ARTEX (3 CVEs), Red Hat OpenShift (2 CVEs), Linux Kernel (21 CVEs), Jupyter MCP Server, Vite & `vite-plus`, Umami, David-Crty Databasement, Google Cloud (GKE Fleet / Vertex AI / App Integration), Canonical LXD & pylxd, Coder, Pulp `pulp_python`, `llama.cpp`, Eclipse Ditto, Parse Server, HKUDS `nanobot`, LaraDashboard, Oracle Database, Azure DevOps Server, Eclipse Mosquitto, Xen Orchestra, ArangoDB, Camunda 8, Webmin, Wing FTP Server, Rclone, Jenkins, Mozilla Firefox & Thunderbird, FFmpeg, Cribl Stream, Fastify, SurrealDB, Apache Tomcat, PEM, PHP-FPM, NGINX, TeamCity (6 CVEs), MySQL, WebLogic, TomEE, AdminNeo, Arize Phoenix, FrankenPHP, Dokploy, GitLab, Red Hat Quay, Rancher, Nexus, pgAdmin 4 | [View in `CATALOG.md`](CATALOG.md#%EF%B8%8F-3-web-servers-runtimes-devops--containers) |
+| **🏢 Enterprise Apps, ERP, ITSM & Healthcare** | `55` | Joomla! Extensions (VikAppointments / JoomGrabber / Dropfiles, 4 CVEs), PaperCut NG/MF & Print Deploy (3 CVEs), HCL Commerce, Microsoft Exchange Server, ONLYOFFICE Workspace (2 CVEs), SAP HANA & Web Dispatcher EPP (2 CVEs), SAP Commerce Cloud yForms, Snipe-IT (2 CVEs), dotCMS (8 CVEs), ManageEngine Applications Manager, ZKTeco BioTime Pro (2 CVEs), Zimbra Collaboration Suite (6 CVEs), Veeam B&R & Veeam ONE (8 CVEs), Dolibarr ERP CRM, Ghost CMS, Drupal Core, MONEO ERP, POSTAL 2, VMware ESXi, RealVNC Server, Mitel OpenScape 4000, Budibase, ToolJet, Frappe Framework, Twenty CRM, SiYuan, Adobe AEM, Adobe Campaign, Oracle EBS & APEX, TYPO3 CMS, mailcow, FleetDM, N-able N-central, NocoDB, SolarWinds Serv-U, Joomla!, MediaWiki, Poste.io, Splunk, VMware vCenter, OpenCTI, phpMyFAQ, SAP NetWeaver, SharePoint, OpenEMR, GLPI, ManageEngine, Ivanti EPM, OFBiz, Craft CMS, SOGo, Payara, FreeSWITCH, NoMachine | [View in `CATALOG.md`](CATALOG.md#-4-enterprise-apps-erp-itsm-groupware--healthcare) |
+| **🌐 WordPress & WooCommerce Ecosystem** | `63` | LocateAndFilter, Infocob CRM Forms, WooCommerce Multilingual & Multicurrency, Quiz And Survey Master, Booknetic, Nik Voice Ticketing AI, WP Event Aggregator, ActivityPub, Listdom, Mobile App for WooCommerce, 3D Print Pricing Calculator, WP Remote Users Sync, WPMasterToolKit, MemberPress Discord Addon, Revertix, WebinarIgnition, Hello Clever Gateway, Media Library Assistant, Amelia, Ultimate Member, FunnelKit Automations, Simple Membership, WordPress File Upload, WP Job Portal, Sneeit Framework, WP Rocket, Simple Shopping Cart, Nexter Blocks Pro, miniOrange OTP Verification, Tribulant Newsletters, WP Duplicate, WP Photo Album Plus, Custom Block Builder, Auth Armor, Gravity Forms, Contact Form 7 & 27 more | 👉 **[`plugins/wordpress/README.md`](plugins/wordpress/README.md)** |
+| **📊 Total Public Repository** | **`220`** | **573 Critical CVEs Covered (`CVSS 9.0–10.0`)** | **[Full Master Index (`CATALOG.md`)](CATALOG.md)** |
 
 <details>
 <summary><b>🛡️ 1. Network Appliances, Firewalls & VPN Gateways (Click to expand — 19 plugins)</b></summary>
@@ -55,12 +55,13 @@ Each plugin is developed to provide rapid, reliable, and strictly non-destructiv
 </details>
 
 <details>
-<summary><b>🔑 2. Identity, IAM, SSO & PKI Infrastructure (Click to expand — 16 plugins)</b></summary>
+<summary><b>🔑 2. Identity, IAM, SSO & PKI Infrastructure (Click to expand — 17 plugins)</b></summary>
 
 <br>
 
 | Plugin Name | Target CVE | Severity | Affected Systems | Plugin Directory |
 |:---|:---:|:---:|:---|:---:|
+| **Mbed TLS X.509 BasicConstraints Compliance Audit** | **CVE-2026-10728** | `CRITICAL 9.1` | Mbed TLS `<= 3.6.6`, `4.0.0`–`4.1.0` | [`plugins/mbed_tls/`](plugins/mbed_tls/) |
 | **Fortinet FortiAuthenticator Password Recovery Compliance Audit** | **CVE-2026-149138** | `CRITICAL 9.1` | FortiAuthenticator `6.6.0`–`6.6.11`, `8.0.0`–`8.0.4` | [`plugins/fortiauthenticator/`](plugins/fortiauthenticator/) |
 | **NSA PP-26-4956 Post-Quantum Cryptography (CNSA 2.0 / 1.0) Readiness Audit** | **NSA-PP-26-4956** | `HIGH` | TLS 1.3/1.2/1.1/1.0, X.509 Chains, SSH KEXINIT (CNSA 2.0 / RFC 10024 / CNSA 1.0) | [`plugins/nsa_pqc_cnsa_readiness/`](plugins/nsa_pqc_cnsa_readiness/) |
 | **OpenBao Inline Auth & Workflow Operation Validation Audit** | **CVE-2026-104088** | `CRITICAL 9.2` | OpenBao `< 2.6.2` | [`plugins/openbao/`](plugins/openbao/) |
@@ -101,7 +102,7 @@ Each plugin is developed to provide rapid, reliable, and strictly non-destructiv
 | **Google Gemini CLI & `run-gemini-cli` GitHub Action Workflow Audit** | **CVE-2026-85259** | `CRITICAL 10.0` | Google Gemini CLI & `run-gemini-cli` GitHub Action `< 2026-05-12` | [`plugins/google_gemini_cli/`](plugins/google_gemini_cli/) |
 | **Android 17 QPR2 8-CVE Security Patch Level Compliance Audit** | **CVE-2026-58983** / **CVE-2026-58982** / **CVE-2026-49929** / **CVE-2026-59024** | `CRITICAL 9.8` | Android `17-qpr2` / Security Patch Level `< 2026-12-05` (8 CVEs) | [`plugins/android/`](plugins/android/) |
 | **ARTEX Auth Rate-Limiting, First-Run Setup & IP Pinning Audit** | **CVE-2026-145659** / **CVE-2026-140365** / **CVE-2026-140422** | `CRITICAL 9.3` | ARTEX `0.4.0` to `< 0.5.1` & `0.6.0` to `< 0.7.0` (3 CVEs) | [`plugins/artex/`](plugins/artex/) |
-| **Red Hat OpenShift (`openshift-apiserver`) Authorization Compliance Audit** | **CVE-2026-140094** | `CRITICAL 9.9` | Red Hat OpenShift Container Platform `4.x` (`< 4.21.0`) & `5.0.0` | [`plugins/redhat_openshift/`](plugins/redhat_openshift/) |
+| **Red Hat OpenShift (`openshift-apiserver` & OLM) Multi-CVE Compliance Audit** | **CVE-2026-140094** / **CVE-2026-141373** | `CRITICAL 9.9` | Red Hat OpenShift Container Platform `4.x` (`< 4.21.0`) & `5.0.0` (2 CVEs) | [`plugins/redhat_openshift/`](plugins/redhat_openshift/) |
 | **Linux Kernel 21-CVE Critical Compliance Audit** | **CVE-2026-143754** / **CVE-2026-143551** / **CVE-2026-143522** / **CVE-2026-139768** | `CRITICAL 9.8` | Linux Kernel `< 6.12.121`, `< 6.18.67`, `< 7.3.8` across net/decapsulation, RDMA/srpt, bcm4908_enet, tcp/ktls, xprtrdma, ptp/kvm, dlm, blk-mq, rnbd-srv, nvme/nvmet, ceph, rds, nilfs2, netfilter (21 CVEs) | [`plugins/linux_kernel/`](plugins/linux_kernel/) |
 | **Jupyter MCP Server Management Middleware Compliance Audit** | **CVE-2026-137189** | `CRITICAL 9.3` | Datalayer Jupyter MCP Server `< 2.1.3` | [`plugins/jupyter_mcp_server/`](plugins/jupyter_mcp_server/) |
 | **Vite & `vite-plus` Dev Server Virtual Module Escaping Audit** | **CVE-2026-140097** | `CRITICAL 9.1` | Vite `4.0.0`–`< 6.4.6`, `7.0.0`–`< 7.3.8`, `8.0.0`–`< 8.1.7`, `8.2.0`–`< 8.2.5`, `8.3.0`–`< 8.3.7` & `vite-plus < 1.5.1` | [`plugins/vite/`](plugins/vite/) |
@@ -157,12 +158,13 @@ Each plugin is developed to provide rapid, reliable, and strictly non-destructiv
 </details>
 
 <details>
-<summary><b>🏢 4. Enterprise Apps, ERP, ITSM, Groupware & Healthcare (Click to expand — 54 plugins)</b></summary>
+<summary><b>🏢 4. Enterprise Apps, ERP, ITSM, Groupware & Healthcare (Click to expand — 55 plugins)</b></summary>
 
 <br>
 
 | Plugin Name | Target CVE | Severity | Affected Systems | Plugin Directory |
 |:---|:---:|:---:|:---|:---:|
+| **Joomla! Extensions (VikAppointments / JoomGrabber / Dropfiles) Multi-CVE Audit** | **CVE-2026-141957** / **CVE-2026-141960** / **CVE-2026-136772** / **CVE-2026-141215** | `CRITICAL 9.5` | VikAppointments `1.0.0`–`1.7.11`, JoomGrabber `1.0.0`–`6.1.7`, Dropfiles `1.0.0`–`6.5.15` (4 CVEs) | [`plugins/joomla_extensions/`](plugins/joomla_extensions/) |
 | **PaperCut NG/MF & Print Deploy Multi-CVE Compliance Audit** | **CVE-2026-94182** / **CVE-2026-85099** / **CVE-2026-6894** | `CRITICAL 9.3` | PaperCut NG/MF `< 25.0.14`, `26.0.0`–`< 26.0.7` & Print Deploy `< 1.10.4437` / Client `< 3104` (3 CVEs) | [`plugins/papercut_ngmf/`](plugins/papercut_ngmf/) |
 | **HCL Commerce Critical Security Compliance Audit** | **CVE-2026-140900** | `CRITICAL 9.8` | HCL Commerce `8.0.0.0` through `8.0.4.30` | [`plugins/hcl_commerce/`](plugins/hcl_commerce/) |
 | **SAP Commerce Cloud yForms External Access Configuration Audit** | **CVE-2026-120171** | `CRITICAL 10.0` | SAP Commerce Cloud `COM_CLOUD 2211-JDK21` | [`plugins/sap_commerce_cloud/`](plugins/sap_commerce_cloud/) |
@@ -240,10 +242,10 @@ rtms-public/
 │   ├── fortios/                           # Fortinet FortiOS compliance auditor
 │   ├── frankenphp/                        # FrankenPHP Application Server compliance auditor
 │   ├── openemr/                           # OpenEMR healthcare EHR compliance auditor (6 CVEs)
-│   ├── wordpress/                         # Dedicated WordPress & WooCommerce plugins hub (61 plugins)
+│   ├── wordpress/                         # Dedicated WordPress & WooCommerce plugins hub (63 plugins)
 │   │   ├── README.md                      # WordPress security plugins catalog
 │   │   └── wp_*/                          # Individual WordPress plugin auditors
-│   └── ...                                # 149 enterprise & infrastructure plugin directories
+│   └── ...                                # 157 enterprise & infrastructure plugin directories
 │
 └── tests/                                 # Automated unit test suite
 ```

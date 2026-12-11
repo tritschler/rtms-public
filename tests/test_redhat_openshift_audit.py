@@ -26,7 +26,14 @@ def test_redhat_openshift_run_audit():
     ).run_audit()
     assert res_v["status"] == "Vulnerable"
     assert "CVE-2026-140094" in res_v["cve"]
+    assert "CVE-2026-141373" in res_v["cve"]
     assert res_v["cvss"] == 9.9
+
+    res_v5 = RedHatOpenShiftAuditPlugin(
+        "https://api.ocp.example.local:6443", {"openshift_version": "5.0.0"}
+    ).run_audit()
+    assert res_v5["status"] == "Vulnerable"
+    assert res_v5["cve"] == ["CVE-2026-140094"]
 
     res_ok = RedHatOpenShiftAuditPlugin(
         "https://api.ocp.example.local:6443",

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """
-RTMS Audit Plugin — Red Hat OpenShift (openshift-apiserver) Authorization Compliance Audit
-Target CVE:
-  - CVE-2026-140094 (CVSS 9.9, Critical): Incomplete authorization checks in
+RTMS Audit Plugin — Red Hat OpenShift Multi-CVE Compliance Audit
+Target CVEs:
+  - CVE-2026-140094 (CVSS v3.1: 9.9, Critical): Incomplete authorization checks in
     openshift-apiserver TemplateInstance instantiation (Red Hat OpenShift 4 and 5).
+  - CVE-2026-141373 (CVSS v3.1: 9.9, Critical): Inadequate path segment validation
+    in Operator Lifecycle Manager (OLM) catalog-operator resource references
+    (Red Hat OpenShift Container Platform 4).
 
 Strictly read-only passive version check via public /version metadata or supplied version string.
+Does NOT create Kubernetes/OpenShift resources, authenticate, or modify cluster RBAC.
 """
 
 import argparse
@@ -21,9 +25,12 @@ try:
 except ImportError:
 
     class BasePlugin:
-        def __init__(self, target: str, options: Optional[Dict] = None):
+        def __init__(self, target: str = "", options: Optional[Dict] = None):
             self.target = target
             self.options = options or {}
+
+
+OPENSHIFT_CVES: List[str] = ["CVE-2026-140094", "CVE-2026-141373"]
 
 
 def parse_openshift_version(text: str) -> Optional[Tuple[int, int, int]]:
@@ -45,13 +52,22 @@ def parse_openshift_version(text: str) -> Optional[Tuple[int, int, int]]:
     return None
 
 
+def get_affected_openshift_cves(version: Tuple[int, int, int]) -> List[str]:
+    """Return the applicable CVEs for a vulnerable Red Hat OpenShift major version."""
+    if version[0] == 4:
+        return ["CVE-2026-140094", "CVE-2026-141373"]
+    if version[0] == 5:
+        return ["CVE-2026-140094"]
+    return list(OPENSHIFT_CVES)
+
+
 def is_openshift_version_vulnerable(
     version: Tuple[int, int, int],
     fixed_override: Optional[Tuple[int, int, int]] = None,
 ) -> Tuple[bool, str]:
     """
-    Return (is_vulnerable, remediation_target) for CVE-2026-140094 affecting
-    Red Hat OpenShift Container Platform 4.x and 5.x prior to Red Hat errata.
+    Return (is_vulnerable, remediation_target) for CVE-2026-140094 (OpenShift 4/5)
+    and CVE-2026-141373 (OpenShift 4 OLM catalog-operator) prior to Red Hat errata.
     """
     if fixed_override:
         fixed_str = f"{fixed_override[0]}.{fixed_override[1]}.{fixed_override[2]}"
@@ -73,24 +89,21 @@ def is_openshift_version_vulnerable(
 class RedHatOpenShiftAuditPlugin(BasePlugin):
     name = "redhat_openshift_cve_2026_140094_audit"
     description = (
-        "Passive version check for Red Hat OpenShift openshift-apiserver authorization flaw "
-        "(CVE-2026-140094, CVSS 9.9)"
+        "Passive version compliance check for Red Hat OpenShift openshift-apiserver and "
+        "Operator Lifecycle Manager (OLM) flaws (CVE-2026-140094 / CVE-2026-141373, CVSS 9.9)"
     )
     author = "RTMS Security Team"
-    version = "1.0.0"
+    version = "1.1.0"
 
     def __init__(self, target: str = "", options: Optional[Dict] = None):
         self.target = target
         self.options = options or {}
         self.info = {
             "name": "redhat_openshift_cve_2026_140094_audit",
-            "description": (
-                "Passive version check for Red Hat OpenShift openshift-apiserver authorization flaw "
-                "(CVE-2026-140094, CVSS 9.9)"
-            ),
+            "description": self.description,
             "severity": "CRITICAL",
-            "cve": "CVE-2026-140094",
-            "version": "1.0.0",
+            "cve": "CVE-2026-140094, CVE-2026-141373",
+            "version": "1.1.0",
         }
 
     def check_requirements(self, target_ip: str = "", target_services: object = None) -> bool:
@@ -166,10 +179,13 @@ class RedHatOpenShiftAuditPlugin(BasePlugin):
                 "plugin": self.name,
                 "target": self.target,
                 "status": "Inconclusive",
-                "cve": ["CVE-2026-140094"],
+                "cve": list(OPENSHIFT_CVES),
                 "severity": "INFO",
                 "finding": "Could not passively determine Red Hat OpenShift version.",
-                "remediation": "Update OpenShift Container Platform (openshift-apiserver) to a patched release per Red Hat errata.",
+                "remediation": (
+                    "Update OpenShift Container Platform (openshift-apiserver and OLM "
+                    "catalog-operator) to a patched release per Red Hat RHSA errata."
+                ),
                 "evidence": evidence,
             }
 
@@ -179,7 +195,7 @@ class RedHatOpenShiftAuditPlugin(BasePlugin):
                 "plugin": self.name,
                 "target": self.target,
                 "status": "Inconclusive",
-                "cve": ["CVE-2026-140094"],
+                "cve": list(OPENSHIFT_CVES),
                 "severity": "INFO",
                 "finding": f"Unrecognized OpenShift version format: '{raw_version}'.",
                 "remediation": "Update OpenShift Container Platform to a patched release.",
@@ -189,21 +205,31 @@ class RedHatOpenShiftAuditPlugin(BasePlugin):
         fixed_override = parse_openshift_version(str(fixed_override_raw)) if fixed_override_raw else None
         vuln, fixed = is_openshift_version_vulnerable(parsed, fixed_override=fixed_override)
         ver_display = f"{parsed[0]}.{parsed[1]}.{parsed[2]}"
+        matched_cves = get_affected_openshift_cves(parsed)
 
         if vuln:
+            if parsed[0] == 4:
+                finding_text = (
+                    f"Red Hat OpenShift {ver_display} is potentially affected by "
+                    f"CVE-2026-140094 (openshift-apiserver authorization flaw) and "
+                    f"CVE-2026-141373 (Operator Lifecycle Manager catalog-operator "
+                    f"resource name validation flaw)."
+                )
+            else:
+                finding_text = (
+                    f"Red Hat OpenShift {ver_display} is potentially affected by CVE-2026-140094 "
+                    f"(openshift-apiserver authorization flaw in OpenShift 5)."
+                )
             return {
                 "plugin": self.name,
                 "target": self.target,
                 "status": "Vulnerable",
-                "cve": ["CVE-2026-140094"],
+                "cve": matched_cves,
                 "severity": "CRITICAL",
                 "cvss": 9.9,
                 "detected_version": ver_display,
                 "fixed_version": fixed,
-                "finding": (
-                    f"Red Hat OpenShift {ver_display} is potentially affected by CVE-2026-140094 "
-                    f"(openshift-apiserver authorization flaw in OpenShift 4/5)."
-                ),
+                "finding": finding_text,
                 "remediation": f"Upgrade OpenShift Container Platform to {fixed} immediately.",
                 "evidence": evidence,
             }
@@ -212,7 +238,7 @@ class RedHatOpenShiftAuditPlugin(BasePlugin):
             "plugin": self.name,
             "target": self.target,
             "status": "OK",
-            "cve": ["CVE-2026-140094"],
+            "cve": list(OPENSHIFT_CVES),
             "severity": "NONE",
             "detected_version": ver_display,
             "fixed_version": fixed,
@@ -223,7 +249,9 @@ class RedHatOpenShiftAuditPlugin(BasePlugin):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Red Hat OpenShift CVE-2026-140094 Passive Audit")
+    parser = argparse.ArgumentParser(
+        description="Red Hat OpenShift CVE-2026-140094 / CVE-2026-141373 Passive Audit"
+    )
     parser.add_argument("--target", required=True, help="Target API URL or hostname (default port 6443)")
     parser.add_argument("--version", dest="openshift_version", help="Override detected OpenShift version string")
     parser.add_argument("--fixed-version", dest="fixed_version", help="Optional patched OpenShift version threshold")

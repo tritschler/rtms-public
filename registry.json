@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 217,
-  "total_cves": 566,
+  "total_plugins": 221,
+  "total_cves": 574,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -1529,6 +1529,29 @@
       "cli_usage": "python3 plugins/joomla/joomla_cve_2026_129393_audit.py --target <target>"
     },
     {
+      "plugin_id": "joomla_extensions",
+      "title": "Joomla! Extensions (VikAppointments / JoomGrabber / Dropfiles) Multi-CVE Audit",
+      "description": "Joomla! Extensions (VikAppointments / JoomGrabber / Dropfiles) Passive Compliance Audit",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-136772",
+        "CVE-2026-141215",
+        "CVE-2026-141957",
+        "CVE-2026-141960"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.5,
+      "affected_systems": "VikAppointments 1.0.0–1.7.11, JoomGrabber 1.0.0–6.1.7, Dropfiles 1.0.0–6.5.15 (4 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/joomla_extensions",
+      "script_path": "plugins/joomla_extensions/joomla_extensions_cve_2026_141957_audit.py",
+      "readme_path": "plugins/joomla_extensions/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/joomla_extensions/joomla_extensions_cve_2026_141957_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/joomla_extensions/README.md",
+      "sha256": "32649ed2d330dc6ff266154e699c5726041b0698e055ef787dedb99e9c839c20",
+      "cli_usage": "python3 plugins/joomla_extensions/joomla_extensions_cve_2026_141957_audit.py --target <target>"
+    },
+    {
       "plugin_id": "jupyter_mcp_server",
       "title": "Jupyter MCP Server Management Middleware Compliance Audit",
       "description": "Passive version check for Jupyter MCP Server management middleware access control flaw (CVE-2026-137189, CVSS 9.3)",
@@ -1769,6 +1792,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/manageengine_log360/README.md",
       "sha256": "d50b02e29f7058efe52fecfbe7df81352701212c0f941d4ac445fe5f44814113",
       "cli_usage": "python3 plugins/manageengine_log360/manageengine_cve_2026_13594_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "mbed_tls",
+      "title": "Mbed TLS X.509 BasicConstraints Compliance Audit",
+      "description": "Passive version compliance check for Mbed TLS X.509 BasicConstraints certificate validation flaw (CVE-2026-10728, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-10728"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "Mbed TLS <= 3.6.6, 4.0.0–4.1.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/mbed_tls",
+      "script_path": "plugins/mbed_tls/mbed_tls_cve_2026_10728_audit.py",
+      "readme_path": "plugins/mbed_tls/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mbed_tls/mbed_tls_cve_2026_10728_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mbed_tls/README.md",
+      "sha256": "c1aff2649ab10162cb7be17f723acb2d5677dda2f6164a249cdce473dd536541",
+      "cli_usage": "python3 plugins/mbed_tls/mbed_tls_cve_2026_10728_audit.py --target <target>"
     },
     {
       "plugin_id": "mcp_gateway",
@@ -2651,22 +2694,23 @@
     },
     {
       "plugin_id": "redhat_openshift",
-      "title": "Red Hat OpenShift (openshift-apiserver) Authorization Compliance Audit",
-      "description": "Passive version check for Red Hat OpenShift openshift-apiserver authorization flaw (CVE-2026-140094, CVSS 9.9)",
+      "title": "Red Hat OpenShift (openshift-apiserver & OLM) Multi-CVE Compliance Audit",
+      "description": "Passive version compliance check for Red Hat OpenShift openshift-apiserver and Operator Lifecycle Manager (OLM) flaws (CVE-2026-140094 / CVE-2026-141373, CVSS 9.9)",
       "domain": "enterprise",
       "cves": [
-        "CVE-2026-140094"
+        "CVE-2026-140094",
+        "CVE-2026-141373"
       ],
       "severity": "CRITICAL",
       "cvss": 9.9,
-      "affected_systems": "Red Hat OpenShift Container Platform 4.x (< 4.21.0) & 5.0.0",
+      "affected_systems": "Red Hat OpenShift Container Platform 4.x (< 4.21.0) & 5.0.0 (2 CVEs)",
       "patched_version": "",
       "plugin_dir": "plugins/redhat_openshift",
       "script_path": "plugins/redhat_openshift/redhat_openshift_cve_2026_140094_audit.py",
       "readme_path": "plugins/redhat_openshift/README.md",
       "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/redhat_openshift/redhat_openshift_cve_2026_140094_audit.py",
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/redhat_openshift/README.md",
-      "sha256": "4b1ebbec35fc19c63b81f58b55ca85b5ba74c6dac13717aff6f9b591fbbc48e4",
+      "sha256": "2d4490fca28d1c0d15922d978b88bd73dc6f4449c5eac87090ce1ee908c29fdc",
       "cli_usage": "python3 plugins/redhat_openshift/redhat_openshift_cve_2026_140094_audit.py --target <target>"
     },
     {
@@ -3968,6 +4012,26 @@
       "cli_usage": "python3 plugins/wordpress/wp_hotel_booking_lite/wp_hotel_booking_lite_cve_2026_125851_audit.py --target <target>"
     },
     {
+      "plugin_id": "wp_infocob_crm_forms",
+      "title": "Infocob CRM Forms File Upload Validation Audit",
+      "description": "Passive version compliance check for WordPress Infocob CRM Forms missing file-type validation flaw (CVE-2026-130636, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-130636"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Infocob CRM Forms (infocob-crm-forms) <= 2.7.0",
+      "patched_version": "2.7.1+",
+      "plugin_dir": "plugins/wordpress/wp_infocob_crm_forms",
+      "script_path": "plugins/wordpress/wp_infocob_crm_forms/wp_infocob_crm_forms_cve_2026_130636_audit.py",
+      "readme_path": "plugins/wordpress/wp_infocob_crm_forms/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_infocob_crm_forms/wp_infocob_crm_forms_cve_2026_130636_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_infocob_crm_forms/README.md",
+      "sha256": "1cab578995116d87bb0631858879362db592f19d9eb827111039a31a3d887aeb",
+      "cli_usage": "python3 plugins/wordpress/wp_infocob_crm_forms/wp_infocob_crm_forms_cve_2026_130636_audit.py --target <target>"
+    },
+    {
       "plugin_id": "wp_job_portal",
       "title": "WP Job Portal Authentication Bypass Audit",
       "description": "Passive version check for WordPress WP Job Portal authentication bypass (CVE-2026-135641, CVSS 9.1)",
@@ -4026,6 +4090,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_listdom/README.md",
       "sha256": "e1818a23f0168d79bd27b49edf08f0eb0d29f7951011e8f102d174ec4923d2fa",
       "cli_usage": "python3 plugins/wordpress/wp_listdom/wp_listdom_cve_2026_126756_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wp_locateandfilter",
+      "title": "LocateAndFilter Missing Auth & Input Validation Audit",
+      "description": "Passive version compliance check for WordPress LocateAndFilter missing authentication and input validation flaw (CVE-2026-116625, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-116625"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "LocateAndFilter (locateandfilter) <= 1.7.1",
+      "patched_version": "1.7.2+",
+      "plugin_dir": "plugins/wordpress/wp_locateandfilter",
+      "script_path": "plugins/wordpress/wp_locateandfilter/wp_locateandfilter_cve_2026_116625_audit.py",
+      "readme_path": "plugins/wordpress/wp_locateandfilter/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_locateandfilter/wp_locateandfilter_cve_2026_116625_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_locateandfilter/README.md",
+      "sha256": "ce1620f9aa23b9760f34bb14c2790f3497d14e90aff954fb7b18507a6ea12723",
+      "cli_usage": "python3 plugins/wordpress/wp_locateandfilter/wp_locateandfilter_cve_2026_116625_audit.py --target <target>"
     },
     {
       "plugin_id": "wp_mastertoolkit",

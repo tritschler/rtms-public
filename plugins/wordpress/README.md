@@ -74,3 +74,5 @@ All plugins in this folder perform strictly **passive, non-intrusive** HTTP/HTTP
 | **WooCommerce Multilingual & Multicurrency Code Injection Audit** | **CVE-2026-141060** | `CRITICAL 9.4` | WooCommerce Multilingual & Multicurrency (`woocommerce-multilingual`) `< 5.9.2` | `5.9.2+` | [`wp_woocommerce_multilingual/`](wp_woocommerce_multilingual/) |
 | **Quiz And Survey Master Object Injection Audit** | **CVE-2026-141056** | `CRITICAL 9.8` | Quiz And Survey Master (`quiz-master-next`) `< 11.3.3` | `11.3.3+` | [`wp_quiz_master_next/`](wp_quiz_master_next/) |
 | **Booknetic SQL Injection Compliance Audit** | **CVE-2026-138480** | `CRITICAL 9.3` | Booknetic (`booknetic`) `< 6.2.0` | `6.2.0+` | [`wp_booknetic/`](wp_booknetic/) |
+| **LocateAndFilter Missing Auth & Input Validation Audit** | **CVE-2026-116625** | `CRITICAL 9.8` | LocateAndFilter (`locateandfilter`) `<= 1.7.1` | `1.7.2+` | [`wp_locateandfilter/`](wp_locateandfilter/) |
+| **Infocob CRM Forms File Upload Validation Audit** | **CVE-2026-130636** | `CRITICAL 9.8` | Infocob CRM Forms (`infocob-crm-forms`) `<= 2.7.0` | `2.7.1+` | [`wp_infocob_crm_forms/`](wp_infocob_crm_forms/) |
