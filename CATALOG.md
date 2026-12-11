@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-220-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-573%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-221-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-574%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -131,6 +131,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **SAP Cloud SDK for JavaScript OpenAPI Generator Code Injection Audit** | **CVE-2026-120166** | `CRITICAL 9.6` | `@sap-cloud-sdk/openapi-generator` `>= 1.41.0, < 4.9.2` | [`plugins/sap_cloud_sdk_js/`](plugins/sap_cloud_sdk_js/) | `python plugins/sap_cloud_sdk_js/sap_cloud_sdk_js_cve_2026_120166_audit.py --target <target>` |
 | **Froxlor Server Management Panel Multi-CVE Compliance Audit** | **CVE-2026-147650** / **CVE-2026-147652** / **CVE-2026-147653** | `CRITICAL 9.4` | Froxlor `2.0.24` to `< 2.3.17` (3 CVEs) | [`plugins/froxlor/`](plugins/froxlor/) | `python plugins/froxlor/froxlor_cve_2026_147650_audit.py --target <target>` |
 | **NLnet Labs Unbound DNS-over-QUIC (DoQ) Multi-CVE Compliance Audit** | **CVE-2026-133569** / **CVE-2026-133557** | `CRITICAL 9.3` | NLnet Labs Unbound `1.22.0` through `1.26.2` (`< 1.26.3`, DoQ) (2 CVEs) | [`plugins/unbound/`](plugins/unbound/) | `python plugins/unbound/unbound_cve_2026_133569_audit.py --target <target>` |
+| **Apache HTTP Server (`mod_http2`) Race Condition Compliance Audit** | **CVE-2026-137827** | `CRITICAL 9.8` | Apache HTTP Server `2.4.17` through `2.4.71` (`< 2.4.72`) | [`plugins/apache_httpd/`](plugins/apache_httpd/) | `python plugins/apache_httpd/apache_httpd_cve_2026_137827_audit.py --target <target>` |
 
 ---
 

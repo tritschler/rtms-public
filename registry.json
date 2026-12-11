@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 221,
-  "total_cves": 574,
+  "total_plugins": 222,
+  "total_cves": 575,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -125,6 +125,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_camel/README.md",
       "sha256": "2b9228ef23911cd1b5f0f34fcbc06aae16d011eb85f0f5682c7811ffb7b43739",
       "cli_usage": "python3 plugins/apache_camel/apache_camel_cve_2026_115689_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "apache_httpd",
+      "title": "Apache HTTP Server (mod_http2) Race Condition Compliance Audit",
+      "description": "Passive version and HTTP/2 (ALPN h2) compliance check for Apache HTTP Server mod_http2 hostname lookup race condition (CVE-2026-137827, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-137827"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Apache HTTP Server 2.4.17 through 2.4.71 (< 2.4.72)",
+      "patched_version": "",
+      "plugin_dir": "plugins/apache_httpd",
+      "script_path": "plugins/apache_httpd/apache_httpd_cve_2026_137827_audit.py",
+      "readme_path": "plugins/apache_httpd/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_httpd/apache_httpd_cve_2026_137827_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_httpd/README.md",
+      "sha256": "c7bd0c2a56e2445751bb8a94018f69a352faade113e2faa8e60a9beb69b694ee",
+      "cli_usage": "python3 plugins/apache_httpd/apache_httpd_cve_2026_137827_audit.py --target <target>"
     },
     {
       "plugin_id": "apache_ofbiz",
