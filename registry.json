@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 222,
-  "total_cves": 575,
+  "total_plugins": 225,
+  "total_cves": 594,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -1457,6 +1457,41 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/imgproxy/README.md",
       "sha256": "56b520c911ad374e57353a842cfce953adca9963581060ecc66683637853f724",
       "cli_usage": "python3 plugins/imgproxy/imgproxy_cve_2026_123614_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "incus",
+      "title": "Incus Daemon 16-CVE Critical Compliance Audit",
+      "description": "Passive version compliance check for Incus 16-CVE critical privilege escalation, isolation escape, and auth bypass advisory bundle (CVE-2026-150314 through CVE-2026-150350, CVSS 9.4)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-150314",
+        "CVE-2026-150315",
+        "CVE-2026-150319",
+        "CVE-2026-150320",
+        "CVE-2026-150331",
+        "CVE-2026-150333",
+        "CVE-2026-150334",
+        "CVE-2026-150336",
+        "CVE-2026-150337",
+        "CVE-2026-150338",
+        "CVE-2026-150339",
+        "CVE-2026-150340",
+        "CVE-2026-150341",
+        "CVE-2026-150342",
+        "CVE-2026-150346",
+        "CVE-2026-150350"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.4,
+      "affected_systems": "Incus < 7.7.0 & 6.0.0–< 6.0.8 LTS (16 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/incus",
+      "script_path": "plugins/incus/incus_cve_2026_150314_audit.py",
+      "readme_path": "plugins/incus/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/incus/incus_cve_2026_150314_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/incus/README.md",
+      "sha256": "897971911b9cf998cd12be3c03ba071e190bea47a933a63b49883c8eae96ecd6",
+      "cli_usage": "python3 plugins/incus/incus_cve_2026_150314_audit.py --target <target>"
     },
     {
       "plugin_id": "ivanti_epm",
@@ -3016,6 +3051,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/solarwinds_servu/README.md",
       "sha256": "1da2806463c80882a8e512add2e8c6936f98780c1f89fdce8c3d0f4fb45ca332",
       "cli_usage": "python3 plugins/solarwinds_servu/solarwinds_servu_cve_2026_123172_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "solarwinds_web_help_desk",
+      "title": "SolarWinds Web Help Desk RCE Compliance Audit",
+      "description": "Passive version compliance check for SolarWinds Web Help Desk authenticated RCE vulnerabilities (CVE-2026-28333, CVE-2026-28334, CVSS 9.9)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-28333",
+        "CVE-2026-28334"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "SolarWinds Web Help Desk <= 2026.2.1 (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/solarwinds_web_help_desk",
+      "script_path": "plugins/solarwinds_web_help_desk/solarwinds_web_help_desk_cve_2026_28333_audit.py",
+      "readme_path": "plugins/solarwinds_web_help_desk/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/solarwinds_web_help_desk/solarwinds_web_help_desk_cve_2026_28333_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/solarwinds_web_help_desk/README.md",
+      "sha256": "13813fe2e6daefaac3ec7e6d986d05992da7bcec57f2806d4a68272e5ba6055a",
+      "cli_usage": "python3 plugins/solarwinds_web_help_desk/solarwinds_web_help_desk_cve_2026_28333_audit.py --target <target>"
     },
     {
       "plugin_id": "sonicwall_gms",
@@ -4731,6 +4787,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xen_orchestra/README.md",
       "sha256": "a374bafd2c91c25b67862f8032bb4c22850c5c3314b8c81e353e7cb5d3460341",
       "cli_usage": "python3 plugins/xen_orchestra/xen_orchestra_cve_2026_133469_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "xwiki",
+      "title": "XWiki Platform Panels.EditTranslations RCE Compliance Audit",
+      "description": "Passive version compliance check for XWiki Platform Panels.EditTranslations remote code execution vulnerability (CVE-2026-149710, CVSS 9.2)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-149710"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "XWiki Platform >= 1.1RC2 (< 16.10.18, < 17.10.10, < 18.4.1, < 18.5.0RC1)",
+      "patched_version": "",
+      "plugin_dir": "plugins/xwiki",
+      "script_path": "plugins/xwiki/xwiki_cve_2026_149710_audit.py",
+      "readme_path": "plugins/xwiki/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xwiki/xwiki_cve_2026_149710_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xwiki/README.md",
+      "sha256": "956929e5bbbda425b52569a8c0282df9d0b9f1350a1b271f4315215c04757dea",
+      "cli_usage": "python3 plugins/xwiki/xwiki_cve_2026_149710_audit.py --target <target>"
     },
     {
       "plugin_id": "zimbra",

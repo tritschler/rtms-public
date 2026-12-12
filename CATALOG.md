@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-221-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-574%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-224-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-593%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -132,6 +132,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Froxlor Server Management Panel Multi-CVE Compliance Audit** | **CVE-2026-147650** / **CVE-2026-147652** / **CVE-2026-147653** | `CRITICAL 9.4` | Froxlor `2.0.24` to `< 2.3.17` (3 CVEs) | [`plugins/froxlor/`](plugins/froxlor/) | `python plugins/froxlor/froxlor_cve_2026_147650_audit.py --target <target>` |
 | **NLnet Labs Unbound DNS-over-QUIC (DoQ) Multi-CVE Compliance Audit** | **CVE-2026-133569** / **CVE-2026-133557** | `CRITICAL 9.3` | NLnet Labs Unbound `1.22.0` through `1.26.2` (`< 1.26.3`, DoQ) (2 CVEs) | [`plugins/unbound/`](plugins/unbound/) | `python plugins/unbound/unbound_cve_2026_133569_audit.py --target <target>` |
 | **Apache HTTP Server (`mod_http2`) Race Condition Compliance Audit** | **CVE-2026-137827** | `CRITICAL 9.8` | Apache HTTP Server `2.4.17` through `2.4.71` (`< 2.4.72`) | [`plugins/apache_httpd/`](plugins/apache_httpd/) | `python plugins/apache_httpd/apache_httpd_cve_2026_137827_audit.py --target <target>` |
+| **Incus Daemon 16-CVE Critical Compliance Audit** | **CVE-2026-150314** / **CVE-2026-150315** / **CVE-2026-150342** | `CRITICAL 9.4` | Incus `< 7.7.0` & `6.0.0`–`< 6.0.8` LTS (16 CVEs) | [`plugins/incus/`](plugins/incus/) | `python plugins/incus/incus_cve_2026_150314_audit.py --target <target>` |
 
 ---
 
@@ -194,6 +195,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **HCL Commerce Critical Security Compliance Audit** | **CVE-2026-140900** | `CRITICAL 9.8` | HCL Commerce `8.0.0.0` through `8.0.4.30` | [`plugins/hcl_commerce/`](plugins/hcl_commerce/) | `python plugins/hcl_commerce/hcl_commerce_cve_2026_140900_audit.py --target <target>` |
 | **PaperCut NG/MF & Print Deploy Multi-CVE Compliance Audit** | **CVE-2026-94182** / **CVE-2026-85099** / **CVE-2026-6894** | `CRITICAL 9.3` | PaperCut NG/MF `< 25.0.14`, `26.0.0`–`< 26.0.7` & Print Deploy `< 1.10.4437` / Client `< 3104` (3 CVEs) | [`plugins/papercut_ngmf/`](plugins/papercut_ngmf/) | `python plugins/papercut_ngmf/papercut_ngmf_cve_2026_94182_audit.py --target <target>` |
 | **Joomla! Extensions (VikAppointments / JoomGrabber / Dropfiles) Multi-CVE Audit** | **CVE-2026-141957** / **CVE-2026-141960** / **CVE-2026-136772** / **CVE-2026-141215** | `CRITICAL 9.5` | VikAppointments `1.0.0`–`1.7.11`, JoomGrabber `1.0.0`–`6.1.7`, Dropfiles `1.0.0`–`6.5.15` (4 CVEs) | [`plugins/joomla_extensions/`](plugins/joomla_extensions/) | `python plugins/joomla_extensions/joomla_extensions_cve_2026_141957_audit.py --target <target>` |
+| **SolarWinds Web Help Desk RCE Compliance Audit** | **CVE-2026-28333** / **CVE-2026-28334** | `CRITICAL 9.9` | SolarWinds Web Help Desk `<= 2026.2.1` (2 CVEs) | [`plugins/solarwinds_web_help_desk/`](plugins/solarwinds_web_help_desk/) | `python plugins/solarwinds_web_help_desk/solarwinds_web_help_desk_cve_2026_28333_audit.py --target <target>` |
+| **XWiki Platform Panels.EditTranslations RCE Compliance Audit** | **CVE-2026-149710** | `CRITICAL 9.2` | XWiki Platform `>= 1.1RC2` (`< 16.10.18`, `< 17.10.10`, `< 18.4.1`, `< 18.5.0RC1`) | [`plugins/xwiki/`](plugins/xwiki/) | `python plugins/xwiki/xwiki_cve_2026_149710_audit.py --target <target>` |
 
 ---
 
