@@ -76,3 +76,4 @@ All plugins in this folder perform strictly **passive, non-intrusive** HTTP/HTTP
 | **Booknetic SQL Injection Compliance Audit** | **CVE-2026-138480** | `CRITICAL 9.3` | Booknetic (`booknetic`) `< 6.2.0` | `6.2.0+` | [`wp_booknetic/`](wp_booknetic/) |
 | **LocateAndFilter Missing Auth & Input Validation Audit** | **CVE-2026-116625** | `CRITICAL 9.8` | LocateAndFilter (`locateandfilter`) `<= 1.7.1` | `1.7.2+` | [`wp_locateandfilter/`](wp_locateandfilter/) |
 | **Infocob CRM Forms File Upload Validation Audit** | **CVE-2026-130636** | `CRITICAL 9.8` | Infocob CRM Forms (`infocob-crm-forms`) `<= 2.7.0` | `2.7.1+` | [`wp_infocob_crm_forms/`](wp_infocob_crm_forms/) |
+| **Zombify Arbitrary File Upload Compliance Audit** | **CVE-2025-8387** | `CRITICAL 9.8` | Zombify (`zombify`) `<= 1.7.5` | `1.7.6+` | [`wp_zombify/`](wp_zombify/) |

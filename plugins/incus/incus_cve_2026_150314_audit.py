@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 RTMS Audit Plugin — Incus Daemon Multi-CVE Critical Compliance Audit
-Target CVEs (16 Critical CVEs, CVSS v4.0: 9.0–9.4):
-  - Fixed in Incus 7.7.0+ (15 CVEs):
+Target CVEs (20 Critical CVEs, CVSS v4.0: 9.0–9.4):
+  - Fixed in Incus 7.7.0+ (18 CVEs affecting < 7.7.0):
       * CVE-2026-150314 (CVSS 9.4): Privilege escalation via environment handling
       * CVE-2026-150319 (CVSS 9.4): Privilege escalation via filesystem stream import
       * CVE-2026-150320 (CVSS 9.4): Privilege escalation via device node handling
@@ -18,6 +18,11 @@ Target CVEs (16 Critical CVEs, CVSS v4.0: 9.0–9.4):
       * CVE-2026-150342 (CVSS 9.4): TLS client certificate trust validation flaws
       * CVE-2026-150346 (CVSS 9.4): Missing enforcement of block.create_options restriction
       * CVE-2026-150350 (CVSS 9.4): Authorization bypass in instance backup volume import
+      * CVE-2026-150681 (CVSS 9.0): Project restriction bypass in AllowProfileUpdate/allowInstanceUpdate
+      * CVE-2026-150683 (CVSS 9.4): Authentication bypass via forwarded cluster request headers
+      * CVE-2026-150684 (CVSS 9.4): Privilege escalation bypassing project restrictions for CA-issued clients
+  - Fixed in Incus 7.7.0+ (1 CVE affecting 7.3.0 to < 7.7.0):
+      * CVE-2026-150682 (CVSS 9.0): Authorization bypass in Router.isRestrictedTLS certificate cache check
   - Fixed in Incus 6.0.8+ (6.0 LTS branch, 1 CVE):
       * CVE-2026-150315 (CVSS 9.4): Configuration injection in instance configuration keys/values
         (affects Incus 6.0.0 before 6.0.8)
@@ -27,7 +32,7 @@ Context & Relevance:
   (community successor to LXD) powering multi-tenant infrastructure and private clouds.
   Because `incusd` manages privileged host isolation boundaries, storage pools, and
   TLS/OIDC API access, a single passive version check against the `/1.0` endpoint
-  rapidly identifies unpatched hosts exposed to this 16-CVE critical advisory bundle.
+  rapidly identifies unpatched hosts exposed to this 20-CVE critical advisory bundle.
 
 Strictly read-only passive version check via Incus `/1.0` metadata endpoint or
 supplied version string. Does NOT authenticate, modify instances, or send payloads.
@@ -67,10 +72,15 @@ INCUS_7_7_CVES: List[str] = [
     "CVE-2026-150342",
     "CVE-2026-150346",
     "CVE-2026-150350",
+    "CVE-2026-150681",
+    "CVE-2026-150683",
+    "CVE-2026-150684",
 ]
+INCUS_7_3_TO_7_7_CVES: List[str] = ["CVE-2026-150682"]
 INCUS_LTS_6_0_CVES: List[str] = ["CVE-2026-150315"]
-INCUS_ALL_CVES: List[str] = sorted(INCUS_7_7_CVES + INCUS_LTS_6_0_CVES)
+INCUS_ALL_CVES: List[str] = sorted(INCUS_7_7_CVES + INCUS_7_3_TO_7_7_CVES + INCUS_LTS_6_0_CVES)
 
+MIN_7_3_VERSION: Tuple[int, int, int] = (7, 3, 0)
 FIXED_MAIN_VERSION: Tuple[int, int, int] = (7, 7, 0)
 FIXED_LTS_VERSION: Tuple[int, int, int] = (6, 0, 8)
 
@@ -106,7 +116,7 @@ def evaluate_incus_version(
     fixed_override: Optional[Tuple[int, int, int]] = None,
 ) -> Tuple[bool, List[str], str, str]:
     """
-    Evaluate an Incus version tuple against the 16 critical CVEs.
+    Evaluate an Incus version tuple against the 20 critical CVEs.
     Returns (is_vulnerable, matched_cves, fixed_version_str, reason).
     """
     ver_str = f"{version[0]}.{version[1]}.{version[2]}"
@@ -115,10 +125,15 @@ def evaluate_incus_version(
     if fixed_override:
         fixed_str = f"{fixed_override[0]}.{fixed_override[1]}.{fixed_override[2]}"
         if version < fixed_override:
-            matched = list(INCUS_ALL_CVES) if (6, 0, 0) <= version < FIXED_LTS_VERSION else list(INCUS_7_7_CVES)
+            matched = list(INCUS_7_7_CVES)
+            if (6, 0, 0) <= version < FIXED_LTS_VERSION:
+                matched.extend(INCUS_LTS_6_0_CVES)
+            if MIN_7_3_VERSION <= version < FIXED_MAIN_VERSION:
+                matched.extend(INCUS_7_3_TO_7_7_CVES)
+            matched = sorted(set(matched))
             return (
                 True,
-                sorted(matched),
+                matched,
                 fixed_str,
                 f"Incus {ver_str} is below supplied patched threshold {fixed_str} ({len(matched)} critical CVEs).",
             )
@@ -131,6 +146,8 @@ def evaluate_incus_version(
 
     if (6, 0, 0) <= version < FIXED_LTS_VERSION:
         matched.extend(INCUS_LTS_6_0_CVES)
+    if MIN_7_3_VERSION <= version < FIXED_MAIN_VERSION:
+        matched.extend(INCUS_7_3_TO_7_7_CVES)
     if version < FIXED_MAIN_VERSION:
         matched.extend(INCUS_7_7_CVES)
 
@@ -161,11 +178,11 @@ def evaluate_incus_version(
 class IncusAuditPlugin(BasePlugin):
     name = "incus_cve_2026_150314_audit"
     description = (
-        "Passive version compliance check for Incus 16-CVE critical privilege escalation, "
-        "isolation escape, and auth bypass advisory bundle (CVE-2026-150314 through CVE-2026-150350, CVSS 9.4)"
+        "Passive version compliance check for Incus 20-CVE critical privilege escalation, "
+        "isolation escape, and auth bypass advisory bundle (CVE-2026-150314 through CVE-2026-150684, CVSS 9.4)"
     )
     author = "RTMS Security Team"
-    version = "1.0.0"
+    version = "1.1.0"
 
     def __init__(self, target: str = "", options: Optional[Dict] = None):
         self.target = target
@@ -175,7 +192,7 @@ class IncusAuditPlugin(BasePlugin):
             "description": self.description,
             "severity": "CRITICAL",
             "cve": ", ".join(INCUS_ALL_CVES),
-            "version": "1.0.0",
+            "version": "1.1.0",
         }
 
     def check_requirements(self, target_ip: str = "", target_services: object = None) -> bool:
@@ -325,7 +342,7 @@ class IncusAuditPlugin(BasePlugin):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Incus 16-CVE Critical Passive Compliance Audit")
+    parser = argparse.ArgumentParser(description="Incus 20-CVE Critical Passive Compliance Audit")
     parser.add_argument("--target", required=True, help="Target URL or hostname")
     parser.add_argument("--version", dest="incus_version", help="Override detected Incus version (e.g. 7.6.0 or 6.0.7)")
     parser.add_argument("--fixed-version", dest="fixed_version", help="Optional patched version threshold (e.g. 6.0.8)")

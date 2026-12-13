@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-224-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-593%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-226-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-600%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -58,6 +58,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **NSA PP-26-4956 Post-Quantum Cryptography (CNSA 2.0 / 1.0) Readiness Audit** | **NSA-PP-26-4956** | `HIGH` | TLS 1.3/1.2/1.1/1.0, X.509 Chains, SSH KEXINIT (CNSA 2.0 / RFC 10024 / CNSA 1.0) | [`plugins/nsa_pqc_cnsa_readiness/`](plugins/nsa_pqc_cnsa_readiness/) | `python plugins/nsa_pqc_cnsa_readiness/nsa_pqc_cnsa_readiness_audit.py --target <target>` |
 | **Fortinet FortiAuthenticator Password Recovery Compliance Audit** | **CVE-2026-149138** | `CRITICAL 9.1` | FortiAuthenticator `6.6.0`–`6.6.11`, `8.0.0`–`8.0.4` | [`plugins/fortiauthenticator/`](plugins/fortiauthenticator/) | `python plugins/fortiauthenticator/fortiauthenticator_cve_2026_149138_audit.py --target <target>` |
 | **Mbed TLS X.509 BasicConstraints Compliance Audit** | **CVE-2026-10728** | `CRITICAL 9.1` | Mbed TLS `<= 3.6.6`, `4.0.0`–`4.1.0` | [`plugins/mbed_tls/`](plugins/mbed_tls/) | `python plugins/mbed_tls/mbed_tls_cve_2026_10728_audit.py --target <target>` |
+| **Better Auth & `@better-auth/electron` Auth Bypass Compliance Audit** | **CVE-2026-150674** / **CVE-2026-150675** | `CRITICAL 9.1` | `better-auth` `1.3.7`–`< 1.7.16` & `1.8.0-beta.0`–`< 1.8.0-beta.5`; `@better-auth/electron` `1.5.0-beta.12`–`< 1.7.16` & `1.8.0-beta.0`–`< 1.8.0-beta.5` (2 CVEs) | [`plugins/better_auth/`](plugins/better_auth/) | `python plugins/better_auth/better_auth_cve_2026_150674_audit.py --target <target>` |
 
 ---
 
@@ -132,7 +133,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Froxlor Server Management Panel Multi-CVE Compliance Audit** | **CVE-2026-147650** / **CVE-2026-147652** / **CVE-2026-147653** | `CRITICAL 9.4` | Froxlor `2.0.24` to `< 2.3.17` (3 CVEs) | [`plugins/froxlor/`](plugins/froxlor/) | `python plugins/froxlor/froxlor_cve_2026_147650_audit.py --target <target>` |
 | **NLnet Labs Unbound DNS-over-QUIC (DoQ) Multi-CVE Compliance Audit** | **CVE-2026-133569** / **CVE-2026-133557** | `CRITICAL 9.3` | NLnet Labs Unbound `1.22.0` through `1.26.2` (`< 1.26.3`, DoQ) (2 CVEs) | [`plugins/unbound/`](plugins/unbound/) | `python plugins/unbound/unbound_cve_2026_133569_audit.py --target <target>` |
 | **Apache HTTP Server (`mod_http2`) Race Condition Compliance Audit** | **CVE-2026-137827** | `CRITICAL 9.8` | Apache HTTP Server `2.4.17` through `2.4.71` (`< 2.4.72`) | [`plugins/apache_httpd/`](plugins/apache_httpd/) | `python plugins/apache_httpd/apache_httpd_cve_2026_137827_audit.py --target <target>` |
-| **Incus Daemon 16-CVE Critical Compliance Audit** | **CVE-2026-150314** / **CVE-2026-150315** / **CVE-2026-150342** | `CRITICAL 9.4` | Incus `< 7.7.0` & `6.0.0`–`< 6.0.8` LTS (16 CVEs) | [`plugins/incus/`](plugins/incus/) | `python plugins/incus/incus_cve_2026_150314_audit.py --target <target>` |
+| **Incus Daemon 20-CVE Critical Compliance Audit** | **CVE-2026-150314** / **CVE-2026-150315** / **CVE-2026-150683** / **CVE-2026-150684** | `CRITICAL 9.4` | Incus `< 7.7.0` & `6.0.0`–`< 6.0.8` LTS (20 CVEs) | [`plugins/incus/`](plugins/incus/) | `python plugins/incus/incus_cve_2026_150314_audit.py --target <target>` |
 
 ---
 
@@ -200,8 +201,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 
 ---
 
-## 🌐 5. WordPress & WooCommerce Ecosystem (63 Plugins)
+## 🌐 5. WordPress & WooCommerce Ecosystem (64 Plugins)
 
-All 63 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
+All 64 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
 
 👉 **[Open the WordPress & WooCommerce Security Plugins Catalog (`plugins/wordpress/README.md`)](plugins/wordpress/README.md)**

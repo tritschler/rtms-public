@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 225,
-  "total_cves": 594,
+  "total_plugins": 227,
+  "total_cves": 601,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -340,6 +340,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/barracuda_esg/README.md",
       "sha256": "637f7edee0db09ca5c6660cd8b4a320b855eca682fd25c6b2deab5f65f0c8ce1",
       "cli_usage": "python3 plugins/barracuda_esg/barracuda_esg_cve_2026_116606_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "better_auth",
+      "title": "Better Auth & @better-auth/electron Auth Bypass Compliance Audit",
+      "description": "Passive version compliance check for better-auth and @better-auth/electron authentication bypass vulnerabilities (CVE-2026-150674, CVE-2026-150675, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-150674",
+        "CVE-2026-150675"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "better-auth 1.3.7–< 1.7.16 & 1.8.0-beta.0–< 1.8.0-beta.5; @better-auth/electron 1.5.0-beta.12–< 1.7.16 & 1.8.0-beta.0–< 1.8.0-beta.5 (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/better_auth",
+      "script_path": "plugins/better_auth/better_auth_cve_2026_150674_audit.py",
+      "readme_path": "plugins/better_auth/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/better_auth/better_auth_cve_2026_150674_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/better_auth/README.md",
+      "sha256": "2394a489dae435e8284b55c903d96e6710e702e1151dbfaabf56027fafa2d959",
+      "cli_usage": "python3 plugins/better_auth/better_auth_cve_2026_150674_audit.py --target <target>"
     },
     {
       "plugin_id": "budibase",
@@ -1460,8 +1481,8 @@
     },
     {
       "plugin_id": "incus",
-      "title": "Incus Daemon 16-CVE Critical Compliance Audit",
-      "description": "Passive version compliance check for Incus 16-CVE critical privilege escalation, isolation escape, and auth bypass advisory bundle (CVE-2026-150314 through CVE-2026-150350, CVSS 9.4)",
+      "title": "Incus Daemon 20-CVE Critical Compliance Audit",
+      "description": "Passive version compliance check for Incus 20-CVE critical privilege escalation, isolation escape, and auth bypass advisory bundle (CVE-2026-150314 through CVE-2026-150684, CVSS 9.4)",
       "domain": "enterprise",
       "cves": [
         "CVE-2026-150314",
@@ -1479,18 +1500,22 @@
         "CVE-2026-150341",
         "CVE-2026-150342",
         "CVE-2026-150346",
-        "CVE-2026-150350"
+        "CVE-2026-150350",
+        "CVE-2026-150681",
+        "CVE-2026-150682",
+        "CVE-2026-150683",
+        "CVE-2026-150684"
       ],
       "severity": "CRITICAL",
       "cvss": 9.4,
-      "affected_systems": "Incus < 7.7.0 & 6.0.0–< 6.0.8 LTS (16 CVEs)",
+      "affected_systems": "Incus < 7.7.0 & 6.0.0–< 6.0.8 LTS (20 CVEs)",
       "patched_version": "",
       "plugin_dir": "plugins/incus",
       "script_path": "plugins/incus/incus_cve_2026_150314_audit.py",
       "readme_path": "plugins/incus/README.md",
       "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/incus/incus_cve_2026_150314_audit.py",
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/incus/README.md",
-      "sha256": "897971911b9cf998cd12be3c03ba071e190bea47a933a63b49883c8eae96ecd6",
+      "sha256": "44050377cd33475681ba50411282cba0c7fef6323db3956ec80c5055f0eab7a6",
       "cli_usage": "python3 plugins/incus/incus_cve_2026_150314_audit.py --target <target>"
     },
     {
@@ -4767,6 +4792,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_woocommerce_wishlist/README.md",
       "sha256": "8a1f9031925a9942fa766a84c71b2dfcfb99a94a3c1d0482272ff809ec1bde85",
       "cli_usage": "python3 plugins/wordpress/wp_woocommerce_wishlist/wp_woocommerce_wishlist_cve_2026_124763_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wp_zombify",
+      "title": "Zombify Arbitrary File Upload Compliance Audit",
+      "description": "Passive version compliance check for WordPress Zombify missing file-type validation flaw (CVE-2025-8387, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2025-8387"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Zombify (zombify) <= 1.7.5",
+      "patched_version": "1.7.6+",
+      "plugin_dir": "plugins/wordpress/wp_zombify",
+      "script_path": "plugins/wordpress/wp_zombify/wp_zombify_cve_2025_8387_audit.py",
+      "readme_path": "plugins/wordpress/wp_zombify/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_zombify/wp_zombify_cve_2025_8387_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_zombify/README.md",
+      "sha256": "e5f84588630d2fbca732526e8a45152400d4b3daefe6d17fcc6f503ba948896d",
+      "cli_usage": "python3 plugins/wordpress/wp_zombify/wp_zombify_cve_2025_8387_audit.py --target <target>"
     },
     {
       "plugin_id": "xen_orchestra",
