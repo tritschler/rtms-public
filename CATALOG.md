@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-226-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-600%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-229-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-604%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -134,6 +134,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **NLnet Labs Unbound DNS-over-QUIC (DoQ) Multi-CVE Compliance Audit** | **CVE-2026-133569** / **CVE-2026-133557** | `CRITICAL 9.3` | NLnet Labs Unbound `1.22.0` through `1.26.2` (`< 1.26.3`, DoQ) (2 CVEs) | [`plugins/unbound/`](plugins/unbound/) | `python plugins/unbound/unbound_cve_2026_133569_audit.py --target <target>` |
 | **Apache HTTP Server (`mod_http2`) Race Condition Compliance Audit** | **CVE-2026-137827** | `CRITICAL 9.8` | Apache HTTP Server `2.4.17` through `2.4.71` (`< 2.4.72`) | [`plugins/apache_httpd/`](plugins/apache_httpd/) | `python plugins/apache_httpd/apache_httpd_cve_2026_137827_audit.py --target <target>` |
 | **Incus Daemon 20-CVE Critical Compliance Audit** | **CVE-2026-150314** / **CVE-2026-150315** / **CVE-2026-150683** / **CVE-2026-150684** | `CRITICAL 9.4` | Incus `< 7.7.0` & `6.0.0`–`< 6.0.8` LTS (20 CVEs) | [`plugins/incus/`](plugins/incus/) | `python plugins/incus/incus_cve_2026_150314_audit.py --target <target>` |
+| **YurunHttp TLS Certificate Validation Multi-CVE Audit** | **CVE-2026-151181** / **CVE-2026-151184** | `CRITICAL 9.1` | YurunHttp (`yurunsoft/yurun-http`) `< 5.2.0` (`< 5.1.1` Swoole HTTP/2) (2 CVEs) | [`plugins/yurunhttp/`](plugins/yurunhttp/) | `python plugins/yurunhttp/yurunhttp_cve_2026_151181_audit.py --target <target>` |
 
 ---
 
@@ -198,6 +199,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Joomla! Extensions (VikAppointments / JoomGrabber / Dropfiles) Multi-CVE Audit** | **CVE-2026-141957** / **CVE-2026-141960** / **CVE-2026-136772** / **CVE-2026-141215** | `CRITICAL 9.5` | VikAppointments `1.0.0`–`1.7.11`, JoomGrabber `1.0.0`–`6.1.7`, Dropfiles `1.0.0`–`6.5.15` (4 CVEs) | [`plugins/joomla_extensions/`](plugins/joomla_extensions/) | `python plugins/joomla_extensions/joomla_extensions_cve_2026_141957_audit.py --target <target>` |
 | **SolarWinds Web Help Desk RCE Compliance Audit** | **CVE-2026-28333** / **CVE-2026-28334** | `CRITICAL 9.9` | SolarWinds Web Help Desk `<= 2026.2.1` (2 CVEs) | [`plugins/solarwinds_web_help_desk/`](plugins/solarwinds_web_help_desk/) | `python plugins/solarwinds_web_help_desk/solarwinds_web_help_desk_cve_2026_28333_audit.py --target <target>` |
 | **XWiki Platform Panels.EditTranslations RCE Compliance Audit** | **CVE-2026-149710** | `CRITICAL 9.2` | XWiki Platform `>= 1.1RC2` (`< 16.10.18`, `< 17.10.10`, `< 18.4.1`, `< 18.5.0RC1`) | [`plugins/xwiki/`](plugins/xwiki/) | `python plugins/xwiki/xwiki_cve_2026_149710_audit.py --target <target>` |
+| **FusionPBX Inbound Fax Hook OS Command Injection Audit** | **CVE-2026-151154** | `CRITICAL 9.3` | FusionPBX `<= 5.6.5` | [`plugins/fusionpbx/`](plugins/fusionpbx/) | `python plugins/fusionpbx/fusionpbx_cve_2026_151154_audit.py --target <target>` |
+| **Question2Answer Password Recovery Compliance Audit** | **CVE-2026-151064** | `CRITICAL 9.1` | Question2Answer `<= 1.8.8` | [`plugins/question2answer/`](plugins/question2answer/) | `python plugins/question2answer/question2answer_cve_2026_151064_audit.py --target <target>` |
 
 ---
 

@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 227,
-  "total_cves": 601,
+  "total_plugins": 230,
+  "total_cves": 605,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -1137,6 +1137,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/froxlor/README.md",
       "sha256": "f56497c8c9e11dd1856d66278c688b5ef35a62fb916d35c4626edf83c9db8062",
       "cli_usage": "python3 plugins/froxlor/froxlor_cve_2026_147650_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "fusionpbx",
+      "title": "FusionPBX Inbound Fax Hook OS Command Injection Audit",
+      "description": "Passive version compliance check for FusionPBX inbound fax hangup hook OS command injection vulnerability (CVE-2026-151154, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-151154"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "FusionPBX <= 5.6.5",
+      "patched_version": "",
+      "plugin_dir": "plugins/fusionpbx",
+      "script_path": "plugins/fusionpbx/fusionpbx_cve_2026_151154_audit.py",
+      "readme_path": "plugins/fusionpbx/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/fusionpbx/fusionpbx_cve_2026_151154_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/fusionpbx/README.md",
+      "sha256": "49e5510b75bce87d97418b4e26fd67ccd5963ab6f4158645e0bd3e74930237c9",
+      "cli_usage": "python3 plugins/fusionpbx/fusionpbx_cve_2026_151154_audit.py --target <target>"
     },
     {
       "plugin_id": "gcp_managed_services",
@@ -2690,6 +2710,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/python_certifi/README.md",
       "sha256": "224aa6a54ffd9fb2fbe3d6a411da254546a508d36f32db5a7285205ceabe8508",
       "cli_usage": "python3 plugins/python_certifi/python_certifi_cve_2026_144304_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "question2answer",
+      "title": "Question2Answer Password Recovery Compliance Audit",
+      "description": "Passive version compliance check for Question2Answer weak password recovery vulnerability (CVE-2026-151064, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-151064"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "Question2Answer <= 1.8.8",
+      "patched_version": "",
+      "plugin_dir": "plugins/question2answer",
+      "script_path": "plugins/question2answer/question2answer_cve_2026_151064_audit.py",
+      "readme_path": "plugins/question2answer/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/question2answer/question2answer_cve_2026_151064_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/question2answer/README.md",
+      "sha256": "76c97d26b83f387942112156cf3c1754af19803c83bae21ccc774010963e63b5",
+      "cli_usage": "python3 plugins/question2answer/question2answer_cve_2026_151064_audit.py --target <target>"
     },
     {
       "plugin_id": "rabbitmq",
@@ -4852,6 +4892,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xwiki/README.md",
       "sha256": "956929e5bbbda425b52569a8c0282df9d0b9f1350a1b271f4315215c04757dea",
       "cli_usage": "python3 plugins/xwiki/xwiki_cve_2026_149710_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "yurunhttp",
+      "title": "YurunHttp TLS Certificate Validation Multi-CVE Audit",
+      "description": "Passive version compliance check for YurunHttp TLS certificate validation vulnerabilities (CVE-2026-151181, CVE-2026-151184, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-151181",
+        "CVE-2026-151184"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "YurunHttp (yurunsoft/yurun-http) < 5.2.0 (< 5.1.1 Swoole HTTP/2) (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/yurunhttp",
+      "script_path": "plugins/yurunhttp/yurunhttp_cve_2026_151181_audit.py",
+      "readme_path": "plugins/yurunhttp/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/yurunhttp/yurunhttp_cve_2026_151181_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/yurunhttp/README.md",
+      "sha256": "f8639253233cb7cf2d0117661b6e5a1434cf0f34e5f68fdac556805570374fb9",
+      "cli_usage": "python3 plugins/yurunhttp/yurunhttp_cve_2026_151181_audit.py --target <target>"
     },
     {
       "plugin_id": "zimbra",
