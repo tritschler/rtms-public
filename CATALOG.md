@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-229-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-604%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-232-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-607%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -135,6 +135,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Apache HTTP Server (`mod_http2`) Race Condition Compliance Audit** | **CVE-2026-137827** | `CRITICAL 9.8` | Apache HTTP Server `2.4.17` through `2.4.71` (`< 2.4.72`) | [`plugins/apache_httpd/`](plugins/apache_httpd/) | `python plugins/apache_httpd/apache_httpd_cve_2026_137827_audit.py --target <target>` |
 | **Incus Daemon 20-CVE Critical Compliance Audit** | **CVE-2026-150314** / **CVE-2026-150315** / **CVE-2026-150683** / **CVE-2026-150684** | `CRITICAL 9.4` | Incus `< 7.7.0` & `6.0.0`–`< 6.0.8` LTS (20 CVEs) | [`plugins/incus/`](plugins/incus/) | `python plugins/incus/incus_cve_2026_150314_audit.py --target <target>` |
 | **YurunHttp TLS Certificate Validation Multi-CVE Audit** | **CVE-2026-151181** / **CVE-2026-151184** | `CRITICAL 9.1` | YurunHttp (`yurunsoft/yurun-http`) `< 5.2.0` (`< 5.1.1` Swoole HTTP/2) (2 CVEs) | [`plugins/yurunhttp/`](plugins/yurunhttp/) | `python plugins/yurunhttp/yurunhttp_cve_2026_151181_audit.py --target <target>` |
+| **Apache CXF JMS Transport Deserialization Compliance Audit** | **CVE-2026-135912** | `CRITICAL 9.8` | Apache CXF `< 3.6.14`, `4.0.0`–`< 4.1.10`, `4.2.0`–`< 4.2.5` | [`plugins/apache_cxf/`](plugins/apache_cxf/) | `python plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target <target>` |
+| **Eclipse Mojarra Facelets `c:set` Double EL Evaluation Audit** | **CVE-2026-147453** | `CRITICAL 9.2` | Eclipse Mojarra `2.3.3.102`–`4.0.31`, `4.1.0`–`4.1.22`, `5.0.0-M1`–`5.0.0-M14` | [`plugins/eclipse_mojarra/`](plugins/eclipse_mojarra/) | `python plugins/eclipse_mojarra/eclipse_mojarra_cve_2026_147453_audit.py --target <target>` |
 
 ---
 
@@ -204,8 +206,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 
 ---
 
-## 🌐 5. WordPress & WooCommerce Ecosystem (64 Plugins)
+## 🌐 5. WordPress & WooCommerce Ecosystem (65 Plugins)
 
-All 64 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
+All 65 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
 
 👉 **[Open the WordPress & WooCommerce Security Plugins Catalog (`plugins/wordpress/README.md`)](plugins/wordpress/README.md)**

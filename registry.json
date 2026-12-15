@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 230,
-  "total_cves": 605,
+  "total_plugins": 233,
+  "total_cves": 608,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -125,6 +125,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_camel/README.md",
       "sha256": "2b9228ef23911cd1b5f0f34fcbc06aae16d011eb85f0f5682c7811ffb7b43739",
       "cli_usage": "python3 plugins/apache_camel/apache_camel_cve_2026_115689_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "apache_cxf",
+      "title": "Apache CXF JMS Transport Deserialization Compliance Audit",
+      "description": "Passive version compliance check for Apache CXF JMS transport StreamMessage deserialization vulnerability (CVE-2026-135912, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-135912"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Apache CXF < 3.6.14, 4.0.0–< 4.1.10, 4.2.0–< 4.2.5",
+      "patched_version": "",
+      "plugin_dir": "plugins/apache_cxf",
+      "script_path": "plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py",
+      "readme_path": "plugins/apache_cxf/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_cxf/README.md",
+      "sha256": "c1a876f173becb55ed42927b1c72c510580dc57459eafeb3527d4508f0452429",
+      "cli_usage": "python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target <target>"
     },
     {
       "plugin_id": "apache_httpd",
@@ -773,6 +793,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/eclipse_ditto/README.md",
       "sha256": "fdb3487a957493d66f828d2aa08768e983e6011a15cb609e2f83b8e46fa6d55b",
       "cli_usage": "python3 plugins/eclipse_ditto/eclipse_ditto_cve_2026_135203_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "eclipse_mojarra",
+      "title": "Eclipse Mojarra Facelets c:set Double EL Evaluation Audit",
+      "description": "Passive version compliance check for Eclipse Mojarra Facelets c:set double EL evaluation vulnerability (CVE-2026-147453, CVSS 9.2)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-147453"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "Eclipse Mojarra 2.3.3.102–4.0.31, 4.1.0–4.1.22, 5.0.0-M1–5.0.0-M14",
+      "patched_version": "",
+      "plugin_dir": "plugins/eclipse_mojarra",
+      "script_path": "plugins/eclipse_mojarra/eclipse_mojarra_cve_2026_147453_audit.py",
+      "readme_path": "plugins/eclipse_mojarra/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/eclipse_mojarra/eclipse_mojarra_cve_2026_147453_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/eclipse_mojarra/README.md",
+      "sha256": "cbbf1df1a76ba5499de22278e633b6ba97577f82f1a2de6e06842be1b74dcbaa",
+      "cli_usage": "python3 plugins/eclipse_mojarra/eclipse_mojarra_cve_2026_147453_audit.py --target <target>"
     },
     {
       "plugin_id": "eclipse_mosquitto",
@@ -4071,6 +4111,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_fluent_forms_cloud_storage/README.md",
       "sha256": "cfd70e83e237fb1965496c34962ba4d1654614c2576c55bf63aef7435a92f03e",
       "cli_usage": "python3 plugins/wordpress/wp_fluent_forms_cloud_storage/wp_fluent_forms_cloud_storage_cve_2026_120522_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wp_front_end_users",
+      "title": "Front End Users Privilege Escalation & Account Takeover Audit",
+      "description": "Passive version compliance check for WordPress Front End Users privilege escalation / account takeover flaw (CVE-2026-83529, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-83529"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Front End Users (front-end-only-users) <= 3.2.35",
+      "patched_version": "3.2.36+",
+      "plugin_dir": "plugins/wordpress/wp_front_end_users",
+      "script_path": "plugins/wordpress/wp_front_end_users/wp_front_end_users_cve_2026_83529_audit.py",
+      "readme_path": "plugins/wordpress/wp_front_end_users/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_front_end_users/wp_front_end_users_cve_2026_83529_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_front_end_users/README.md",
+      "sha256": "3c703fe32b93078c5d9d899336ab5671d3e0927e116b54e7657e11ef6068a6ac",
+      "cli_usage": "python3 plugins/wordpress/wp_front_end_users/wp_front_end_users_cve_2026_83529_audit.py --target <target>"
     },
     {
       "plugin_id": "wp_funnelkit_automations",

@@ -77,3 +77,4 @@ All plugins in this folder perform strictly **passive, non-intrusive** HTTP/HTTP
 | **LocateAndFilter Missing Auth & Input Validation Audit** | **CVE-2026-116625** | `CRITICAL 9.8` | LocateAndFilter (`locateandfilter`) `<= 1.7.1` | `1.7.2+` | [`wp_locateandfilter/`](wp_locateandfilter/) |
 | **Infocob CRM Forms File Upload Validation Audit** | **CVE-2026-130636** | `CRITICAL 9.8` | Infocob CRM Forms (`infocob-crm-forms`) `<= 2.7.0` | `2.7.1+` | [`wp_infocob_crm_forms/`](wp_infocob_crm_forms/) |
 | **Zombify Arbitrary File Upload Compliance Audit** | **CVE-2025-8387** | `CRITICAL 9.8` | Zombify (`zombify`) `<= 1.7.5` | `1.7.6+` | [`wp_zombify/`](wp_zombify/) |
+| **Front End Users Privilege Escalation & Account Takeover Audit** | **CVE-2026-83529** | `CRITICAL 9.8` | Front End Users (`front-end-only-users`) `<= 3.2.35` | `3.2.36+` | [`wp_front_end_users/`](wp_front_end_users/) |
