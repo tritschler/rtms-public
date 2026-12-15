@@ -1,7 +1,7 @@
 # Apache CXF — CVE-2026-135912 Passive Compliance Audit
 
 ## Overview
-Passive version compliance audit for **Apache CXF** covering **CVE-2026-135912** (`CVSS v3.1: 9.8 Critical`), an unsafe Java deserialization vulnerability in Apache CXF's JMS transport when reading inbound `StreamMessage` payloads with providers capable of decoding serialized Java objects.
+Passive version compliance audit for **Apache CXF** covering **CVE-2026-135912** (`CVSS v3.1: 9.8 Critical`), an unsafe Java deserialization vulnerability in Apache CXF's JMS transport (`cxf-rt-transports-jms`) when reading inbound `StreamMessage` payloads with providers capable of decoding serialized Java objects.
 
 ## Affected & Patched Versions
 | Product | CVE | Affected Versions | Patched Version |
@@ -12,11 +12,21 @@ Passive version compliance audit for **Apache CXF** covering **CVE-2026-135912**
 
 ## Usage
 ```bash
-python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target https://cxf-app.example.local
+# Local Java project / exploded deployment directory (pom.xml, build.gradle, SBOM, JAR/WAR/EAR)
 python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target /path/to/java-project
+
+# Read-only inspection of a Spring Boot fat-JAR, WAR, or EAR archive
+python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target /opt/app/service.jar
+
+# Read-only CycloneDX or SPDX JSON SBOM inspection (with optional JMS-only filter)
+python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target /path/to/sbom.json --require-jms
+
+# Version override or passive HTTP metadata probe
 python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target cxf-app.example.local --version 4.2.4
+python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target https://cxf-app.example.local
 ```
 
 ## Notes
-- Strictly read-only: inspects supplied versions, local Maven/Gradle manifests (`pom.xml`, `build.gradle`, `gradle.lockfile`, `pom.properties`, `MANIFEST.MF`), `cxf-*.jar` filenames, or public HTTP GET metadata (`/actuator/info`, `/services`, `/cxf`, `/`).
-- Does not connect to JMS brokers, transmit SOAP/JMS messages, or modify any files.
+- Strictly read-only: inspects supplied versions, CycloneDX/SPDX JSON SBOMs, local Maven/Gradle manifests (`pom.xml`, `build.gradle`, `gradle.lockfile`, `pom.properties`, `MANIFEST.MF`), packaged `.jar`/`.war`/`.ear` archives (without extracting to disk), and optional public HTTP GET metadata.
+- Explicitly reports `jms_transport_detected` (`cxf-rt-transports-jms`) when scanning manifests, SBOMs, or Java archives; pass `--require-jms` to only report `Vulnerable` when the JMS transport artifact is present.
+- Because Apache CXF is an embedded Java library and CVE-2026-135912 affects the JMS transport, remote HTTP probing alone often returns `Inconclusive`; artifact, directory, or SBOM inspection is recommended for authoritative patch verification.
