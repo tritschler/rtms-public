@@ -16,6 +16,19 @@ def test_parse_apache_cxf_version():
     assert parse_apache_cxf_version("4.2.4") == (4, 2, 4, ())
     assert parse_apache_cxf_version("Apache CXF 4.1.9") == (4, 1, 9, ())
     assert parse_apache_cxf_version("<cxf.version>3.6.13</cxf.version>") == (3, 6, 13, ())
+    assert parse_apache_cxf_version("<version-org.apache.cxf>3.3.5</version-org.apache.cxf>") == (
+        3,
+        3,
+        5,
+        (),
+    )
+    assert parse_apache_cxf_version("<org.apache.cxf.version>4.0.4</org.apache.cxf.version>") == (
+        4,
+        0,
+        4,
+        (),
+    )
+    assert parse_apache_cxf_version("<version.cxf>4.2.4</version.cxf>") == (4, 2, 4, ())
     assert parse_apache_cxf_version(
         "implementation 'org.apache.cxf:cxf-rt-transports-jms:4.2.5'"
     ) == (4, 2, 5, ())
@@ -270,6 +283,28 @@ def test_apache_cxf_recursive_all_compliant_with_require_jms(tmp_path):
     assert res_ok["status"] == "OK"
     assert res_ok["vulnerable_artifacts_count"] == 0
     assert res_ok["jms_transport_detected"] is False
+
+
+def test_apache_cxf_maven_property_variant_and_jms_usage_indicators(tmp_path):
+    proj = tmp_path / "legacy_service"
+    res_dir = proj / "src" / "main" / "resources"
+    res_dir.mkdir(parents=True)
+    (proj / "pom.xml").write_text(
+        "<project><properties><version-org.apache.cxf>3.3.5</version-org.apache.cxf></properties>"
+        "<dependencies><dependency><groupId>org.apache.cxf</groupId>"
+        "<artifactId>cxf-rt-transports-jms</artifactId></dependency></dependencies></project>",
+        encoding="utf-8",
+    )
+    (res_dir / "cxf-servlet.xml").write_text(
+        '<jaxws:endpoint address="jms:queue:orders" transportId="http://www.w3.org/2010/soapjms/"/>',
+        encoding="utf-8",
+    )
+    res = ApacheCXFAuditPlugin(str(proj)).run_audit()
+    assert res["status"] == "Vulnerable"
+    assert res["detected_version"] == "3.3.5"
+    assert res["fixed_version"] == "3.6.14"
+    assert res["jms_transport_detected"] is True
+    assert any("cxf-servlet.xml" in ind and "soapjms" in ind for ind in res["jms_usage_indicators"])
 
 
 def test_apache_cxf_http_probe_mocked():

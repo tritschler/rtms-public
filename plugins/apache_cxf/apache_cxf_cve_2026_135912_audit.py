@@ -78,6 +78,20 @@ MANIFEST_FILENAMES = (
     "build.gradle",
     "build.gradle.kts",
     "gradle.lockfile",
+    "gradle.properties",
+    "libs.versions.toml",
+)
+JMS_USAGE_CONFIG_EXTS = (".xml", ".yml", ".yaml", ".properties", ".java")
+JMS_USAGE_PATTERNS: Tuple[Tuple[str, re.Pattern], ...] = (
+    ("soapjms", re.compile(r"soapjms|http://www\.w3\.org/2010/soapjms", re.IGNORECASE)),
+    ("jms-uri", re.compile(r"\bjms:(?:jndi|queue|topic):", re.IGNORECASE)),
+    (
+        "cxf-jms-api",
+        re.compile(
+            r"org\.apache\.cxf\.transport\.jms|JMSConfiguration|JMSConfigFeature|JMSDestination|JMSConduit"
+        ),
+    ),
+    ("rabbitmq-jms-client", re.compile(r"rabbitmq-jms-client|com\.rabbitmq\.jms", re.IGNORECASE)),
 )
 EXCLUDED_DIR_NAMES = {
     ".git",
@@ -171,10 +185,10 @@ def parse_apache_cxf_version(text: str) -> Optional[SemVer]:
 
     ver_pat = r"v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)"
     contextual_patterns = [
-        rf"<cxf[.\-_]version>\s*{ver_pat}\s*</cxf[.\-_]version>",
+        rf"<(?:(?:org\.apache\.|apache[.\-_])?cxf[.\-_]version|version[.\-_](?:org\.apache\.|apache[.\-_])?cxf)>\s*{ver_pat}\s*</(?:(?:org\.apache\.|apache[.\-_])?cxf[.\-_]version|version[.\-_](?:org\.apache\.|apache[.\-_])?cxf)>",
         rf"<groupId>\s*org\.apache\.cxf\s*</groupId>[\s\S]{{0,250}}?<version>\s*{ver_pat}\s*</version>",
         rf"org\.apache\.cxf:[A-Za-z0-9._\-]+:{ver_pat}",
-        rf"(?:apache[_\-\s]*cxf|cxf[_\-\s]*version|cxfVersion|cxf-core|cxf-rt-transports-jms)[\"'=:\s/\-]+{ver_pat}",
+        rf"(?:apache[_\-\s.]*cxf|cxf[_\-\s.]*version|version[_\-\s.]*(?:org\.apache\.)?cxf|cxfVersion|cxf-core|cxf-rt-transports-jms)[\"'=:\s/\-]+{ver_pat}",
         rf"^\s*{ver_pat}\s*$",
     ]
     for pat in contextual_patterns:
@@ -545,6 +559,58 @@ def scan_directory_recursive_readonly(
     return discovered, scanned_archives, notes
 
 
+def scan_jms_usage_indicators(
+    base_dir: str, max_depth: int = 8, max_files: int = 300
+) -> List[str]:
+    """
+    Passively scan local configuration and source files (XML/YAML/properties/Java)
+    for indicators of actual Apache CXF JMS transport usage (e.g. `soapjms`, `jms:queue:`,
+    `JMSConfiguration`, `org.apache.cxf.transport.jms`, `rabbitmq-jms-client`).
+    Strictly read-only and bounded in depth and file count.
+    """
+    indicators: List[str] = []
+    if not base_dir or not os.path.isdir(base_dir):
+        return indicators
+
+    root_abs = os.path.abspath(base_dir)
+    base_depth = root_abs.rstrip(os.sep).count(os.sep)
+    inspected = 0
+
+    for cur_root, dirnames, filenames in os.walk(root_abs, topdown=True, followlinks=False):
+        cur_depth = cur_root.rstrip(os.sep).count(os.sep) - base_depth
+        dirnames[:] = [
+            d
+            for d in sorted(dirnames)
+            if d not in EXCLUDED_DIR_NAMES
+            and not _is_excluded_path(os.path.join(cur_root, d))
+            and cur_depth < max_depth
+        ]
+
+        for fname in sorted(filenames):
+            if inspected >= max_files:
+                return indicators
+            if not fname.lower().endswith(JMS_USAGE_CONFIG_EXTS):
+                continue
+            fpath = os.path.join(cur_root, fname)
+            if not os.path.isfile(fpath) or os.path.islink(fpath):
+                continue
+            inspected += 1
+            try:
+                with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
+                    content = f.read(262144)
+            except Exception:
+                continue
+            low = content.lower()
+            if "jms" not in low:
+                continue
+            matched_labels = [label for label, pat in JMS_USAGE_PATTERNS if pat.search(content)]
+            if matched_labels:
+                rel_path = os.path.relpath(fpath, root_abs)
+                indicators.append(f"{rel_path}: {', '.join(matched_labels)}")
+
+    return indicators
+
+
 def is_apache_cxf_version_vulnerable(version: SemVer) -> Tuple[bool, str, str]:
     """
     Evaluate an Apache CXF version against CVE-2026-135912:
@@ -597,7 +663,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
         "deserialization vulnerability (CVE-2026-135912, CVSS 9.8)"
     )
     author = "RTMS Security Team"
-    version = "1.2.0"
+    version = "1.3.0"
 
     def __init__(self, target: str = "", options: Optional[Dict] = None):
         self.target = target
@@ -607,7 +673,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
             "description": self.description,
             "severity": "CRITICAL",
             "cve": "CVE-2026-135912",
-            "version": "1.2.0",
+            "version": "1.3.0",
         }
 
     def check_requirements(self, target_ip: str = "", target_services: object = None) -> bool:
@@ -660,6 +726,8 @@ class ApacheCXFAuditPlugin(BasePlugin):
             "build.gradle",
             "build.gradle.kts",
             "gradle.lockfile",
+            "gradle.properties",
+            os.path.join("gradle", "libs.versions.toml"),
             os.path.join("META-INF", "MANIFEST.MF"),
             os.path.join(
                 "META-INF", "maven", "org.apache.cxf", JMS_ARTIFACT_NAME, "pom.properties"
@@ -777,11 +845,14 @@ class ApacheCXFAuditPlugin(BasePlugin):
         discovered, scanned_archives, notes = scan_directory_recursive_readonly(
             base_dir, max_depth=max_depth, max_archives=max_archives
         )
+        jms_usage_indicators = scan_jms_usage_indicators(base_dir, max_depth=min(max_depth, 8))
         evidence: List[str] = [
             f"Recursive read-only scan of '{base_dir}' (max_depth={max_depth}, "
             f"scanned_archives={scanned_archives}, cxf_instances={len(discovered)})"
         ]
         evidence.extend(notes)
+        for ind in jms_usage_indicators[:10]:
+            evidence.append(f"JMS usage indicator: {ind}")
 
         if not discovered:
             return {
@@ -857,6 +928,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
                 "detected_version": primary["version"],
                 "fixed_version": primary["fixed_version"],
                 "jms_transport_detected": agg_jms,
+                "jms_usage_indicators": jms_usage_indicators,
                 "scanned_archives_count": scanned_archives,
                 "vulnerable_artifacts_count": len(vulnerable_items),
                 "findings": evaluated_findings,
@@ -886,6 +958,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
             "detected_version": primary_ok["version"],
             "fixed_version": primary_ok["fixed_version"],
             "jms_transport_detected": agg_jms_ok,
+            "jms_usage_indicators": jms_usage_indicators,
             "scanned_archives_count": scanned_archives,
             "vulnerable_artifacts_count": 0,
             "findings": evaluated_findings,
@@ -990,6 +1063,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
         evidence: List[str] = []
         detected: Optional[SemVer] = None
         jms_transport_detected: Optional[bool] = None
+        jms_usage_indicators: List[str] = []
 
         if raw_version:
             evidence.append(f"Using supplied cxf_version option: {raw_version}")
@@ -1018,6 +1092,9 @@ class ApacheCXFAuditPlugin(BasePlugin):
         elif project_dir:
             detected, jms_transport_detected, scan_ev = self._scan_project_dir(str(project_dir))
             evidence.extend(scan_ev)
+            jms_usage_indicators = scan_jms_usage_indicators(str(project_dir))
+            for ind in jms_usage_indicators[:10]:
+                evidence.append(f"JMS usage indicator: {ind}")
         else:
             detected, probe_ev = self._probe_version(self._build_base_url(), timeout)
             evidence.extend(probe_ev)
@@ -1083,6 +1160,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
                 "detected_version": ver_str,
                 "fixed_version": fixed,
                 "jms_transport_detected": jms_transport_detected,
+                "jms_usage_indicators": jms_usage_indicators,
                 "finding": f"{reason}{jms_context}",
                 "remediation": (
                     f"Upgrade Apache CXF to version {fixed} or later immediately "
