@@ -209,6 +209,69 @@ def test_apache_cxf_sbom_cyclonedx_and_spdx(tmp_path):
     assert res_spdx["jms_transport_detected"] is False
 
 
+def test_apache_cxf_recursive_multi_app_scan(tmp_path):
+    # App 1 (sorts first alphabetically): patched 4.2.5 fat-JAR
+    app1_dir = tmp_path / "app1_patched" / "releases"
+    app1_dir.mkdir(parents=True)
+    with zipfile.ZipFile(app1_dir / "service-a.jar", "w") as zf:
+        zf.writestr("BOOT-INF/lib/cxf-rt-transports-jms-4.2.5.jar", b"")
+
+    # App 2 (deeper nested): vulnerable 4.2.4 WAR with JMS transport
+    app2_dir = tmp_path / "tomcat" / "webapps"
+    app2_dir.mkdir(parents=True)
+    with zipfile.ZipFile(app2_dir / "legacy-soap.war", "w") as zf:
+        zf.writestr("WEB-INF/lib/cxf-core-4.2.4.jar", b"")
+        zf.writestr("WEB-INF/lib/cxf-rt-transports-jms-4.2.4.jar", b"")
+
+    # App 3: vulnerable 4.1.9 exploded lib WITHOUT JMS transport
+    app3_lib = tmp_path / "app3_rest" / "WEB-INF" / "lib"
+    app3_lib.mkdir(parents=True)
+    (app3_lib / "cxf-core-4.1.9.jar").write_text("", encoding="utf-8")
+
+    # Unrelated non-CXF JAR
+    with zipfile.ZipFile(tmp_path / "other.jar", "w") as zf:
+        zf.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\n")
+
+    # Recursive scan must NOT stop at app1_patched; finds both vulnerable apps
+    res_all = ApacheCXFAuditPlugin(str(tmp_path), {"recursive": True}).run_audit()
+    assert res_all["status"] == "Vulnerable"
+    assert res_all["vulnerable_artifacts_count"] == 2
+    assert len(res_all["findings"]) == 3
+    assert res_all["scanned_archives_count"] == 3
+    assert res_all["jms_transport_detected"] is True
+    assert res_all["detected_version"] == "4.2.4"
+
+    # Recursive scan with require_jms=True flags only legacy-soap.war (app2)
+    res_jms = ApacheCXFAuditPlugin(
+        str(tmp_path), {"recursive": True, "require_jms": True}
+    ).run_audit()
+    assert res_jms["status"] == "Vulnerable"
+    assert res_jms["vulnerable_artifacts_count"] == 1
+    assert res_jms["detected_version"] == "4.2.4"
+
+    # Recursive scan with max_depth=1 misses deeper apps -> Inconclusive (only other.jar scanned)
+    res_shallow = ApacheCXFAuditPlugin(
+        str(tmp_path), {"recursive": True, "max_depth": 0}
+    ).run_audit()
+    assert res_shallow["status"] == "Inconclusive"
+    assert res_shallow["scanned_archives_count"] == 1
+    assert res_shallow["findings"] == []
+
+
+def test_apache_cxf_recursive_all_compliant_with_require_jms(tmp_path):
+    war_dir = tmp_path / "srv" / "rest"
+    war_dir.mkdir(parents=True)
+    with zipfile.ZipFile(war_dir / "api.war", "w") as zf:
+        zf.writestr("WEB-INF/lib/cxf-core-4.2.4.jar", b"")
+
+    res_ok = ApacheCXFAuditPlugin(
+        str(tmp_path), {"recursive": True, "require_jms": True}
+    ).run_audit()
+    assert res_ok["status"] == "OK"
+    assert res_ok["vulnerable_artifacts_count"] == 0
+    assert res_ok["jms_transport_detected"] is False
+
+
 def test_apache_cxf_http_probe_mocked():
     mock_resp = MagicMock()
     mock_resp.__enter__.return_value = mock_resp

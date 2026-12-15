@@ -12,6 +12,10 @@ Passive version compliance audit for **Apache CXF** covering **CVE-2026-135912**
 
 ## Usage
 ```bash
+# Recursive host/directory audit across all Java applications (.jar/.war/.ear, SBOMs, manifests)
+python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target /opt --recursive
+python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target /srv --recursive --require-jms --max-depth 8 --max-archives 1000
+
 # Local Java project / exploded deployment directory (pom.xml, build.gradle, SBOM, JAR/WAR/EAR)
 python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target /path/to/java-project
 
@@ -28,5 +32,5 @@ python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target https://
 
 ## Notes
 - Strictly read-only: inspects supplied versions, CycloneDX/SPDX JSON SBOMs, local Maven/Gradle manifests (`pom.xml`, `build.gradle`, `gradle.lockfile`, `pom.properties`, `MANIFEST.MF`), packaged `.jar`/`.war`/`.ear` archives (without extracting to disk), and optional public HTTP GET metadata.
+- With `--recursive`, walks subdirectories without following symlinks, skips virtual/irrelevant trees (`/proc`, `/sys`, `/dev`, `.git`, `node_modules`), aggregates **all** discovered Apache CXF instances, and reports `Vulnerable` if any single application is affected.
 - Explicitly reports `jms_transport_detected` (`cxf-rt-transports-jms`) when scanning manifests, SBOMs, or Java archives; pass `--require-jms` to only report `Vulnerable` when the JMS transport artifact is present.
-- Because Apache CXF is an embedded Java library and CVE-2026-135912 affects the JMS transport, remote HTTP probing alone often returns `Inconclusive`; artifact, directory, or SBOM inspection is recommended for authoritative patch verification.

@@ -143,7 +143,7 @@
       "readme_path": "plugins/apache_cxf/README.md",
       "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py",
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_cxf/README.md",
-      "sha256": "359812c3b9033bef27793750712d3e47f5102d7c37a22a9efb9a1b10bc34782c",
+      "sha256": "c1fb9e40152d51fa038cf498ef1455e3e5f620c579fcf9af3a1690084155bc0e",
       "cli_usage": "python3 plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target <target>"
     },
     {

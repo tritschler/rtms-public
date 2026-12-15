@@ -15,13 +15,16 @@ Strictly read-only passive compliance check supporting:
   - Supplied version string (`--version`)
   - Local Java/Maven/Gradle project & deployment directories (`pom.xml`, `build.gradle`,
     `build.gradle.kts`, `gradle.lockfile`, `pom.properties`, `MANIFEST.MF`, `cxf-*.jar`)
+  - Recursive multi-application host scanning (`--recursive`, bounded depth & archive limit)
+    that aggregates all `.jar`/`.war`/`.ear`, SBOMs, and manifests without stopping at the
+    first compliant application
   - Local Java archives in read-only mode (`.jar`, `.war`, `.ear`, including Spring Boot
     fat-JAR `BOOT-INF/lib/`, WAR `WEB-INF/lib/`, and shaded `META-INF/maven/org.apache.cxf/`)
   - CycloneDX / SPDX JSON SBOM files (`--sbom` or auto-discovered in `--project-dir`)
   - Explicit detection of the affected JMS transport artifact (`cxf-rt-transports-jms`)
   - Passive HTTP GET metadata inspection (`/actuator/info`, `/services`, `/cxf`, `/`)
 
-Does NOT send SOAP/JMS messages, extract archives to disk, or modify any files.
+Does NOT send SOAP/JMS messages, extract archives to disk, follow symlinks, or modify files.
 """
 
 import argparse
@@ -31,7 +34,7 @@ import re
 import ssl
 import urllib.request
 import zipfile
-from typing import Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 try:
     from core.plugin_base import BasePlugin
@@ -69,6 +72,28 @@ SBOM_CANDIDATE_FILES = (
     "cyclonedx.json",
     "sbom.cdx.json",
     "sbom.spdx.json",
+)
+MANIFEST_FILENAMES = (
+    "pom.xml",
+    "build.gradle",
+    "build.gradle.kts",
+    "gradle.lockfile",
+)
+EXCLUDED_DIR_NAMES = {
+    ".git",
+    ".hg",
+    ".svn",
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    "venv",
+    ".pytest_cache",
+}
+EXCLUDED_ABS_PREFIXES = (
+    "/proc",
+    "/sys",
+    "/dev",
+    "/run/udev",
 )
 
 
@@ -258,7 +283,9 @@ def extract_cxf_from_sbom_data(data: object) -> Tuple[Optional[SemVer], Optional
     return chosen_ver, False, evidence
 
 
-def scan_java_archive_readonly(archive_path: str) -> Tuple[Optional[SemVer], Optional[bool], List[str]]:
+def scan_java_archive_readonly(
+    archive_path: str,
+) -> Tuple[Optional[SemVer], Optional[bool], List[str]]:
     """
     Strictly read-only inspection of a local `.jar`, `.war`, or `.ear` archive
     using zipfile metadata (no extraction to disk).
@@ -271,7 +298,6 @@ def scan_java_archive_readonly(archive_path: str) -> Tuple[Optional[SemVer], Opt
     found_artifacts: List[Tuple[str, SemVer, str]] = []
     archive_name = os.path.basename(archive_path)
 
-    # Check outer archive filename itself (e.g., cxf-rt-transports-jms-4.2.4.jar)
     m_outer = CXF_JAR_RE.search(archive_name)
     if m_outer:
         parsed_outer = parse_semver(m_outer.group(2))
@@ -282,7 +308,6 @@ def scan_java_archive_readonly(archive_path: str) -> Tuple[Optional[SemVer], Opt
         with zipfile.ZipFile(archive_path, "r") as zf:
             names = zf.namelist()
             for entry in names:
-                # Nested JARs inside WAR (WEB-INF/lib/) or Spring Boot fat-JAR (BOOT-INF/lib/)
                 m_jar = CXF_JAR_RE.search(entry)
                 if m_jar:
                     parsed = parse_semver(m_jar.group(2))
@@ -292,7 +317,6 @@ def scan_java_archive_readonly(archive_path: str) -> Tuple[Optional[SemVer], Opt
                         )
                     continue
 
-                # Maven pom.properties inside shaded/repackaged JARs
                 m_pom = CXF_POM_PROPS_RE.search(entry)
                 if m_pom:
                     art_id = m_pom.group(1).lower()
@@ -307,7 +331,6 @@ def scan_java_archive_readonly(archive_path: str) -> Tuple[Optional[SemVer], Opt
                         if parsed:
                             found_artifacts.append((art_id, parsed, f"{archive_name}!/{entry}"))
 
-            # Fallback: inspect META-INF/MANIFEST.MF inside direct CXF JAR
             if not found_artifacts and "META-INF/MANIFEST.MF" in names:
                 try:
                     mf_text = zf.read("META-INF/MANIFEST.MF")[:65536].decode(
@@ -353,6 +376,173 @@ def scan_java_archive_readonly(archive_path: str) -> Tuple[Optional[SemVer], Opt
         f"({JMS_ARTIFACT_NAME} not found in archive)"
     )
     return chosen_ver, False, evidence
+
+
+def _is_excluded_path(abs_path: str) -> bool:
+    norm = os.path.normpath(abs_path)
+    for prefix in EXCLUDED_ABS_PREFIXES:
+        if norm == prefix or norm.startswith(prefix + os.sep):
+            return True
+    return False
+
+
+def scan_directory_recursive_readonly(
+    base_dir: str, max_depth: int = 10, max_archives: int = 500
+) -> Tuple[List[Dict[str, Any]], int, List[str]]:
+    """
+    Recursively walk a directory tree in strictly read-only mode (no symlinks followed)
+    to discover ALL Apache CXF artifacts across `.jar`/`.war`/`.ear` archives, exploded
+    `lib/` directories, SBOMs, and Maven/Gradle manifests without stopping at the first match.
+
+    Returns (discovered_instances, scanned_archives_count, notes).
+    """
+    discovered: List[Dict[str, Any]] = []
+    notes: List[str] = []
+    scanned_archives = 0
+
+    if not base_dir or not os.path.isdir(base_dir):
+        return discovered, scanned_archives, notes
+
+    root_abs = os.path.abspath(base_dir)
+    base_depth = root_abs.rstrip(os.sep).count(os.sep)
+    archive_cap_hit = False
+
+    for cur_root, dirnames, filenames in os.walk(root_abs, topdown=True, followlinks=False):
+        cur_depth = cur_root.rstrip(os.sep).count(os.sep) - base_depth
+
+        # Prune excluded directories and enforce max_depth
+        pruned: List[str] = []
+        for d in sorted(dirnames):
+            if d in EXCLUDED_DIR_NAMES:
+                continue
+            d_abs = os.path.join(cur_root, d)
+            if _is_excluded_path(d_abs):
+                continue
+            if cur_depth < max_depth:
+                pruned.append(d)
+        dirnames[:] = pruned
+
+        # Group direct cxf-*.jar files found in the same folder (e.g. WEB-INF/lib/)
+        direct_cxf_jars: List[Tuple[str, SemVer, str]] = []
+
+        for fname in sorted(filenames):
+            fpath = os.path.join(cur_root, fname)
+            if not os.path.isfile(fpath) or os.path.islink(fpath):
+                continue
+            rel_path = os.path.relpath(fpath, root_abs)
+            low_name = fname.lower()
+
+            # 1. Direct cxf-*.jar in an exploded lib directory
+            m_jar = CXF_JAR_RE.search(fname)
+            if m_jar:
+                parsed_jar = parse_semver(m_jar.group(2))
+                if parsed_jar:
+                    direct_cxf_jars.append((m_jar.group(1).lower(), parsed_jar, rel_path))
+                continue
+
+            # 2. Packaged Java archive (.jar / .war / .ear)
+            if low_name.endswith(ARCHIVE_EXTENSIONS):
+                if scanned_archives >= max_archives:
+                    archive_cap_hit = True
+                    continue
+                scanned_archives += 1
+                ver, has_jms, arch_ev = scan_java_archive_readonly(fpath)
+                if ver:
+                    discovered.append(
+                        {
+                            "path": rel_path,
+                            "source_type": "archive",
+                            "version": ver,
+                            "jms_transport_detected": has_jms,
+                            "evidence": arch_ev,
+                        }
+                    )
+                continue
+
+            # 3. SBOM JSON files
+            if low_name in SBOM_CANDIDATE_FILES:
+                try:
+                    with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
+                        data = json.loads(f.read(10485760))
+                    ver, has_jms, sbom_ev = extract_cxf_from_sbom_data(data)
+                    if ver:
+                        discovered.append(
+                            {
+                                "path": rel_path,
+                                "source_type": "sbom",
+                                "version": ver,
+                                "jms_transport_detected": has_jms,
+                                "evidence": sbom_ev,
+                            }
+                        )
+                except Exception as e:
+                    notes.append(f"SBOM parse failed on {rel_path}: {e}")
+                continue
+
+            # 4. Maven / Gradle manifests
+            if low_name in MANIFEST_FILENAMES:
+                try:
+                    with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
+                        content = f.read(1048576)
+                except Exception as e:
+                    notes.append(f"Manifest read failed on {rel_path}: {e}")
+                    continue
+                low_content = content.lower()
+                if "cxf" not in low_content:
+                    continue
+                parsed_mf = parse_apache_cxf_version(content)
+                if parsed_mf:
+                    has_jms = JMS_ARTIFACT_NAME in low_content
+                    discovered.append(
+                        {
+                            "path": rel_path,
+                            "source_type": "manifest",
+                            "version": parsed_mf,
+                            "jms_transport_detected": has_jms,
+                            "evidence": [
+                                f"Apache CXF {format_semver(parsed_mf)} in {rel_path} "
+                                f"({'JMS transport present' if has_jms else JMS_ARTIFACT_NAME + ' not referenced'})"
+                            ],
+                        }
+                    )
+
+        if direct_cxf_jars:
+            rel_dir = os.path.relpath(cur_root, root_abs)
+            jms_hits = [(a, v, r) for a, v, r in direct_cxf_jars if JMS_ARTIFACT_NAME in a]
+            if jms_hits:
+                _, chosen_ver, chosen_rel = jms_hits[0]
+                discovered.append(
+                    {
+                        "path": chosen_rel,
+                        "source_type": "exploded_lib",
+                        "version": chosen_ver,
+                        "jms_transport_detected": True,
+                        "evidence": [
+                            f"Apache CXF {format_semver(chosen_ver)} detected in {chosen_rel} (JMS transport present)"
+                        ],
+                    }
+                )
+            else:
+                _, chosen_ver, chosen_rel = direct_cxf_jars[0]
+                discovered.append(
+                    {
+                        "path": chosen_rel,
+                        "source_type": "exploded_lib",
+                        "version": chosen_ver,
+                        "jms_transport_detected": False,
+                        "evidence": [
+                            f"Apache CXF {format_semver(chosen_ver)} detected in {chosen_rel} "
+                            f"({JMS_ARTIFACT_NAME} JAR not present in {rel_dir})"
+                        ],
+                    }
+                )
+
+    if archive_cap_hit:
+        notes.append(
+            f"Archive scan cap ({max_archives}) reached; increase --max-archives to inspect additional files."
+        )
+
+    return discovered, scanned_archives, notes
 
 
 def is_apache_cxf_version_vulnerable(version: SemVer) -> Tuple[bool, str, str]:
@@ -407,7 +597,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
         "deserialization vulnerability (CVE-2026-135912, CVSS 9.8)"
     )
     author = "RTMS Security Team"
-    version = "1.1.0"
+    version = "1.2.0"
 
     def __init__(self, target: str = "", options: Optional[Dict] = None):
         self.target = target
@@ -417,7 +607,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
             "description": self.description,
             "severity": "CRITICAL",
             "cve": "CVE-2026-135912",
-            "version": "1.1.0",
+            "version": "1.2.0",
         }
 
     def check_requirements(self, target_ip: str = "", target_services: object = None) -> bool:
@@ -488,7 +678,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
                 continue
             low = content.lower()
             has_jms: Optional[bool] = None
-            if rel_path in ("pom.xml", "build.gradle", "build.gradle.kts", "gradle.lockfile"):
+            if rel_path in MANIFEST_FILENAMES:
                 has_jms = JMS_ARTIFACT_NAME in low
             elif JMS_ARTIFACT_NAME in rel_path.lower() or JMS_ARTIFACT_NAME in low:
                 has_jms = True
@@ -565,7 +755,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
                     "(JMS transport present)"
                 )
                 return chosen_ver, True, evidence
-            chosen_art, chosen_ver, rel_jar = matched_jars[0]
+            _, chosen_ver, rel_jar = matched_jars[0]
             evidence.append(
                 f"Apache CXF {format_semver(chosen_ver)} detected from JAR {rel_jar} "
                 f"({JMS_ARTIFACT_NAME} JAR not found in scanned directories)"
@@ -580,6 +770,133 @@ class ApacheCXFAuditPlugin(BasePlugin):
                 return ver, has_jms, evidence
 
         return None, None, evidence
+
+    def _run_recursive_audit(
+        self, base_dir: str, require_jms: bool, max_depth: int, max_archives: int
+    ) -> Dict:
+        discovered, scanned_archives, notes = scan_directory_recursive_readonly(
+            base_dir, max_depth=max_depth, max_archives=max_archives
+        )
+        evidence: List[str] = [
+            f"Recursive read-only scan of '{base_dir}' (max_depth={max_depth}, "
+            f"scanned_archives={scanned_archives}, cxf_instances={len(discovered)})"
+        ]
+        evidence.extend(notes)
+
+        if not discovered:
+            return {
+                "plugin": self.name,
+                "target": self.target,
+                "status": "Inconclusive",
+                "cve": list(APACHE_CXF_CVES),
+                "severity": "INFO",
+                "scanned_archives_count": scanned_archives,
+                "findings": [],
+                "finding": (
+                    f"No Apache CXF artifacts, SBOMs, or manifests found across "
+                    f"{scanned_archives} scanned archive(s) under '{base_dir}'."
+                ),
+                "remediation": (
+                    "If Java applications reside outside this directory, re-run with --recursive "
+                    "targeting the appropriate deployment root or supply --version / --sbom."
+                ),
+                "evidence": evidence,
+            }
+
+        evaluated_findings: List[Dict[str, Any]] = []
+        vulnerable_items: List[Dict[str, Any]] = []
+
+        for item in discovered:
+            ver: SemVer = item["version"]
+            ver_str = format_semver(ver)
+            has_jms: Optional[bool] = item["jms_transport_detected"]
+            vuln_ver, fixed_ver, _ = is_apache_cxf_version_vulnerable(ver)
+            effectively_vuln = vuln_ver and not (require_jms and has_jms is False)
+
+            record = {
+                "path": item["path"],
+                "source_type": item["source_type"],
+                "version": ver_str,
+                "fixed_version": fixed_ver,
+                "jms_transport_detected": has_jms,
+                "vulnerable": effectively_vuln,
+            }
+            evaluated_findings.append(record)
+            if effectively_vuln:
+                vulnerable_items.append(record)
+
+            status_label = "VULNERABLE" if effectively_vuln else "OK"
+            jms_label = (
+                "JMS=yes"
+                if has_jms is True
+                else ("JMS=no" if has_jms is False else "JMS=unknown")
+            )
+            evidence.append(
+                f"[{status_label}] {item['path']} -> Apache CXF {ver_str} "
+                f"({jms_label}, fixed={fixed_ver})"
+            )
+
+        if vulnerable_items:
+            # Prefer reporting a vulnerable instance that explicitly includes JMS transport first
+            vulnerable_items.sort(key=lambda r: (0 if r["jms_transport_detected"] is True else 1))
+            primary = vulnerable_items[0]
+            any_jms = any(r["jms_transport_detected"] is True for r in vulnerable_items)
+            all_no_jms = all(r["jms_transport_detected"] is False for r in vulnerable_items)
+            agg_jms: Optional[bool] = True if any_jms else (False if all_no_jms else None)
+            vuln_paths = ", ".join(r["path"] for r in vulnerable_items[:5])
+            if len(vulnerable_items) > 5:
+                vuln_paths += f" (+{len(vulnerable_items) - 5} more)"
+
+            return {
+                "plugin": self.name,
+                "target": self.target,
+                "status": "Vulnerable",
+                "cve": list(APACHE_CXF_CVES),
+                "severity": "CRITICAL",
+                "cvss": 9.8,
+                "detected_version": primary["version"],
+                "fixed_version": primary["fixed_version"],
+                "jms_transport_detected": agg_jms,
+                "scanned_archives_count": scanned_archives,
+                "vulnerable_artifacts_count": len(vulnerable_items),
+                "findings": evaluated_findings,
+                "finding": (
+                    f"Found {len(vulnerable_items)} vulnerable Apache CXF instance(s) out of "
+                    f"{len(evaluated_findings)} discovered under '{base_dir}' "
+                    f"(e.g. {vuln_paths})."
+                ),
+                "remediation": (
+                    "Upgrade all vulnerable Apache CXF deployments to 3.6.14+, 4.1.10+, or 4.2.5+ "
+                    "immediately and audit JMS StreamMessage provider settings."
+                ),
+                "evidence": evidence,
+            }
+
+        primary_ok = evaluated_findings[0]
+        any_jms_ok = any(r["jms_transport_detected"] is True for r in evaluated_findings)
+        all_no_jms_ok = all(r["jms_transport_detected"] is False for r in evaluated_findings)
+        agg_jms_ok: Optional[bool] = True if any_jms_ok else (False if all_no_jms_ok else None)
+
+        return {
+            "plugin": self.name,
+            "target": self.target,
+            "status": "OK",
+            "cve": list(APACHE_CXF_CVES),
+            "severity": "NONE",
+            "detected_version": primary_ok["version"],
+            "fixed_version": primary_ok["fixed_version"],
+            "jms_transport_detected": agg_jms_ok,
+            "scanned_archives_count": scanned_archives,
+            "vulnerable_artifacts_count": 0,
+            "findings": evaluated_findings,
+            "finding": (
+                f"All {len(evaluated_findings)} discovered Apache CXF instance(s) under "
+                f"'{base_dir}' are compliant against CVE-2026-135912"
+                + (" (--require-jms enabled)." if require_jms else ".")
+            ),
+            "remediation": "No action required.",
+            "evidence": evidence,
+        }
 
     def _probe_version(self, base_url: str, timeout: int) -> Tuple[Optional[SemVer], List[str]]:
         evidence: List[str] = []
@@ -658,6 +975,17 @@ class ApacheCXFAuditPlugin(BasePlugin):
             self.target if os.path.isdir(self.target) else ""
         )
         require_jms = bool(self.options.get("require_jms", False))
+        recursive = bool(self.options.get("recursive", False))
+        max_depth = int(self.options.get("max_depth", 10))
+        max_archives = int(self.options.get("max_archives", 500))
+
+        if recursive and project_dir and not raw_version and not sbom_path and not archive_path:
+            return self._run_recursive_audit(
+                str(project_dir),
+                require_jms=require_jms,
+                max_depth=max_depth,
+                max_archives=max_archives,
+            )
 
         evidence: List[str] = []
         detected: Optional[SemVer] = None
@@ -703,7 +1031,7 @@ class ApacheCXFAuditPlugin(BasePlugin):
                 "severity": "INFO",
                 "finding": (
                     "Could not passively determine Apache CXF version "
-                    "(provide --version, --sbom, --archive (.jar/.war/.ear), or --project-dir)."
+                    "(provide --version, --sbom, --archive (.jar/.war/.ear), or --project-dir [--recursive])."
                 ),
                 "remediation": (
                     "Verify Apache CXF versions in application dependencies, SBOMs, or WAR/JAR "
@@ -785,7 +1113,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--target",
         required=True,
-        help="Target URL, hostname, local project directory, Java archive (.jar/.war/.ear), or SBOM (.json)",
+        help="Target URL, hostname, local directory, Java archive (.jar/.war/.ear), or SBOM (.json)",
     )
     parser.add_argument(
         "--version", dest="cxf_version", help="Override detected Apache CXF version (e.g. 4.2.4)"
@@ -810,8 +1138,25 @@ if __name__ == "__main__":
         action="store_true",
         help="Only flag Vulnerable when cxf-rt-transports-jms is detected (when artifact/SBOM is scanned)",
     )
+    parser.add_argument(
+        "--recursive",
+        action="store_true",
+        help="Recursively scan all subdirectories for JAR/WAR/EAR archives, SBOMs, and manifests",
+    )
+    parser.add_argument(
+        "--max-depth",
+        type=int,
+        default=10,
+        help="Maximum directory recursion depth when --recursive is enabled (default: 10)",
+    )
+    parser.add_argument(
+        "--max-archives",
+        type=int,
+        default=500,
+        help="Maximum number of .jar/.war/.ear archives to inspect in --recursive mode (default: 500)",
+    )
     args = parser.parse_args()
-    opts: Dict[str, Union[str, bool]] = {}
+    opts: Dict[str, Any] = {}
     if args.cxf_version:
         opts["cxf_version"] = args.cxf_version
     if args.project_dir:
@@ -822,4 +1167,8 @@ if __name__ == "__main__":
         opts["sbom_path"] = args.sbom_path
     if args.require_jms:
         opts["require_jms"] = True
+    if args.recursive:
+        opts["recursive"] = True
+        opts["max_depth"] = args.max_depth
+        opts["max_archives"] = args.max_archives
     print(ApacheCXFAuditPlugin(args.target, opts).run_audit())
