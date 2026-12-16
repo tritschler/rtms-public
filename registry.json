@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 233,
-  "total_cves": 608,
+  "total_plugins": 237,
+  "total_cves": 617,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -237,6 +237,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_tomee/README.md",
       "sha256": "1ab737021221afa471ee4bd66bbfdf7254c42b256268cf85a20f8f50e79b1d9f",
       "cli_usage": "python3 plugins/apache_tomee/apache_tomee_cve_2026_87756_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "apple_macos",
+      "title": "Apple macOS Sequoia, Tahoe & Golden Gate Critical Compliance Audit",
+      "description": "Passive OS version compliance check for Apple macOS Sequoia, Tahoe, and Golden Gate critical validation flaws (CVE-2026-145393 / CVE-2026-132473, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-132473",
+        "CVE-2026-145393"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Apple macOS Sequoia < 15.8.4, Tahoe < 26.7.4, Golden Gate < 27.3 (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/apple_macos",
+      "script_path": "plugins/apple_macos/apple_macos_cve_2026_145393_audit.py",
+      "readme_path": "plugins/apple_macos/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apple_macos/apple_macos_cve_2026_145393_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apple_macos/README.md",
+      "sha256": "ee753429b6d39acd17ec4f9b7206fef16da3ae0ffdaea0e8ddfc33ea71348a7a",
+      "cli_usage": "python3 plugins/apple_macos/apple_macos_cve_2026_145393_audit.py --target <target>"
     },
     {
       "plugin_id": "arangodb",
@@ -1282,6 +1303,26 @@
       "cli_usage": "python3 plugins/glpi/glpi_cve_2026_52848_audit.py --target <target>"
     },
     {
+      "plugin_id": "glpi_server_var_auth",
+      "title": "GLPI Server-Variable Authentication Bypass Compliance Audit",
+      "description": "Passive version compliance check for GLPI server-variable authentication bypass vulnerability (CVE-2026-133468, CVSS 9.2)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-133468"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "GLPI 0.71–< 11.0.12 & 12.0.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/glpi_server_var_auth",
+      "script_path": "plugins/glpi_server_var_auth/glpi_server_var_auth_cve_2026_133468_audit.py",
+      "readme_path": "plugins/glpi_server_var_auth/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/glpi_server_var_auth/glpi_server_var_auth_cve_2026_133468_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/glpi_server_var_auth/README.md",
+      "sha256": "916ab7d15f98f5318f73aee2bb437710137446d598fb6b5430aeaefc1b8337e1",
+      "cli_usage": "python3 plugins/glpi_server_var_auth/glpi_server_var_auth_cve_2026_133468_audit.py --target <target>"
+    },
+    {
       "plugin_id": "google_chrome",
       "title": "Google Chrome & Headless Chromium Sandbox Audit",
       "description": "Passive version compliance check for Google Chrome / Headless Chromium (CVE-2026-126885..CVE-2026-126912).",
@@ -1752,6 +1793,26 @@
       "cli_usage": "python3 plugins/keycloak_client_mgmt/keycloak_cve_2026_120984_audit.py --target <target>"
     },
     {
+      "plugin_id": "keycloak_idp_broker",
+      "title": "Keycloak / Red Hat Build of Keycloak IdP Broker Auth Bypass Audit",
+      "description": "Passive version compliance check for Keycloak / Red Hat Build of Keycloak and RH-SSO Identity Provider broker authentication bypass (CVE-2026-127227, CVSS 9.6)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-127227"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.6,
+      "affected_systems": "Keycloak / Red Hat Build of Keycloak 26.4 (< 26.5.0), RH-SSO 7.x (7.6)",
+      "patched_version": "",
+      "plugin_dir": "plugins/keycloak_idp_broker",
+      "script_path": "plugins/keycloak_idp_broker/keycloak_idp_broker_cve_2026_127227_audit.py",
+      "readme_path": "plugins/keycloak_idp_broker/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/keycloak_idp_broker/keycloak_idp_broker_cve_2026_127227_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/keycloak_idp_broker/README.md",
+      "sha256": "fcc8e7195fde463c87f0b425fb6baffde61a89a7bff1cd35bc683e89e4095473",
+      "cli_usage": "python3 plugins/keycloak_idp_broker/keycloak_idp_broker_cve_2026_127227_audit.py --target <target>"
+    },
+    {
       "plugin_id": "laradashboard",
       "title": "LaraDashboard Module Namespace Path Traversal Audit",
       "description": "Passive version check for LaraDashboard module namespace path traversal (CVE-2026-137544, CVSS 9.4)",
@@ -1952,6 +2013,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mbed_tls/README.md",
       "sha256": "c1aff2649ab10162cb7be17f723acb2d5677dda2f6164a249cdce473dd536541",
       "cli_usage": "python3 plugins/mbed_tls/mbed_tls_cve_2026_10728_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "mcp_atlassian",
+      "title": "Atlassian MCP Server (mcp-atlassian) Auth Bypass & SSRF Audit",
+      "description": "Atlassian MCP Server (mcp-atlassian) CVE-2026-152979 / CVE-2026-152952 Passive Audit",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-152952",
+        "CVE-2026-152979"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "mcp-atlassian 0.22.0–< 0.23.1 & < 0.24.1 (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/mcp_atlassian",
+      "script_path": "plugins/mcp_atlassian/mcp_atlassian_cve_2026_152979_audit.py",
+      "readme_path": "plugins/mcp_atlassian/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mcp_atlassian/mcp_atlassian_cve_2026_152979_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mcp_atlassian/README.md",
+      "sha256": "1ad38dadb02f5ea85a092a6e5f5942c1a8ff1ab959f2b306c4d82442fbca7135",
+      "cli_usage": "python3 plugins/mcp_atlassian/mcp_atlassian_cve_2026_152979_audit.py --target <target>"
     },
     {
       "plugin_id": "mcp_gateway",
@@ -4935,22 +5017,25 @@
     },
     {
       "plugin_id": "xwiki",
-      "title": "XWiki Platform Panels.EditTranslations RCE Compliance Audit",
-      "description": "Passive version compliance check for XWiki Platform Panels.EditTranslations remote code execution vulnerability (CVE-2026-149710, CVSS 9.2)",
+      "title": "XWiki Platform & Pro Macros Multi-CVE RCE Compliance Audit",
+      "description": "Passive version compliance check for XWiki Platform multi-CVE remote code execution advisories (CVE-2026-149710 / CVE-2026-152679 / CVE-2026-152762 / CVE-2026-151668, CVSS 9.3)",
       "domain": "enterprise",
       "cves": [
-        "CVE-2026-149710"
+        "CVE-2026-149710",
+        "CVE-2026-151668",
+        "CVE-2026-152679",
+        "CVE-2026-152762"
       ],
       "severity": "CRITICAL",
-      "cvss": 9.2,
-      "affected_systems": "XWiki Platform >= 1.1RC2 (< 16.10.18, < 17.10.10, < 18.4.1, < 18.5.0RC1)",
+      "cvss": 9.3,
+      "affected_systems": "XWiki Platform < 16.10.18, < 17.10.10, < 18.4.1, < 18.5.0RC1 & Pro Macros 1.31.0–< 1.31.3 (4 CVEs)",
       "patched_version": "",
       "plugin_dir": "plugins/xwiki",
       "script_path": "plugins/xwiki/xwiki_cve_2026_149710_audit.py",
       "readme_path": "plugins/xwiki/README.md",
       "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xwiki/xwiki_cve_2026_149710_audit.py",
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xwiki/README.md",
-      "sha256": "956929e5bbbda425b52569a8c0282df9d0b9f1350a1b271f4315215c04757dea",
+      "sha256": "e0f4cdbe7672490583f511ac6761926b87e28e319aed55cea0bcb2053ea49edd",
       "cli_usage": "python3 plugins/xwiki/xwiki_cve_2026_149710_audit.py --target <target>"
     },
     {

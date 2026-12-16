@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-232-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-607%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-236-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-616%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -59,6 +59,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Fortinet FortiAuthenticator Password Recovery Compliance Audit** | **CVE-2026-149138** | `CRITICAL 9.1` | FortiAuthenticator `6.6.0`–`6.6.11`, `8.0.0`–`8.0.4` | [`plugins/fortiauthenticator/`](plugins/fortiauthenticator/) | `python plugins/fortiauthenticator/fortiauthenticator_cve_2026_149138_audit.py --target <target>` |
 | **Mbed TLS X.509 BasicConstraints Compliance Audit** | **CVE-2026-10728** | `CRITICAL 9.1` | Mbed TLS `<= 3.6.6`, `4.0.0`–`4.1.0` | [`plugins/mbed_tls/`](plugins/mbed_tls/) | `python plugins/mbed_tls/mbed_tls_cve_2026_10728_audit.py --target <target>` |
 | **Better Auth & `@better-auth/electron` Auth Bypass Compliance Audit** | **CVE-2026-150674** / **CVE-2026-150675** | `CRITICAL 9.1` | `better-auth` `1.3.7`–`< 1.7.16` & `1.8.0-beta.0`–`< 1.8.0-beta.5`; `@better-auth/electron` `1.5.0-beta.12`–`< 1.7.16` & `1.8.0-beta.0`–`< 1.8.0-beta.5` (2 CVEs) | [`plugins/better_auth/`](plugins/better_auth/) | `python plugins/better_auth/better_auth_cve_2026_150674_audit.py --target <target>` |
+| **Keycloak / Red Hat Build of Keycloak IdP Broker Auth Bypass Audit** | **CVE-2026-127227** | `CRITICAL 9.6` | Keycloak / Red Hat Build of Keycloak `26.4` (`< 26.5.0`), RH-SSO `7.x` (`7.6`) | [`plugins/keycloak_idp_broker/`](plugins/keycloak_idp_broker/) | `python plugins/keycloak_idp_broker/keycloak_idp_broker_cve_2026_127227_audit.py --target <target>` |
 
 ---
 
@@ -137,6 +138,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **YurunHttp TLS Certificate Validation Multi-CVE Audit** | **CVE-2026-151181** / **CVE-2026-151184** | `CRITICAL 9.1` | YurunHttp (`yurunsoft/yurun-http`) `< 5.2.0` (`< 5.1.1` Swoole HTTP/2) (2 CVEs) | [`plugins/yurunhttp/`](plugins/yurunhttp/) | `python plugins/yurunhttp/yurunhttp_cve_2026_151181_audit.py --target <target>` |
 | **Apache CXF JMS Transport Deserialization Compliance Audit** | **CVE-2026-135912** | `CRITICAL 9.8` | Apache CXF `< 3.6.14`, `4.0.0`–`< 4.1.10`, `4.2.0`–`< 4.2.5` | [`plugins/apache_cxf/`](plugins/apache_cxf/) | `python plugins/apache_cxf/apache_cxf_cve_2026_135912_audit.py --target <target>` |
 | **Eclipse Mojarra Facelets `c:set` Double EL Evaluation Audit** | **CVE-2026-147453** | `CRITICAL 9.2` | Eclipse Mojarra `2.3.3.102`–`4.0.31`, `4.1.0`–`4.1.22`, `5.0.0-M1`–`5.0.0-M14` | [`plugins/eclipse_mojarra/`](plugins/eclipse_mojarra/) | `python plugins/eclipse_mojarra/eclipse_mojarra_cve_2026_147453_audit.py --target <target>` |
+| **Apple macOS Sequoia, Tahoe & Golden Gate Critical Compliance Audit** | **CVE-2026-145393** / **CVE-2026-132473** | `CRITICAL 9.8` | Apple macOS Sequoia `< 15.8.4`, Tahoe `< 26.7.4`, Golden Gate `< 27.3` (2 CVEs) | [`plugins/apple_macos/`](plugins/apple_macos/) | `python plugins/apple_macos/apple_macos_cve_2026_145393_audit.py --target <target>` |
+| **Atlassian MCP Server (`mcp-atlassian`) Auth Bypass & SSRF Audit** | **CVE-2026-152979** / **CVE-2026-152952** | `CRITICAL 10.0` | `mcp-atlassian` `0.22.0`–`< 0.23.1` & `< 0.24.1` (2 CVEs) | [`plugins/mcp_atlassian/`](plugins/mcp_atlassian/) | `python plugins/mcp_atlassian/mcp_atlassian_cve_2026_152979_audit.py --target <target>` |
 
 ---
 
@@ -200,9 +203,10 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **PaperCut NG/MF & Print Deploy Multi-CVE Compliance Audit** | **CVE-2026-94182** / **CVE-2026-85099** / **CVE-2026-6894** | `CRITICAL 9.3` | PaperCut NG/MF `< 25.0.14`, `26.0.0`–`< 26.0.7` & Print Deploy `< 1.10.4437` / Client `< 3104` (3 CVEs) | [`plugins/papercut_ngmf/`](plugins/papercut_ngmf/) | `python plugins/papercut_ngmf/papercut_ngmf_cve_2026_94182_audit.py --target <target>` |
 | **Joomla! Extensions (VikAppointments / JoomGrabber / Dropfiles) Multi-CVE Audit** | **CVE-2026-141957** / **CVE-2026-141960** / **CVE-2026-136772** / **CVE-2026-141215** | `CRITICAL 9.5` | VikAppointments `1.0.0`–`1.7.11`, JoomGrabber `1.0.0`–`6.1.7`, Dropfiles `1.0.0`–`6.5.15` (4 CVEs) | [`plugins/joomla_extensions/`](plugins/joomla_extensions/) | `python plugins/joomla_extensions/joomla_extensions_cve_2026_141957_audit.py --target <target>` |
 | **SolarWinds Web Help Desk RCE Compliance Audit** | **CVE-2026-28333** / **CVE-2026-28334** | `CRITICAL 9.9` | SolarWinds Web Help Desk `<= 2026.2.1` (2 CVEs) | [`plugins/solarwinds_web_help_desk/`](plugins/solarwinds_web_help_desk/) | `python plugins/solarwinds_web_help_desk/solarwinds_web_help_desk_cve_2026_28333_audit.py --target <target>` |
-| **XWiki Platform Panels.EditTranslations RCE Compliance Audit** | **CVE-2026-149710** | `CRITICAL 9.2` | XWiki Platform `>= 1.1RC2` (`< 16.10.18`, `< 17.10.10`, `< 18.4.1`, `< 18.5.0RC1`) | [`plugins/xwiki/`](plugins/xwiki/) | `python plugins/xwiki/xwiki_cve_2026_149710_audit.py --target <target>` |
+| **XWiki Platform & Pro Macros Multi-CVE RCE Compliance Audit** | **CVE-2026-149710** / **CVE-2026-152679** / **CVE-2026-152762** / **CVE-2026-151668** | `CRITICAL 9.3` | XWiki Platform `< 16.10.18`, `< 17.10.10`, `< 18.4.1`, `< 18.5.0RC1` & Pro Macros `1.31.0`–`< 1.31.3` (4 CVEs) | [`plugins/xwiki/`](plugins/xwiki/) | `python plugins/xwiki/xwiki_cve_2026_149710_audit.py --target <target>` |
 | **FusionPBX Inbound Fax Hook OS Command Injection Audit** | **CVE-2026-151154** | `CRITICAL 9.3` | FusionPBX `<= 5.6.5` | [`plugins/fusionpbx/`](plugins/fusionpbx/) | `python plugins/fusionpbx/fusionpbx_cve_2026_151154_audit.py --target <target>` |
 | **Question2Answer Password Recovery Compliance Audit** | **CVE-2026-151064** | `CRITICAL 9.1` | Question2Answer `<= 1.8.8` | [`plugins/question2answer/`](plugins/question2answer/) | `python plugins/question2answer/question2answer_cve_2026_151064_audit.py --target <target>` |
+| **GLPI Server-Variable Authentication Bypass Compliance Audit** | **CVE-2026-133468** | `CRITICAL 9.2` | GLPI `0.71`–`< 11.0.12` & `12.0.0` | [`plugins/glpi_server_var_auth/`](plugins/glpi_server_var_auth/) | `python plugins/glpi_server_var_auth/glpi_server_var_auth_cve_2026_133468_audit.py --target <target>` |
 
 ---
 
