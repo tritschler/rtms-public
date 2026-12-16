@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 237,
-  "total_cves": 617,
+  "total_plugins": 240,
+  "total_cves": 634,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -2529,6 +2529,28 @@
       "cli_usage": "python3 plugins/oracle_access_manager/oracle_access_manager_cve_2026_91510_audit.py --target <target>"
     },
     {
+      "plugin_id": "oracle_analytics_enterprise",
+      "title": "Oracle Hyperion, OBIEE & Hospitality OPERA 5 CPU Compliance Audit",
+      "description": "Oracle Hyperion, OBIEE & Hospitality OPERA 5 CPU Passive Audit",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-127566",
+        "CVE-2026-127581",
+        "CVE-2026-127583"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "Hyperion 11.2.26, OBIEE 8.2.0.0.0/12.2.1.4.0/26.01.0.0.0, OPERA 5 5.6.27.0–5.6.27.9 & 5.6.28.0–5.6.28.3 (3 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/oracle_analytics_enterprise",
+      "script_path": "plugins/oracle_analytics_enterprise/oracle_analytics_enterprise_cve_2026_127583_audit.py",
+      "readme_path": "plugins/oracle_analytics_enterprise/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/oracle_analytics_enterprise/oracle_analytics_enterprise_cve_2026_127583_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/oracle_analytics_enterprise/README.md",
+      "sha256": "3442e13786e47d4b669e191ea77ee2f1295cf052e56707d4b86a704b74fbf0df",
+      "cli_usage": "python3 plugins/oracle_analytics_enterprise/oracle_analytics_enterprise_cve_2026_127583_audit.py --target <target>"
+    },
+    {
       "plugin_id": "oracle_database",
       "title": "Oracle Database Server (DBMS_AQ /AQAdm) Compliance Audit",
       "description": "Oracle Database Server (DBMS_AQ /AQAdm) Compliance Audit",
@@ -2547,6 +2569,28 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/oracle_database/README.md",
       "sha256": "715b174f1d136b43df61b6c4d416a412074b90210231ee30611177dfe80eb446",
       "cli_usage": "python3 plugins/oracle_database/oracle_database_cve_2026_114848_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "oracle_database_cpu",
+      "title": "Oracle Database Server & ADBS Critical CPU Compliance Audit",
+      "description": "Oracle Database Server & ADBS CPU Passive Compliance Audit",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-127505",
+        "CVE-2026-127506",
+        "CVE-2026-127507"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "Oracle Database 19.3–19.33, 21.3–21.24, 23.4.0–23.26.4 & ADBS 26.9.4.1–26.9.4.2 (3 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/oracle_database_cpu",
+      "script_path": "plugins/oracle_database_cpu/oracle_database_cpu_cve_2026_127507_audit.py",
+      "readme_path": "plugins/oracle_database_cpu/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/oracle_database_cpu/oracle_database_cpu_cve_2026_127507_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/oracle_database_cpu/README.md",
+      "sha256": "29d706c661401debe34de87f2f50e9cc7bf59b66bcb277ce2b30a7645ddb073a",
+      "cli_usage": "python3 plugins/oracle_database_cpu/oracle_database_cpu_cve_2026_127507_audit.py --target <target>"
     },
     {
       "plugin_id": "oracle_ebs_apex",
@@ -2572,6 +2616,36 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/oracle_ebs_apex/README.md",
       "sha256": "962337abbf28fcdd8dc4ba5a65b8a774016b595f151e0d00c6fbf1e13c0334e6",
       "cli_usage": "python3 plugins/oracle_ebs_apex/oracle_ebs_apex_cve_2026_114925_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "oracle_fusion_middleware",
+      "title": "Oracle Fusion Middleware 11-CVE Critical CPU Compliance Audit",
+      "description": "Oracle Fusion Middleware 11-CVE CPU Passive Compliance Audit",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-127430",
+        "CVE-2026-127434",
+        "CVE-2026-127436",
+        "CVE-2026-127438",
+        "CVE-2026-127448",
+        "CVE-2026-127451",
+        "CVE-2026-127454",
+        "CVE-2026-127457",
+        "CVE-2026-127463",
+        "CVE-2026-127468",
+        "CVE-2026-127470"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "Oracle Forms, OID, MFT, BPM Suite & SDP 12.2.1.4.0/12.2.1.19.0, 14.1.2.0.0/14.1.2.1.0 (11 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/oracle_fusion_middleware",
+      "script_path": "plugins/oracle_fusion_middleware/oracle_fusion_middleware_cve_2026_127468_audit.py",
+      "readme_path": "plugins/oracle_fusion_middleware/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/oracle_fusion_middleware/oracle_fusion_middleware_cve_2026_127468_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/oracle_fusion_middleware/README.md",
+      "sha256": "f8f68d2aa52d6ed36f992ee679e6e14bbeb5044046dd1bbfa0ea9eb21f449268",
+      "cli_usage": "python3 plugins/oracle_fusion_middleware/oracle_fusion_middleware_cve_2026_127468_audit.py --target <target>"
     },
     {
       "plugin_id": "oracle_weblogic",

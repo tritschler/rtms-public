@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-236-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-616%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-239-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-633%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -140,6 +140,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Eclipse Mojarra Facelets `c:set` Double EL Evaluation Audit** | **CVE-2026-147453** | `CRITICAL 9.2` | Eclipse Mojarra `2.3.3.102`–`4.0.31`, `4.1.0`–`4.1.22`, `5.0.0-M1`–`5.0.0-M14` | [`plugins/eclipse_mojarra/`](plugins/eclipse_mojarra/) | `python plugins/eclipse_mojarra/eclipse_mojarra_cve_2026_147453_audit.py --target <target>` |
 | **Apple macOS Sequoia, Tahoe & Golden Gate Critical Compliance Audit** | **CVE-2026-145393** / **CVE-2026-132473** | `CRITICAL 9.8` | Apple macOS Sequoia `< 15.8.4`, Tahoe `< 26.7.4`, Golden Gate `< 27.3` (2 CVEs) | [`plugins/apple_macos/`](plugins/apple_macos/) | `python plugins/apple_macos/apple_macos_cve_2026_145393_audit.py --target <target>` |
 | **Atlassian MCP Server (`mcp-atlassian`) Auth Bypass & SSRF Audit** | **CVE-2026-152979** / **CVE-2026-152952** | `CRITICAL 10.0` | `mcp-atlassian` `0.22.0`–`< 0.23.1` & `< 0.24.1` (2 CVEs) | [`plugins/mcp_atlassian/`](plugins/mcp_atlassian/) | `python plugins/mcp_atlassian/mcp_atlassian_cve_2026_152979_audit.py --target <target>` |
+| **Oracle Database Server & ADBS Critical CPU Compliance Audit** | **CVE-2026-127507** / **CVE-2026-127506** / **CVE-2026-127505** | `CRITICAL 9.9` | Oracle Database `19.3`–`19.33`, `21.3`–`21.24`, `23.4.0`–`23.26.4` & ADBS `26.9.4.1`–`26.9.4.2` (3 CVEs) | [`plugins/oracle_database_cpu/`](plugins/oracle_database_cpu/) | `python plugins/oracle_database_cpu/oracle_database_cpu_cve_2026_127507_audit.py --target <target>` |
+| **Oracle Fusion Middleware 11-CVE Critical CPU Compliance Audit** | **CVE-2026-127470** / **CVE-2026-127468** / **CVE-2026-127463** / **CVE-2026-127438** / **CVE-2026-127430** | `CRITICAL 9.9` | Oracle Forms, OID, MFT, BPM Suite & SDP `12.2.1.4.0`/`12.2.1.19.0`, `14.1.2.0.0`/`14.1.2.1.0` (11 CVEs) | [`plugins/oracle_fusion_middleware/`](plugins/oracle_fusion_middleware/) | `python plugins/oracle_fusion_middleware/oracle_fusion_middleware_cve_2026_127468_audit.py --target <target>` |
 
 ---
 
@@ -207,6 +209,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **FusionPBX Inbound Fax Hook OS Command Injection Audit** | **CVE-2026-151154** | `CRITICAL 9.3` | FusionPBX `<= 5.6.5` | [`plugins/fusionpbx/`](plugins/fusionpbx/) | `python plugins/fusionpbx/fusionpbx_cve_2026_151154_audit.py --target <target>` |
 | **Question2Answer Password Recovery Compliance Audit** | **CVE-2026-151064** | `CRITICAL 9.1` | Question2Answer `<= 1.8.8` | [`plugins/question2answer/`](plugins/question2answer/) | `python plugins/question2answer/question2answer_cve_2026_151064_audit.py --target <target>` |
 | **GLPI Server-Variable Authentication Bypass Compliance Audit** | **CVE-2026-133468** | `CRITICAL 9.2` | GLPI `0.71`–`< 11.0.12` & `12.0.0` | [`plugins/glpi_server_var_auth/`](plugins/glpi_server_var_auth/) | `python plugins/glpi_server_var_auth/glpi_server_var_auth_cve_2026_133468_audit.py --target <target>` |
+| **Oracle Hyperion, OBIEE & Hospitality OPERA 5 CPU Compliance Audit** | **CVE-2026-127583** / **CVE-2026-127566** / **CVE-2026-127581** | `CRITICAL 9.9` | Hyperion `11.2.26`, OBIEE `8.2.0.0.0`/`12.2.1.4.0`/`26.01.0.0.0`, OPERA 5 `5.6.27.0`–`5.6.27.9` & `5.6.28.0`–`5.6.28.3` (3 CVEs) | [`plugins/oracle_analytics_enterprise/`](plugins/oracle_analytics_enterprise/) | `python plugins/oracle_analytics_enterprise/oracle_analytics_enterprise_cve_2026_127583_audit.py --target <target>` |
 
 ---
 
