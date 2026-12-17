@@ -78,3 +78,9 @@ All plugins in this folder perform strictly **passive, non-intrusive** HTTP/HTTP
 | **Infocob CRM Forms File Upload Validation Audit** | **CVE-2026-130636** | `CRITICAL 9.8` | Infocob CRM Forms (`infocob-crm-forms`) `<= 2.7.0` | `2.7.1+` | [`wp_infocob_crm_forms/`](wp_infocob_crm_forms/) |
 | **Zombify Arbitrary File Upload Compliance Audit** | **CVE-2025-8387** | `CRITICAL 9.8` | Zombify (`zombify`) `<= 1.7.5` | `1.7.6+` | [`wp_zombify/`](wp_zombify/) |
 | **Front End Users Privilege Escalation & Account Takeover Audit** | **CVE-2026-83529** | `CRITICAL 9.8` | Front End Users (`front-end-only-users`) `<= 3.2.35` | `3.2.36+` | [`wp_front_end_users/`](wp_front_end_users/) |
+| **Master Addons for Elementor Unrestricted File Upload Audit** | **CVE-2026-150559** | `CRITICAL 9.9` | Master Addons for Elementor (`master-addons`) `< 3.2.9` | `3.2.9+` | [`wp_master_addons/`](wp_master_addons/) |
+| **Gravity Forms Remote Code Execution Compliance Audit** | **CVE-2026-121566** | `CRITICAL 9.8` | Gravity Forms (`gravityforms`) `<= 3.2.2` | `3.2.3+` | [`wp_gravityforms_rce/`](wp_gravityforms_rce/) |
+| **RSVPMaker Privilege Escalation Compliance Audit** | **CVE-2026-110683** | `CRITICAL 9.8` | RSVPMaker (`rsvpmaker`) `<= 12.3.7` | `12.3.8+` | [`wp_rsvpmaker/`](wp_rsvpmaker/) |
+| **VikAppointments Arbitrary File Upload Compliance Audit** | **CVE-2026-125284** | `CRITICAL 9.8` | VikAppointments Services Booking Calendar (`vikappointments`) `<= 1.2.23` | `1.2.24+` | [`wp_vikappointments/`](wp_vikappointments/) |
+| **LocalFonts Arbitrary File Upload Compliance Audit** | **CVE-2026-141463** | `CRITICAL 9.8` | LocalFonts (`localfonts`) `<= 2.0.1` | `2.0.2+` | [`wp_localfonts/`](wp_localfonts/) |
+| **WP Steam Auth Authentication Bypass Compliance Audit** | **CVE-2026-133427** | `CRITICAL 9.8` | WP Steam Auth (`wp-steam-auth`) `<= 0.6.4` | `0.6.5+` | [`wp_steam_auth/`](wp_steam_auth/) |

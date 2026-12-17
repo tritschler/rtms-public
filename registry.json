@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 240,
-  "total_cves": 634,
+  "total_plugins": 248,
+  "total_cves": 645,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -464,6 +464,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/canonical_lxd/README.md",
       "sha256": "6db13f7e6f5e080037b98f837a241a6a16ab6b2259b57513df1f9bb605cc540d",
       "cli_usage": "python3 plugins/canonical_lxd/canonical_lxd_cve_2026_135384_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "cisco_asa_ftd",
+      "title": "Cisco Secure Firewall ASA & FTD VPN Web Server Compliance Audit",
+      "description": "Passive version compliance check for Cisco Secure Firewall ASA & FTD VPN web server critical vulnerability (CVE-2026-131524, CVSS 10.0)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-131524"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "Cisco ASA 9.16.x–9.24.x (<= 9.24.1.155) & Cisco FTD 7.0.x–7.7.x, 10.0.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/cisco_asa_ftd",
+      "script_path": "plugins/cisco_asa_ftd/cisco_asa_ftd_cve_2026_131524_audit.py",
+      "readme_path": "plugins/cisco_asa_ftd/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/cisco_asa_ftd/cisco_asa_ftd_cve_2026_131524_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/cisco_asa_ftd/README.md",
+      "sha256": "0c925e79ea9a922d7a1c68236e4b1a417beff04c799fb28cb204fc8d53954dbe",
+      "cli_usage": "python3 plugins/cisco_asa_ftd/cisco_asa_ftd_cve_2026_131524_audit.py --target <target>"
     },
     {
       "plugin_id": "citrix_netscaler",
@@ -2738,6 +2758,29 @@
       "cli_usage": "python3 plugins/pgadmin4/pgadmin4_cve_2026_116241_audit.py --target <target>"
     },
     {
+      "plugin_id": "pgbouncer",
+      "title": "PgBouncer Multi-CVE Pooling & Auth Compliance Audit",
+      "description": "Passive version compliance check for PgBouncer multi-CVE critical vulnerabilities (CVE-2026-145683, CVE-2026-145680, CVE-2026-145679, CVE-2026-145678; CVSS 9.9)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-145678",
+        "CVE-2026-145679",
+        "CVE-2026-145680",
+        "CVE-2026-145683"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "PgBouncer < 1.26.2 (1.6.0–1.26.1 / 1.25.0–1.26.1) (4 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/pgbouncer",
+      "script_path": "plugins/pgbouncer/pgbouncer_cve_2026_145683_audit.py",
+      "readme_path": "plugins/pgbouncer/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/pgbouncer/pgbouncer_cve_2026_145683_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/pgbouncer/README.md",
+      "sha256": "50b591264767a60abe9026fb23d6ab6db75bc17453ca94e1a246440d73e8f0e1",
+      "cli_usage": "python3 plugins/pgbouncer/pgbouncer_cve_2026_145683_audit.py --target <target>"
+    },
+    {
       "plugin_id": "php2shell",
       "title": "PHP Core Stale Global State RCE Audit (PHP2Shell)",
       "description": "PHP Core Stale Global State RCE Audit (PHP2Shell)",
@@ -4329,6 +4372,26 @@
       "cli_usage": "python3 plugins/wordpress/wp_gravityforms/wp_gravityforms_cve_2026_103039_audit.py --target <target>"
     },
     {
+      "plugin_id": "wp_gravityforms_rce",
+      "title": "Gravity Forms Remote Code Execution Compliance Audit",
+      "description": "Passive version compliance check for WordPress Gravity Forms Remote Code Execution flaw (CVE-2026-121566, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-121566"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Gravity Forms (gravityforms) <= 3.2.2",
+      "patched_version": "3.2.3+",
+      "plugin_dir": "plugins/wordpress/wp_gravityforms_rce",
+      "script_path": "plugins/wordpress/wp_gravityforms_rce/wp_gravityforms_rce_cve_2026_121566_audit.py",
+      "readme_path": "plugins/wordpress/wp_gravityforms_rce/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_gravityforms_rce/wp_gravityforms_rce_cve_2026_121566_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_gravityforms_rce/README.md",
+      "sha256": "0d598386e5d65ae068ea4db418f01830eba8f4f577152070658051df4cf2820d",
+      "cli_usage": "python3 plugins/wordpress/wp_gravityforms_rce/wp_gravityforms_rce_cve_2026_121566_audit.py --target <target>"
+    },
+    {
       "plugin_id": "wp_hello_clever_gateway",
       "title": "Hello Clever Gateway for WooCommerce SQL Injection Audit",
       "description": "Passive version check for Hello Clever Gateway for WooCommerce SQL injection (CVE-2026-136113, CVSS 9.3)",
@@ -4449,6 +4512,26 @@
       "cli_usage": "python3 plugins/wordpress/wp_listdom/wp_listdom_cve_2026_126756_audit.py --target <target>"
     },
     {
+      "plugin_id": "wp_localfonts",
+      "title": "LocalFonts Arbitrary File Upload Compliance Audit",
+      "description": "Passive version compliance check for WordPress LocalFonts arbitrary file upload flaw (CVE-2026-141463, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-141463"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "LocalFonts (localfonts) <= 2.0.1",
+      "patched_version": "2.0.2+",
+      "plugin_dir": "plugins/wordpress/wp_localfonts",
+      "script_path": "plugins/wordpress/wp_localfonts/wp_localfonts_cve_2026_141463_audit.py",
+      "readme_path": "plugins/wordpress/wp_localfonts/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_localfonts/wp_localfonts_cve_2026_141463_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_localfonts/README.md",
+      "sha256": "80b4df88e8bd373ec789175731e5ebfcfd5d1cddaf5f202cf28869cbb11b5582",
+      "cli_usage": "python3 plugins/wordpress/wp_localfonts/wp_localfonts_cve_2026_141463_audit.py --target <target>"
+    },
+    {
       "plugin_id": "wp_locateandfilter",
       "title": "LocateAndFilter Missing Auth & Input Validation Audit",
       "description": "Passive version compliance check for WordPress LocateAndFilter missing authentication and input validation flaw (CVE-2026-116625, CVSS 9.8)",
@@ -4467,6 +4550,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_locateandfilter/README.md",
       "sha256": "ce1620f9aa23b9760f34bb14c2790f3497d14e90aff954fb7b18507a6ea12723",
       "cli_usage": "python3 plugins/wordpress/wp_locateandfilter/wp_locateandfilter_cve_2026_116625_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wp_master_addons",
+      "title": "Master Addons for Elementor Unrestricted File Upload Audit",
+      "description": "Passive version compliance check for WordPress Master Addons for Elementor unrestricted file upload flaw (CVE-2026-150559, CVSS 9.9)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-150559"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "Master Addons for Elementor (master-addons) < 3.2.9",
+      "patched_version": "3.2.9+",
+      "plugin_dir": "plugins/wordpress/wp_master_addons",
+      "script_path": "plugins/wordpress/wp_master_addons/wp_master_addons_cve_2026_150559_audit.py",
+      "readme_path": "plugins/wordpress/wp_master_addons/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_master_addons/wp_master_addons_cve_2026_150559_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_master_addons/README.md",
+      "sha256": "419c0cab125084d61181f30deca25cb9868f90d7b265ebb41698222878081a47",
+      "cli_usage": "python3 plugins/wordpress/wp_master_addons/wp_master_addons_cve_2026_150559_audit.py --target <target>"
     },
     {
       "plugin_id": "wp_mastertoolkit",
@@ -4850,6 +4953,26 @@
       "cli_usage": "python3 plugins/wordpress/wp_rocket/wp_rocket_cve_2026_125812_audit.py --target <target>"
     },
     {
+      "plugin_id": "wp_rsvpmaker",
+      "title": "RSVPMaker Privilege Escalation Compliance Audit",
+      "description": "Passive version compliance check for WordPress RSVPMaker missing capability check / privilege escalation flaw (CVE-2026-110683, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-110683"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "RSVPMaker (rsvpmaker) <= 12.3.7",
+      "patched_version": "12.3.8+",
+      "plugin_dir": "plugins/wordpress/wp_rsvpmaker",
+      "script_path": "plugins/wordpress/wp_rsvpmaker/wp_rsvpmaker_cve_2026_110683_audit.py",
+      "readme_path": "plugins/wordpress/wp_rsvpmaker/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_rsvpmaker/wp_rsvpmaker_cve_2026_110683_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_rsvpmaker/README.md",
+      "sha256": "927effd85943dca60570c76fe58eee01dca177f53284b4465323fc438c5be358",
+      "cli_usage": "python3 plugins/wordpress/wp_rsvpmaker/wp_rsvpmaker_cve_2026_110683_audit.py --target <target>"
+    },
+    {
       "plugin_id": "wp_shipo",
       "title": "Shipo Authentication Bypass Audit",
       "description": "Passive version audit for WordPress Shipo (CVE-2026-19907).",
@@ -4930,6 +5053,26 @@
       "cli_usage": "python3 plugins/wordpress/wp_sneeit_framework/wp_sneeit_framework_cve_2026_106125_audit.py --target <target>"
     },
     {
+      "plugin_id": "wp_steam_auth",
+      "title": "WP Steam Auth Authentication Bypass Compliance Audit",
+      "description": "Passive version compliance check for WordPress WP Steam Auth authentication bypass flaw (CVE-2026-133427, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-133427"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "WP Steam Auth (wp-steam-auth) <= 0.6.4",
+      "patched_version": "0.6.5+",
+      "plugin_dir": "plugins/wordpress/wp_steam_auth",
+      "script_path": "plugins/wordpress/wp_steam_auth/wp_steam_auth_cve_2026_133427_audit.py",
+      "readme_path": "plugins/wordpress/wp_steam_auth/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_steam_auth/wp_steam_auth_cve_2026_133427_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_steam_auth/README.md",
+      "sha256": "286fa05ffd6a8689cef8f31ea923ab63c34918c62e0aee75453d87fa03ffb178",
+      "cli_usage": "python3 plugins/wordpress/wp_steam_auth/wp_steam_auth_cve_2026_133427_audit.py --target <target>"
+    },
+    {
       "plugin_id": "wp_streamit",
       "title": "Streamit Unauthenticated AJAX Authorization Audit",
       "description": "Passive version audit for WordPress Streamit (CVE-2026-126119).",
@@ -4988,6 +5131,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_ultimate_member/README.md",
       "sha256": "08a6ddcfe999dd6af91ebe62186a1ab21f73002fd3287cbe4853c23398a489d2",
       "cli_usage": "python3 plugins/wordpress/wp_ultimate_member/wp_ultimate_member_cve_2026_134481_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wp_vikappointments",
+      "title": "VikAppointments Arbitrary File Upload Compliance Audit",
+      "description": "Passive version compliance check for WordPress VikAppointments Services Booking Calendar arbitrary file upload flaw (CVE-2026-125284, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-125284"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "VikAppointments Services Booking Calendar (vikappointments) <= 1.2.23",
+      "patched_version": "1.2.24+",
+      "plugin_dir": "plugins/wordpress/wp_vikappointments",
+      "script_path": "plugins/wordpress/wp_vikappointments/wp_vikappointments_cve_2026_125284_audit.py",
+      "readme_path": "plugins/wordpress/wp_vikappointments/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_vikappointments/wp_vikappointments_cve_2026_125284_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_vikappointments/README.md",
+      "sha256": "6d106cf786713eb3c5e24e514e721d44df0d2e2170899b98c6b5de54c3717731",
+      "cli_usage": "python3 plugins/wordpress/wp_vikappointments/wp_vikappointments_cve_2026_125284_audit.py --target <target>"
     },
     {
       "plugin_id": "wp_webinar_ignition",

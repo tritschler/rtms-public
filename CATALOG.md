@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-239-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-633%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-247-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-644%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -34,6 +34,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Tenda AC10U Web UI & ATE Service Firmware Compliance Audit** | **CVE-2026-138091** / **CVE-2026-138090** / **CVE-2026-138082** | `CRITICAL 9.3` | Tenda AC10U `<= 15.03.06.48` (3 CVEs) | [`plugins/tenda_ac10u/`](plugins/tenda_ac10u/) | `python plugins/tenda_ac10u/tenda_ac10u_cve_2026_138091_audit.py --target <target>` |
 | **D-Link Multi-Model Routers (DI-8100 / R18 / R95 / DSL-2640B / DIR-X1860Z) Firmware Compliance Audit** | **CVE-2026-138391** / **CVE-2026-138366** / **CVE-2026-138355** | `CRITICAL 10.0` | D-Link DI-8100 `<= 16.07.26A1`, R18 `<= 1.20.B01`, R95 `<= 1.04B04Beta`, DSL-2640B `<= 3.0.6.0.41`, DIR-X1860Z `<= 1.0.7.260821.161908` (14 CVEs) | [`plugins/dlink_routers/`](plugins/dlink_routers/) | `python plugins/dlink_routers/dlink_routers_cve_2026_138391_audit.py --target <target>` |
 | **Fortinet FortiWeb Path Traversal & Auth Bypass Compliance Audit** | **CVE-2026-142383** | `CRITICAL 9.8` | FortiWeb `7.2.12`, `7.4.10`–`7.4.12`, `7.6.5`–`7.6.9`, `8.0.2`–`8.0.5` | [`plugins/fortiweb/`](plugins/fortiweb/) | `python plugins/fortiweb/fortiweb_cve_2026_142383_audit.py --target <target>` |
+| **Cisco Secure Firewall ASA & FTD VPN Web Server Compliance Audit** | **CVE-2026-131524** | `CRITICAL 10.0` | Cisco ASA `9.16.x`–`9.24.x` (`<= 9.24.1.155`) & Cisco FTD `7.0.x`–`7.7.x`, `10.0.0` | [`plugins/cisco_asa_ftd/`](plugins/cisco_asa_ftd/) | `python plugins/cisco_asa_ftd/cisco_asa_ftd_cve_2026_131524_audit.py --target <target>` |
 
 ---
 
@@ -142,6 +143,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Atlassian MCP Server (`mcp-atlassian`) Auth Bypass & SSRF Audit** | **CVE-2026-152979** / **CVE-2026-152952** | `CRITICAL 10.0` | `mcp-atlassian` `0.22.0`–`< 0.23.1` & `< 0.24.1` (2 CVEs) | [`plugins/mcp_atlassian/`](plugins/mcp_atlassian/) | `python plugins/mcp_atlassian/mcp_atlassian_cve_2026_152979_audit.py --target <target>` |
 | **Oracle Database Server & ADBS Critical CPU Compliance Audit** | **CVE-2026-127507** / **CVE-2026-127506** / **CVE-2026-127505** | `CRITICAL 9.9` | Oracle Database `19.3`–`19.33`, `21.3`–`21.24`, `23.4.0`–`23.26.4` & ADBS `26.9.4.1`–`26.9.4.2` (3 CVEs) | [`plugins/oracle_database_cpu/`](plugins/oracle_database_cpu/) | `python plugins/oracle_database_cpu/oracle_database_cpu_cve_2026_127507_audit.py --target <target>` |
 | **Oracle Fusion Middleware 11-CVE Critical CPU Compliance Audit** | **CVE-2026-127470** / **CVE-2026-127468** / **CVE-2026-127463** / **CVE-2026-127438** / **CVE-2026-127430** | `CRITICAL 9.9` | Oracle Forms, OID, MFT, BPM Suite & SDP `12.2.1.4.0`/`12.2.1.19.0`, `14.1.2.0.0`/`14.1.2.1.0` (11 CVEs) | [`plugins/oracle_fusion_middleware/`](plugins/oracle_fusion_middleware/) | `python plugins/oracle_fusion_middleware/oracle_fusion_middleware_cve_2026_127468_audit.py --target <target>` |
+| **PgBouncer Multi-CVE Pooling & Auth Compliance Audit** | **CVE-2026-145683** / **CVE-2026-145680** / **CVE-2026-145679** / **CVE-2026-145678** | `CRITICAL 9.9` | PgBouncer `< 1.26.2` (`1.6.0`–`1.26.1` / `1.25.0`–`1.26.1`) (4 CVEs) | [`plugins/pgbouncer/`](plugins/pgbouncer/) | `python plugins/pgbouncer/pgbouncer_cve_2026_145683_audit.py --target <target>` |
 
 ---
 
@@ -213,8 +215,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 
 ---
 
-## 🌐 5. WordPress & WooCommerce Ecosystem (65 Plugins)
+## 🌐 5. WordPress & WooCommerce Ecosystem (71 Plugins)
 
-All 65 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
+All 71 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
 
 👉 **[Open the WordPress & WooCommerce Security Plugins Catalog (`plugins/wordpress/README.md`)](plugins/wordpress/README.md)**
