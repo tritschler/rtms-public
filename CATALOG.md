@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-247-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-644%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-250-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-659%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -144,6 +144,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Oracle Database Server & ADBS Critical CPU Compliance Audit** | **CVE-2026-127507** / **CVE-2026-127506** / **CVE-2026-127505** | `CRITICAL 9.9` | Oracle Database `19.3`–`19.33`, `21.3`–`21.24`, `23.4.0`–`23.26.4` & ADBS `26.9.4.1`–`26.9.4.2` (3 CVEs) | [`plugins/oracle_database_cpu/`](plugins/oracle_database_cpu/) | `python plugins/oracle_database_cpu/oracle_database_cpu_cve_2026_127507_audit.py --target <target>` |
 | **Oracle Fusion Middleware 11-CVE Critical CPU Compliance Audit** | **CVE-2026-127470** / **CVE-2026-127468** / **CVE-2026-127463** / **CVE-2026-127438** / **CVE-2026-127430** | `CRITICAL 9.9` | Oracle Forms, OID, MFT, BPM Suite & SDP `12.2.1.4.0`/`12.2.1.19.0`, `14.1.2.0.0`/`14.1.2.1.0` (11 CVEs) | [`plugins/oracle_fusion_middleware/`](plugins/oracle_fusion_middleware/) | `python plugins/oracle_fusion_middleware/oracle_fusion_middleware_cve_2026_127468_audit.py --target <target>` |
 | **PgBouncer Multi-CVE Pooling & Auth Compliance Audit** | **CVE-2026-145683** / **CVE-2026-145680** / **CVE-2026-145679** / **CVE-2026-145678** | `CRITICAL 9.9` | PgBouncer `< 1.26.2` (`1.6.0`–`1.26.1` / `1.25.0`–`1.26.1`) (4 CVEs) | [`plugins/pgbouncer/`](plugins/pgbouncer/) | `python plugins/pgbouncer/pgbouncer_cve_2026_145683_audit.py --target <target>` |
+| **PHP December 2026 Multi-CVE (`apache2handler` / JIT / `mysqlnd`) Compliance Audit** | **CVE-2026-151070** / **CVE-2026-150630** / **CVE-2026-151113** / **CVE-2026-150691** / **CVE-2026-128988** | `CRITICAL 9.3` | PHP `< 8.2.37`, `< 8.3.38`, `< 8.4.29`, `< 8.5.14`, `< 8.6.1` (5 CVEs) | [`plugins/php_core/`](plugins/php_core/) | `python plugins/php_core/php_core_cve_2026_151070_audit.py --target <target>` |
+| **Apache Traffic Server Multi-CVE Request Smuggling & Memory Safety Audit** | **CVE-2026-150536** / **CVE-2026-150531** / **CVE-2026-150537** / **CVE-2026-150549** / **CVE-2026-150532** / **CVE-2026-150523** | `CRITICAL 9.2` | Apache Traffic Server `9.0.0`–`9.2.16` (`< 9.2.17`), `10.0.0`–`10.1.5` & `10.2.0`–`10.2.1` (`< 10.2.2`) (6 CVEs) | [`plugins/apache_traffic_server/`](plugins/apache_traffic_server/) | `python plugins/apache_traffic_server/apache_traffic_server_cve_2026_150536_audit.py --target <target>` |
 
 ---
 
@@ -212,6 +214,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Question2Answer Password Recovery Compliance Audit** | **CVE-2026-151064** | `CRITICAL 9.1` | Question2Answer `<= 1.8.8` | [`plugins/question2answer/`](plugins/question2answer/) | `python plugins/question2answer/question2answer_cve_2026_151064_audit.py --target <target>` |
 | **GLPI Server-Variable Authentication Bypass Compliance Audit** | **CVE-2026-133468** | `CRITICAL 9.2` | GLPI `0.71`–`< 11.0.12` & `12.0.0` | [`plugins/glpi_server_var_auth/`](plugins/glpi_server_var_auth/) | `python plugins/glpi_server_var_auth/glpi_server_var_auth_cve_2026_133468_audit.py --target <target>` |
 | **Oracle Hyperion, OBIEE & Hospitality OPERA 5 CPU Compliance Audit** | **CVE-2026-127583** / **CVE-2026-127566** / **CVE-2026-127581** | `CRITICAL 9.9` | Hyperion `11.2.26`, OBIEE `8.2.0.0.0`/`12.2.1.4.0`/`26.01.0.0.0`, OPERA 5 `5.6.27.0`–`5.6.27.9` & `5.6.28.0`–`5.6.28.3` (3 CVEs) | [`plugins/oracle_analytics_enterprise/`](plugins/oracle_analytics_enterprise/) | `python plugins/oracle_analytics_enterprise/oracle_analytics_enterprise_cve_2026_127583_audit.py --target <target>` |
+| **Tenable Security Center & Nessus Multi-CVE Critical Compliance Audit** | **CVE-2026-131888** / **CVE-2026-131889** / **CVE-2026-131897** / **CVE-2026-103947** | `CRITICAL 9.9` | Tenable Security Center `< 6.10.0` & Tenable Nessus `< 10.12.5` (4 CVEs) | [`plugins/tenable_sc_nessus/`](plugins/tenable_sc_nessus/) | `python plugins/tenable_sc_nessus/tenable_sc_nessus_cve_2026_131888_audit.py --target <target>` |
 
 ---
 

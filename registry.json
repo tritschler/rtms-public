@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 248,
-  "total_cves": 645,
+  "total_plugins": 251,
+  "total_cves": 660,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -237,6 +237,31 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_tomee/README.md",
       "sha256": "1ab737021221afa471ee4bd66bbfdf7254c42b256268cf85a20f8f50e79b1d9f",
       "cli_usage": "python3 plugins/apache_tomee/apache_tomee_cve_2026_87756_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "apache_traffic_server",
+      "title": "Apache Traffic Server Multi-CVE Request Smuggling & Memory Safety Audit",
+      "description": "Passive version compliance check for Apache Traffic Server multi-CVE critical vulnerabilities (CVE-2026-150536, CVE-2026-150531, CVE-2026-150537, CVE-2026-150549, CVE-2026-150532, CVE-2026-150523; CVSS 9.2)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-150536",
+        "CVE-2026-150531",
+        "CVE-2026-150537",
+        "CVE-2026-150549",
+        "CVE-2026-150532",
+        "CVE-2026-150523"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "Apache Traffic Server 9.0.0–9.2.16 (< 9.2.17), 10.0.0–10.1.5 & 10.2.0–10.2.1 (< 10.2.2) (6 CVEs)",
+      "patched_version": "9.2.17 / 10.2.2",
+      "plugin_dir": "plugins/apache_traffic_server",
+      "script_path": "plugins/apache_traffic_server/apache_traffic_server_cve_2026_150536_audit.py",
+      "readme_path": "plugins/apache_traffic_server/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_traffic_server/apache_traffic_server_cve_2026_150536_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/apache_traffic_server/README.md",
+      "sha256": "abae6194ce3f8a5f360cf93e92ec75824b5fb5e5bf4c3ca066f3c9046a4ad4d2",
+      "cli_usage": "python3 plugins/apache_traffic_server/apache_traffic_server_cve_2026_150536_audit.py --target <target>"
     },
     {
       "plugin_id": "apple_macos",
@@ -2801,6 +2826,30 @@
       "cli_usage": "python3 plugins/php2shell/php2shell_cve_2026_109619_audit.py --target <target>"
     },
     {
+      "plugin_id": "php_core",
+      "title": "PHP December 2026 Multi-CVE (apache2handler / JIT / mysqlnd) Compliance Audit",
+      "description": "Passive version compliance check for PHP December 2026 multi-CVE critical vulnerabilities (CVE-2026-151070, CVE-2026-150630, CVE-2026-151113, CVE-2026-150691, CVE-2026-128988; CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-151070",
+        "CVE-2026-150630",
+        "CVE-2026-151113",
+        "CVE-2026-150691",
+        "CVE-2026-128988"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "PHP < 8.2.37, 8.3.x < 8.3.38, 8.4.x < 8.4.29, 8.5.x < 8.5.14, 8.6.x < 8.6.1 (5 CVEs)",
+      "patched_version": "8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1",
+      "plugin_dir": "plugins/php_core",
+      "script_path": "plugins/php_core/php_core_cve_2026_151070_audit.py",
+      "readme_path": "plugins/php_core/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/php_core/php_core_cve_2026_151070_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/php_core/README.md",
+      "sha256": "2aab286da001716888dc80e7e991323a4efff93e69bdd522a4f3c6754d468ab3",
+      "cli_usage": "python3 plugins/php_core/php_core_cve_2026_151070_audit.py --target <target>"
+    },
+    {
       "plugin_id": "php_fpm",
       "title": "PHP & PHP-FPM Multi-CVE Version Compliance Audit",
       "description": "Passive version compliance check for PHP & PHP-FPM (CVE-2026-129289 & 6 related CVEs).",
@@ -3489,6 +3538,29 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/synology_dsm/README.md",
       "sha256": "3f2db49aec65aa7687ff375fac5b1eb560f391a0658095e7fcc983a7e8462fb7",
       "cli_usage": "python3 plugins/synology_dsm/synology_dsm_cve_2026_76954_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "tenable_sc_nessus",
+      "title": "Tenable Security Center & Nessus Multi-CVE Critical Compliance Audit",
+      "description": "Passive version compliance check for Tenable Security Center (< 6.10.0) and Tenable Nessus (< 10.12.5) critical vulnerabilities (CVE-2026-131888, CVE-2026-131889, CVE-2026-131897, CVE-2026-103947; CVSS 9.9)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-131888",
+        "CVE-2026-131889",
+        "CVE-2026-131897",
+        "CVE-2026-103947"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "Tenable Security Center < 6.10.0 & Tenable Nessus < 10.12.5 (4 CVEs)",
+      "patched_version": "Security Center 6.10.0 / Nessus 10.12.5",
+      "plugin_dir": "plugins/tenable_sc_nessus",
+      "script_path": "plugins/tenable_sc_nessus/tenable_sc_nessus_cve_2026_131888_audit.py",
+      "readme_path": "plugins/tenable_sc_nessus/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/tenable_sc_nessus/tenable_sc_nessus_cve_2026_131888_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/tenable_sc_nessus/README.md",
+      "sha256": "dedbb82855596ed5d9c87dd84597632f39543f3243709d2c9109ffa363404bea",
+      "cli_usage": "python3 plugins/tenable_sc_nessus/tenable_sc_nessus_cve_2026_131888_audit.py --target <target>"
     },
     {
       "plugin_id": "tenda_ac10u",
