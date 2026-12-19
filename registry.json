@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 251,
-  "total_cves": 660,
+  "total_plugins": 254,
+  "total_cves": 676,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -244,17 +244,17 @@
       "description": "Passive version compliance check for Apache Traffic Server multi-CVE critical vulnerabilities (CVE-2026-150536, CVE-2026-150531, CVE-2026-150537, CVE-2026-150549, CVE-2026-150532, CVE-2026-150523; CVSS 9.2)",
       "domain": "enterprise",
       "cves": [
-        "CVE-2026-150536",
+        "CVE-2026-150523",
         "CVE-2026-150531",
-        "CVE-2026-150537",
-        "CVE-2026-150549",
         "CVE-2026-150532",
-        "CVE-2026-150523"
+        "CVE-2026-150536",
+        "CVE-2026-150537",
+        "CVE-2026-150549"
       ],
       "severity": "CRITICAL",
       "cvss": 9.2,
       "affected_systems": "Apache Traffic Server 9.0.0–9.2.16 (< 9.2.17), 10.0.0–10.1.5 & 10.2.0–10.2.1 (< 10.2.2) (6 CVEs)",
-      "patched_version": "9.2.17 / 10.2.2",
+      "patched_version": "",
       "plugin_dir": "plugins/apache_traffic_server",
       "script_path": "plugins/apache_traffic_server/apache_traffic_server_cve_2026_150536_audit.py",
       "readme_path": "plugins/apache_traffic_server/README.md",
@@ -489,6 +489,34 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/canonical_lxd/README.md",
       "sha256": "6db13f7e6f5e080037b98f837a241a6a16ab6b2259b57513df1f9bb605cc540d",
       "cli_usage": "python3 plugins/canonical_lxd/canonical_lxd_cve_2026_135384_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "canonical_lxd_host_escape",
+      "title": "Canonical LXD 9-CVE Host Escape & Isolation Bypass Compliance Audit",
+      "description": "Passive version compliance check for Canonical LXD 9-CVE host privilege escalation, OVN hijacking, and project isolation bypass flaws (CVE-2026-153047..153056, CVSS 9.9)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-127164",
+        "CVE-2026-153033",
+        "CVE-2026-153034",
+        "CVE-2026-153047",
+        "CVE-2026-153050",
+        "CVE-2026-153051",
+        "CVE-2026-153053",
+        "CVE-2026-153054",
+        "CVE-2026-153056"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "Canonical LXD < 4.0.18, < 5.0.14, < 5.21.12, < 6.10.4 (9 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/canonical_lxd_host_escape",
+      "script_path": "plugins/canonical_lxd_host_escape/canonical_lxd_host_escape_cve_2026_153047_audit.py",
+      "readme_path": "plugins/canonical_lxd_host_escape/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/canonical_lxd_host_escape/canonical_lxd_host_escape_cve_2026_153047_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/canonical_lxd_host_escape/README.md",
+      "sha256": "5eeddf2e381f6f25aaa2cdbfd2235a276805a91bf708a485b83736220b336d88",
+      "cli_usage": "python3 plugins/canonical_lxd_host_escape/canonical_lxd_host_escape_cve_2026_153047_audit.py --target <target>"
     },
     {
       "plugin_id": "cisco_asa_ftd",
@@ -1579,6 +1607,26 @@
       "cli_usage": "python3 plugins/hpe_arubaos/hpe_arubaos_cve_2026_95787_audit.py --target <target>"
     },
     {
+      "plugin_id": "hpe_ilo",
+      "title": "HPE Integrated Lights-Out (iLO 5 / iLO 6 / iLO 7) IPMI-over-LAN Audit",
+      "description": "Passive firmware compliance check for HPE Integrated Lights-Out (iLO 5/6/7) IPMI-over-LAN vulnerability (CVE-2026-155706, CVSS 9.2)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-155706"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "HPE iLO 5 1.35–3.22 (< 3.23), iLO 6 1.10–1.79 (< 1.80), iLO 7 1.19.00–1.25.02 (< 1.27)",
+      "patched_version": "",
+      "plugin_dir": "plugins/hpe_ilo",
+      "script_path": "plugins/hpe_ilo/hpe_ilo_cve_2026_155706_audit.py",
+      "readme_path": "plugins/hpe_ilo/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/hpe_ilo/hpe_ilo_cve_2026_155706_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/hpe_ilo/README.md",
+      "sha256": "dfd25da7a0d3ba4295fc3d3e55fc66369d846bb19b274c61fe0e6df029cd6690",
+      "cli_usage": "python3 plugins/hpe_ilo/hpe_ilo_cve_2026_155706_audit.py --target <target>"
+    },
+    {
       "plugin_id": "ibm_api_connect",
       "title": "IBM API Connect Auth Bypass & RCE Audit",
       "description": "Audit HTTP/HTTPS endpoints for IBM API Connect CVE-2026-17301 / CVE-2026-17408 / CVE-2026-17360.",
@@ -2183,6 +2231,31 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/microsoft_exchange/README.md",
       "sha256": "d7463d1ddbe83d4894156eb5bc46847dbb0abeeb85fb174be91ed9b87723ff23",
       "cli_usage": "python3 plugins/microsoft_exchange/microsoft_exchange_cve_2026_145693_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "mitel_micollab",
+      "title": "Mitel MiCollab & MiVB SVI Multi-CVE Critical Compliance Audit",
+      "description": "Mitel MiCollab & MiVB SVI Multi-CVE Critical Compliance Audit (CVE-2026-155120 / 155121 / 146868 / 155119 / 155114 / 146888)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-146868",
+        "CVE-2026-146888",
+        "CVE-2026-155114",
+        "CVE-2026-155119",
+        "CVE-2026-155120",
+        "CVE-2026-155121"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "Mitel MiCollab <= 10.3.0.18 (< 10.3.0.105 / 10.3 HF1) & MiVB SVI < R2.1.0.9-6 (6 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/mitel_micollab",
+      "script_path": "plugins/mitel_micollab/mitel_micollab_cve_2026_155120_audit.py",
+      "readme_path": "plugins/mitel_micollab/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mitel_micollab/mitel_micollab_cve_2026_155120_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mitel_micollab/README.md",
+      "sha256": "d8b704267528e3d6e0beb3029ff630aa3c7b3cc2152ab741bc00aec9ff66bd41",
+      "cli_usage": "python3 plugins/mitel_micollab/mitel_micollab_cve_2026_155120_audit.py --target <target>"
     },
     {
       "plugin_id": "mitel_openscape",
@@ -2831,16 +2904,16 @@
       "description": "Passive version compliance check for PHP December 2026 multi-CVE critical vulnerabilities (CVE-2026-151070, CVE-2026-150630, CVE-2026-151113, CVE-2026-150691, CVE-2026-128988; CVSS 9.3)",
       "domain": "enterprise",
       "cves": [
-        "CVE-2026-151070",
+        "CVE-2026-128988",
         "CVE-2026-150630",
-        "CVE-2026-151113",
         "CVE-2026-150691",
-        "CVE-2026-128988"
+        "CVE-2026-151070",
+        "CVE-2026-151113"
       ],
       "severity": "CRITICAL",
       "cvss": 9.3,
-      "affected_systems": "PHP < 8.2.37, 8.3.x < 8.3.38, 8.4.x < 8.4.29, 8.5.x < 8.5.14, 8.6.x < 8.6.1 (5 CVEs)",
-      "patched_version": "8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1",
+      "affected_systems": "PHP < 8.2.37, < 8.3.38, < 8.4.29, < 8.5.14, < 8.6.1 (5 CVEs)",
+      "patched_version": "",
       "plugin_dir": "plugins/php_core",
       "script_path": "plugins/php_core/php_core_cve_2026_151070_audit.py",
       "readme_path": "plugins/php_core/README.md",
@@ -3542,18 +3615,18 @@
     {
       "plugin_id": "tenable_sc_nessus",
       "title": "Tenable Security Center & Nessus Multi-CVE Critical Compliance Audit",
-      "description": "Passive version compliance check for Tenable Security Center (< 6.10.0) and Tenable Nessus (< 10.12.5) critical vulnerabilities (CVE-2026-131888, CVE-2026-131889, CVE-2026-131897, CVE-2026-103947; CVSS 9.9)",
+      "description": "Tenable Security Center & Nessus Multi-CVE Critical Compliance Audit (CVE-2026-131888 / 131889 / 131897 / 103947)",
       "domain": "enterprise",
       "cves": [
+        "CVE-2026-103947",
         "CVE-2026-131888",
         "CVE-2026-131889",
-        "CVE-2026-131897",
-        "CVE-2026-103947"
+        "CVE-2026-131897"
       ],
       "severity": "CRITICAL",
       "cvss": 9.9,
       "affected_systems": "Tenable Security Center < 6.10.0 & Tenable Nessus < 10.12.5 (4 CVEs)",
-      "patched_version": "Security Center 6.10.0 / Nessus 10.12.5",
+      "patched_version": "",
       "plugin_dir": "plugins/tenable_sc_nessus",
       "script_path": "plugins/tenable_sc_nessus/tenable_sc_nessus_cve_2026_131888_audit.py",
       "readme_path": "plugins/tenable_sc_nessus/README.md",

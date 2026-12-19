@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-250-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-659%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-253-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-675%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -35,6 +35,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **D-Link Multi-Model Routers (DI-8100 / R18 / R95 / DSL-2640B / DIR-X1860Z) Firmware Compliance Audit** | **CVE-2026-138391** / **CVE-2026-138366** / **CVE-2026-138355** | `CRITICAL 10.0` | D-Link DI-8100 `<= 16.07.26A1`, R18 `<= 1.20.B01`, R95 `<= 1.04B04Beta`, DSL-2640B `<= 3.0.6.0.41`, DIR-X1860Z `<= 1.0.7.260821.161908` (14 CVEs) | [`plugins/dlink_routers/`](plugins/dlink_routers/) | `python plugins/dlink_routers/dlink_routers_cve_2026_138391_audit.py --target <target>` |
 | **Fortinet FortiWeb Path Traversal & Auth Bypass Compliance Audit** | **CVE-2026-142383** | `CRITICAL 9.8` | FortiWeb `7.2.12`, `7.4.10`–`7.4.12`, `7.6.5`–`7.6.9`, `8.0.2`–`8.0.5` | [`plugins/fortiweb/`](plugins/fortiweb/) | `python plugins/fortiweb/fortiweb_cve_2026_142383_audit.py --target <target>` |
 | **Cisco Secure Firewall ASA & FTD VPN Web Server Compliance Audit** | **CVE-2026-131524** | `CRITICAL 10.0` | Cisco ASA `9.16.x`–`9.24.x` (`<= 9.24.1.155`) & Cisco FTD `7.0.x`–`7.7.x`, `10.0.0` | [`plugins/cisco_asa_ftd/`](plugins/cisco_asa_ftd/) | `python plugins/cisco_asa_ftd/cisco_asa_ftd_cve_2026_131524_audit.py --target <target>` |
+| **HPE Integrated Lights-Out (iLO 5 / iLO 6 / iLO 7) IPMI-over-LAN Audit** | **CVE-2026-155706** | `CRITICAL 9.2` | HPE iLO 5 `1.35`–`3.22` (`< 3.23`), iLO 6 `1.10`–`1.79` (`< 1.80`), iLO 7 `1.19.00`–`1.25.02` (`< 1.27`) | [`plugins/hpe_ilo/`](plugins/hpe_ilo/) | `python plugins/hpe_ilo/hpe_ilo_cve_2026_155706_audit.py --target <target>` |
 
 ---
 
@@ -146,6 +147,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **PgBouncer Multi-CVE Pooling & Auth Compliance Audit** | **CVE-2026-145683** / **CVE-2026-145680** / **CVE-2026-145679** / **CVE-2026-145678** | `CRITICAL 9.9` | PgBouncer `< 1.26.2` (`1.6.0`–`1.26.1` / `1.25.0`–`1.26.1`) (4 CVEs) | [`plugins/pgbouncer/`](plugins/pgbouncer/) | `python plugins/pgbouncer/pgbouncer_cve_2026_145683_audit.py --target <target>` |
 | **PHP December 2026 Multi-CVE (`apache2handler` / JIT / `mysqlnd`) Compliance Audit** | **CVE-2026-151070** / **CVE-2026-150630** / **CVE-2026-151113** / **CVE-2026-150691** / **CVE-2026-128988** | `CRITICAL 9.3` | PHP `< 8.2.37`, `< 8.3.38`, `< 8.4.29`, `< 8.5.14`, `< 8.6.1` (5 CVEs) | [`plugins/php_core/`](plugins/php_core/) | `python plugins/php_core/php_core_cve_2026_151070_audit.py --target <target>` |
 | **Apache Traffic Server Multi-CVE Request Smuggling & Memory Safety Audit** | **CVE-2026-150536** / **CVE-2026-150531** / **CVE-2026-150537** / **CVE-2026-150549** / **CVE-2026-150532** / **CVE-2026-150523** | `CRITICAL 9.2` | Apache Traffic Server `9.0.0`–`9.2.16` (`< 9.2.17`), `10.0.0`–`10.1.5` & `10.2.0`–`10.2.1` (`< 10.2.2`) (6 CVEs) | [`plugins/apache_traffic_server/`](plugins/apache_traffic_server/) | `python plugins/apache_traffic_server/apache_traffic_server_cve_2026_150536_audit.py --target <target>` |
+| **Canonical LXD 9-CVE Host Escape & Isolation Bypass Compliance Audit** | **CVE-2026-153047** / **CVE-2026-153056** / **CVE-2026-153034** / **CVE-2026-127164** / **CVE-2026-153054** | `CRITICAL 9.9` | Canonical LXD `< 4.0.18`, `< 5.0.14`, `< 5.21.12`, `< 6.10.4` (9 CVEs) | [`plugins/canonical_lxd_host_escape/`](plugins/canonical_lxd_host_escape/) | `python plugins/canonical_lxd_host_escape/canonical_lxd_host_escape_cve_2026_153047_audit.py --target <target>` |
 
 ---
 
@@ -215,6 +217,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **GLPI Server-Variable Authentication Bypass Compliance Audit** | **CVE-2026-133468** | `CRITICAL 9.2` | GLPI `0.71`–`< 11.0.12` & `12.0.0` | [`plugins/glpi_server_var_auth/`](plugins/glpi_server_var_auth/) | `python plugins/glpi_server_var_auth/glpi_server_var_auth_cve_2026_133468_audit.py --target <target>` |
 | **Oracle Hyperion, OBIEE & Hospitality OPERA 5 CPU Compliance Audit** | **CVE-2026-127583** / **CVE-2026-127566** / **CVE-2026-127581** | `CRITICAL 9.9` | Hyperion `11.2.26`, OBIEE `8.2.0.0.0`/`12.2.1.4.0`/`26.01.0.0.0`, OPERA 5 `5.6.27.0`–`5.6.27.9` & `5.6.28.0`–`5.6.28.3` (3 CVEs) | [`plugins/oracle_analytics_enterprise/`](plugins/oracle_analytics_enterprise/) | `python plugins/oracle_analytics_enterprise/oracle_analytics_enterprise_cve_2026_127583_audit.py --target <target>` |
 | **Tenable Security Center & Nessus Multi-CVE Critical Compliance Audit** | **CVE-2026-131888** / **CVE-2026-131889** / **CVE-2026-131897** / **CVE-2026-103947** | `CRITICAL 9.9` | Tenable Security Center `< 6.10.0` & Tenable Nessus `< 10.12.5` (4 CVEs) | [`plugins/tenable_sc_nessus/`](plugins/tenable_sc_nessus/) | `python plugins/tenable_sc_nessus/tenable_sc_nessus_cve_2026_131888_audit.py --target <target>` |
+| **Mitel MiCollab & MiVB SVI Multi-CVE Critical Compliance Audit** | **CVE-2026-155120** / **CVE-2026-155121** / **CVE-2026-146868** / **CVE-2026-155119** / **CVE-2026-146888** | `CRITICAL 10.0` | Mitel MiCollab `<= 10.3.0.18` (`< 10.3.0.105` / `10.3 HF1`) & MiVB SVI `< R2.1.0.9-6` (6 CVEs) | [`plugins/mitel_micollab/`](plugins/mitel_micollab/) | `python plugins/mitel_micollab/mitel_micollab_cve_2026_155120_audit.py --target <target>` |
 
 ---
 
