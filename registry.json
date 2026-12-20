@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 254,
-  "total_cves": 676,
+  "total_plugins": 257,
+  "total_cves": 683,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -846,6 +846,29 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dotcms/README.md",
       "sha256": "8e8e7517a9edfab870495c85824c3625bdf39d407c19fcf50a9a6decc8b8a170",
       "cli_usage": "python3 plugins/dotcms/dotcms_cve_2026_126099_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "draytek_vigor2960",
+      "title": "DrayTek Vigor2960 Firmware Command Injection Compliance Audit",
+      "description": "Passive firmware compliance check for DrayTek Vigor2960 OS command injection vulnerabilities (CVE-2026-155969 / 155968 / 155967 / 155966, CVSS 9.4)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-155966",
+        "CVE-2026-155967",
+        "CVE-2026-155968",
+        "CVE-2026-155969"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.4,
+      "affected_systems": "DrayTek Vigor2960 <= 1.5.1.6 (< 1.5.1.7) (4 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/draytek_vigor2960",
+      "script_path": "plugins/draytek_vigor2960/draytek_vigor2960_cve_2026_155969_audit.py",
+      "readme_path": "plugins/draytek_vigor2960/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/draytek_vigor2960/draytek_vigor2960_cve_2026_155969_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/draytek_vigor2960/README.md",
+      "sha256": "68302e9c9b6049189929ab0bb8c2a2440c55a1cecbe1594d5896fcd99aa101e7",
+      "cli_usage": "python3 plugins/draytek_vigor2960/draytek_vigor2960_cve_2026_155969_audit.py --target <target>"
     },
     {
       "plugin_id": "drupal",
@@ -2233,6 +2256,26 @@
       "cli_usage": "python3 plugins/microsoft_exchange/microsoft_exchange_cve_2026_145693_audit.py --target <target>"
     },
     {
+      "plugin_id": "mit_krb5",
+      "title": "MIT Kerberos 5 (krb5 / kadmind) Password-Change Compliance Audit",
+      "description": "Passive version compliance check for MIT Kerberos 5 (krb5 / kadmind) password-change vulnerability (CVE-2026-155441, CVSS 9.9)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-155441"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "MIT krb5 1.22.4 (< 1.22.5)",
+      "patched_version": "",
+      "plugin_dir": "plugins/mit_krb5",
+      "script_path": "plugins/mit_krb5/mit_krb5_cve_2026_155441_audit.py",
+      "readme_path": "plugins/mit_krb5/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mit_krb5/mit_krb5_cve_2026_155441_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mit_krb5/README.md",
+      "sha256": "30d8a640bd6306638d567e0a6ceff11708521e0f5a0c93d63bf441a965c6a0d5",
+      "cli_usage": "python3 plugins/mit_krb5/mit_krb5_cve_2026_155441_audit.py --target <target>"
+    },
+    {
       "plugin_id": "mitel_micollab",
       "title": "Mitel MiCollab & MiVB SVI Multi-CVE Critical Compliance Audit",
       "description": "Mitel MiCollab & MiVB SVI Multi-CVE Critical Compliance Audit (CVE-2026-155120 / 155121 / 146868 / 155119 / 155114 / 146888)",
@@ -3428,6 +3471,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/snipe_it/README.md",
       "sha256": "74817cd0e3f3b78f57a4c99e11dac346bf9a055e04abf36b87cf5119750cb2f4",
       "cli_usage": "python3 plugins/snipe_it/snipe_it_cve_2026_145620_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "snipe_it_auth_bypass",
+      "title": "Snipe-IT Remote-User Auth Bypass & CSS Sanitizer Compliance Audit",
+      "description": "Passive version compliance check for Grokability Snipe-IT remote-user auth bypass and CSS sanitizer bypass vulnerabilities (CVE-2026-156125, CVE-2026-156144, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-156125",
+        "CVE-2026-156144"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Grokability Snipe-IT < 8.8.1 (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/snipe_it_auth_bypass",
+      "script_path": "plugins/snipe_it_auth_bypass/snipe_it_auth_bypass_cve_2026_156125_audit.py",
+      "readme_path": "plugins/snipe_it_auth_bypass/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/snipe_it_auth_bypass/snipe_it_auth_bypass_cve_2026_156125_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/snipe_it_auth_bypass/README.md",
+      "sha256": "0cf04ba0b00741315f8344baff5e1ccce17a764a1b5e8f8219bec31473cf471c",
+      "cli_usage": "python3 plugins/snipe_it_auth_bypass/snipe_it_auth_bypass_cve_2026_156125_audit.py --target <target>"
     },
     {
       "plugin_id": "sogo_groupware",
