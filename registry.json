@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 260,
-  "total_cves": 692,
+  "total_plugins": 261,
+  "total_cves": 693,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -2280,6 +2280,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/microsoft_exchange/README.md",
       "sha256": "d7463d1ddbe83d4894156eb5bc46847dbb0abeeb85fb174be91ed9b87723ff23",
       "cli_usage": "python3 plugins/microsoft_exchange/microsoft_exchange_cve_2026_145693_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "microsoft_nemesiis",
+      "title": "Microsoft .NET Framework / IIS \"NemesIIS\" RCE Compliance Audit",
+      "description": "Passive version & header compliance check for Microsoft .NET Framework / IIS NemesIIS RCE (CVE-2026-142748, CVSS 9.8, actively exploited wormable flaw)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Microsoft .NET Framework 3.5, 4.6.2–4.8.1 on IIS (Dec 2026 Security Update)",
+      "patched_version": "",
+      "plugin_dir": "plugins/microsoft_nemesiis",
+      "script_path": "plugins/microsoft_nemesiis/microsoft_nemesiis_cve_2026_142748_audit.py",
+      "readme_path": "plugins/microsoft_nemesiis/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/microsoft_nemesiis/microsoft_nemesiis_cve_2026_142748_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/microsoft_nemesiis/README.md",
+      "sha256": "d7d4f90ac37a79d34be2701b2c182928d76420b3b783312d283a322da5569691",
+      "cli_usage": "python3 plugins/microsoft_nemesiis/microsoft_nemesiis_cve_2026_142748_audit.py --target <target>"
     },
     {
       "plugin_id": "mit_krb5",
