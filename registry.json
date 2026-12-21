@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 257,
-  "total_cves": 683,
+  "total_plugins": 260,
+  "total_cves": 692,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -1949,6 +1949,32 @@
       "cli_usage": "python3 plugins/laradashboard/laradashboard_cve_2026_137544_audit.py --target <target>"
     },
     {
+      "plugin_id": "linksys_velop_ln1100",
+      "title": "Linksys Velop LN1100 Firmware Multi-CVE Compliance Audit",
+      "description": "Passive firmware compliance check for Linksys Velop LN1100 command injection, path traversal, and BLE btsetup vulnerabilities (7 CVEs led by CVE-2026-156256, CVSS 10.0)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-156238",
+        "CVE-2026-156239",
+        "CVE-2026-156240",
+        "CVE-2026-156241",
+        "CVE-2026-156254",
+        "CVE-2026-156255",
+        "CVE-2026-156256"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "Linksys Velop LN1100 <= 1.0.9.216616 (1.0.1.213146, 1.0.8.216033, 1.0.9.216616) (7 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/linksys_velop_ln1100",
+      "script_path": "plugins/linksys_velop_ln1100/linksys_velop_ln1100_cve_2026_156256_audit.py",
+      "readme_path": "plugins/linksys_velop_ln1100/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/linksys_velop_ln1100/linksys_velop_ln1100_cve_2026_156256_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/linksys_velop_ln1100/README.md",
+      "sha256": "c85d4bee52a718f5dc9204d919707f75f61df2bc9dad4eab8d0c60991962aa93",
+      "cli_usage": "python3 plugins/linksys_velop_ln1100/linksys_velop_ln1100_cve_2026_156256_audit.py --target <target>"
+    },
+    {
       "plugin_id": "linux_kernel",
       "title": "Linux Kernel 21-CVE Critical Compliance Audit",
       "description": "Linux Kernel 21-CVE Passive Compliance Audit",
@@ -3116,6 +3142,26 @@
       "cli_usage": "python3 plugins/python_certifi/python_certifi_cve_2026_144304_audit.py --target <target>"
     },
     {
+      "plugin_id": "quantum_catdv",
+      "title": "Quantum CatDV Server Account Creation Restriction Audit",
+      "description": "Passive version compliance check for Quantum CatDV Server (Square Box CatDV) improper user account creation restriction (CVE-2026-156441, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-156441"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "Quantum CatDV Server < 10.8.1",
+      "patched_version": "",
+      "plugin_dir": "plugins/quantum_catdv",
+      "script_path": "plugins/quantum_catdv/quantum_catdv_cve_2026_156441_audit.py",
+      "readme_path": "plugins/quantum_catdv/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/quantum_catdv/quantum_catdv_cve_2026_156441_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/quantum_catdv/README.md",
+      "sha256": "fabd73fedf9335a5b4202f80e3c4e7073c6b75981d47034508bcdf3069c8bf5e",
+      "cli_usage": "python3 plugins/quantum_catdv/quantum_catdv_cve_2026_156441_audit.py --target <target>"
+    },
+    {
       "plugin_id": "question2answer",
       "title": "Question2Answer Password Recovery Compliance Audit",
       "description": "Passive version compliance check for Question2Answer weak password recovery vulnerability (CVE-2026-151064, CVSS 9.1)",
@@ -3236,6 +3282,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/redhat_openshift/README.md",
       "sha256": "2d4490fca28d1c0d15922d978b88bd73dc6f4449c5eac87090ce1ee908c29fdc",
       "cli_usage": "python3 plugins/redhat_openshift/redhat_openshift_cve_2026_140094_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "redhat_openshift_talm",
+      "title": "Red Hat OpenShift 4.16 TALM (cluster-group-upgrades-operator) Audit",
+      "description": "Red Hat OpenShift 4.16 TALM Compliance Audit (CVE-2026-155150)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-155150"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "Red Hat OpenShift Container Platform 4.16 CNF vRAN extras TALM (RHSA-2026:119742)",
+      "patched_version": "",
+      "plugin_dir": "plugins/redhat_openshift_talm",
+      "script_path": "plugins/redhat_openshift_talm/redhat_openshift_talm_cve_2026_155150_audit.py",
+      "readme_path": "plugins/redhat_openshift_talm/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/redhat_openshift_talm/redhat_openshift_talm_cve_2026_155150_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/redhat_openshift_talm/README.md",
+      "sha256": "68c45ca331c79ad263c01f4e8bf823fde3f5ab8d2aa6e95acfdb67bb263b1f39",
+      "cli_usage": "python3 plugins/redhat_openshift_talm/redhat_openshift_talm_cve_2026_155150_audit.py --target <target>"
     },
     {
       "plugin_id": "redhat_quay",
