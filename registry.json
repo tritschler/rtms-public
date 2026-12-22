@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 261,
-  "total_cves": 693,
+  "total_plugins": 264,
+  "total_cves": 696,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -2506,6 +2506,26 @@
       "cli_usage": "python3 plugins/nexus_repository/nexus_cve_2026_113373_audit.py --target <target>"
     },
     {
+      "plugin_id": "nexus_repository_token_invalidation",
+      "title": "Sonatype Nexus Repository 3 Token Invalidation Audit",
+      "description": "Passive version compliance check for Sonatype Nexus Repository 3 local user deletion bearer token invalidation flaw (CVE-2026-154392, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-154392"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "Sonatype Nexus Repository 3 3.0.0–3.98.x (< 3.99.0)",
+      "patched_version": "",
+      "plugin_dir": "plugins/nexus_repository_token_invalidation",
+      "script_path": "plugins/nexus_repository_token_invalidation/nexus_repository_token_invalidation_cve_2026_154392_audit.py",
+      "readme_path": "plugins/nexus_repository_token_invalidation/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nexus_repository_token_invalidation/nexus_repository_token_invalidation_cve_2026_154392_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nexus_repository_token_invalidation/README.md",
+      "sha256": "19adec29a30c0c605714e16a0577616bcf4d0058b75fead03d29579bc4c2cea5",
+      "cli_usage": "python3 plugins/nexus_repository_token_invalidation/nexus_repository_token_invalidation_cve_2026_154392_audit.py --target <target>"
+    },
+    {
       "plugin_id": "nginx",
       "title": "NGINX Open Source & NGINX Plus Version Compliance Audit",
       "description": "Passive version compliance check for NGINX (CVE-2026-121810..CVE-2026-123634).",
@@ -4085,6 +4105,26 @@
       "cli_usage": "python3 plugins/webmin/webmin_cve_2026_134639_audit.py --target <target>"
     },
     {
+      "plugin_id": "webmin_pam_auth",
+      "title": "Webmin MiniServ PAM Conversation Auth Bypass Audit",
+      "description": "Passive version compliance check for Webmin MiniServ PAM conversation authentication bypass vulnerability (CVE-2026-156569, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-156569"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Webmin <= 2.680 (< 2.681)",
+      "patched_version": "",
+      "plugin_dir": "plugins/webmin_pam_auth",
+      "script_path": "plugins/webmin_pam_auth/webmin_pam_auth_cve_2026_156569_audit.py",
+      "readme_path": "plugins/webmin_pam_auth/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/webmin_pam_auth/webmin_pam_auth_cve_2026_156569_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/webmin_pam_auth/README.md",
+      "sha256": "42950e94a11dd682b14b2919ec9dcca143442472e082b1251dcdb67ef9bbb010",
+      "cli_usage": "python3 plugins/webmin_pam_auth/webmin_pam_auth_cve_2026_156569_audit.py --target <target>"
+    },
+    {
       "plugin_id": "wing_ftp_server",
       "title": "Wing FTP Server Predictable Admin Session Token Audit",
       "description": "Passive version check for Wing FTP Server predictable admin session ID hijacking (CVE-2026-135171, CVSS 9.2)",
@@ -4324,6 +4364,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_booknetic/README.md",
       "sha256": "6745a32829fe9a6c67b70f769e45fe99cc6ae85f07e160262773a8407ee24ba7",
       "cli_usage": "python3 plugins/wordpress/wp_booknetic/wp_booknetic_cve_2026_138480_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wp_bricksforge",
+      "title": "Bricksforge Unauthenticated Arbitrary File Upload Audit",
+      "description": "Passive version compliance check for WordPress Bricksforge unauthenticated arbitrary file upload vulnerability (CVE-2026-147724, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-147724"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Bricksforge (bricksforge) <= 4.1.0",
+      "patched_version": "4.1.1+",
+      "plugin_dir": "plugins/wordpress/wp_bricksforge",
+      "script_path": "plugins/wordpress/wp_bricksforge/wp_bricksforge_cve_2026_147724_audit.py",
+      "readme_path": "plugins/wordpress/wp_bricksforge/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_bricksforge/wp_bricksforge_cve_2026_147724_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_bricksforge/README.md",
+      "sha256": "3ea19a4e5e6ff41c235e4d2722a51cfc86ffd60f7e7f466d2975fba4a2fadab2",
+      "cli_usage": "python3 plugins/wordpress/wp_bricksforge/wp_bricksforge_cve_2026_147724_audit.py --target <target>"
     },
     {
       "plugin_id": "wp_chatterbug_forms",

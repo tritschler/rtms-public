@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-260-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-692%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-263-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-695%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -153,6 +153,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Canonical LXD 9-CVE Host Escape & Isolation Bypass Compliance Audit** | **CVE-2026-153047** / **CVE-2026-153056** / **CVE-2026-153034** / **CVE-2026-127164** / **CVE-2026-153054** | `CRITICAL 9.9` | Canonical LXD `< 4.0.18`, `< 5.0.14`, `< 5.21.12`, `< 6.10.4` (9 CVEs) | [`plugins/canonical_lxd_host_escape/`](plugins/canonical_lxd_host_escape/) | `python plugins/canonical_lxd_host_escape/canonical_lxd_host_escape_cve_2026_153047_audit.py --target <target>` |
 | **Red Hat OpenShift 4.16 TALM (`cluster-group-upgrades-operator`) Audit** | **CVE-2026-155150** | `CRITICAL 9.9` | Red Hat OpenShift Container Platform `4.16` CNF vRAN extras TALM (`RHSA-2026:119742`) | [`plugins/redhat_openshift_talm/`](plugins/redhat_openshift_talm/) | `python plugins/redhat_openshift_talm/redhat_openshift_talm_cve_2026_155150_audit.py --target <target>` |
 | **Microsoft .NET Framework / IIS "NemesIIS" RCE Compliance Audit** | **CVE-2026-142748** | `CRITICAL 9.8` | Microsoft `.NET Framework` `3.5`, `4.6.2`–`4.8.1` on IIS (Dec 2026 Security Update) | [`plugins/microsoft_nemesiis/`](plugins/microsoft_nemesiis/) | `python plugins/microsoft_nemesiis/microsoft_nemesiis_cve_2026_142748_audit.py --target <target>` |
+| **Sonatype Nexus Repository 3 Token Invalidation Audit** | **CVE-2026-154392** | `CRITICAL 9.1` | Sonatype Nexus Repository 3 `3.0.0`–`3.98.x` (`< 3.99.0`) | [`plugins/nexus_repository_token_invalidation/`](plugins/nexus_repository_token_invalidation/) | `python plugins/nexus_repository_token_invalidation/nexus_repository_token_invalidation_cve_2026_154392_audit.py --target <target>` |
+| **Webmin MiniServ PAM Conversation Auth Bypass Audit** | **CVE-2026-156569** | `CRITICAL 9.3` | Webmin `<= 2.680` (`< 2.681`) | [`plugins/webmin_pam_auth/`](plugins/webmin_pam_auth/) | `python plugins/webmin_pam_auth/webmin_pam_auth_cve_2026_156569_audit.py --target <target>` |
 
 ---
 
@@ -228,8 +230,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 
 ---
 
-## 🌐 5. WordPress & WooCommerce Ecosystem (71 Plugins)
+## 🌐 5. WordPress & WooCommerce Ecosystem (72 Plugins)
 
-All 71 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
+All 72 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
 
 👉 **[Open the WordPress & WooCommerce Security Plugins Catalog (`plugins/wordpress/README.md`)](plugins/wordpress/README.md)**

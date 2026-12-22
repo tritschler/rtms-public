@@ -84,3 +84,4 @@ All plugins in this folder perform strictly **passive, non-intrusive** HTTP/HTTP
 | **VikAppointments Arbitrary File Upload Compliance Audit** | **CVE-2026-125284** | `CRITICAL 9.8` | VikAppointments Services Booking Calendar (`vikappointments`) `<= 1.2.23` | `1.2.24+` | [`wp_vikappointments/`](wp_vikappointments/) |
 | **LocalFonts Arbitrary File Upload Compliance Audit** | **CVE-2026-141463** | `CRITICAL 9.8` | LocalFonts (`localfonts`) `<= 2.0.1` | `2.0.2+` | [`wp_localfonts/`](wp_localfonts/) |
 | **WP Steam Auth Authentication Bypass Compliance Audit** | **CVE-2026-133427** | `CRITICAL 9.8` | WP Steam Auth (`wp-steam-auth`) `<= 0.6.4` | `0.6.5+` | [`wp_steam_auth/`](wp_steam_auth/) |
+| **Bricksforge Unauthenticated Arbitrary File Upload Audit** | **CVE-2026-147724** | `CRITICAL 9.8` | Bricksforge (`bricksforge`) `<= 4.1.0` | `4.1.1+` | [`wp_bricksforge/`](wp_bricksforge/) |
