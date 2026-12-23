@@ -4,7 +4,7 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 267,
+  "total_plugins": 268,
   "total_cves": 699,
   "plugins": [
     {
@@ -586,6 +586,24 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/citrix_netscaler/README.md",
       "sha256": "ac27a871d913acaec4d71bae07fe0798e665664c3c4aeaba8f3d98538e76abe4",
       "cli_usage": "python3 plugins/citrix_netscaler/citrix_netscaler_cve_2026_120869_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "cloudflare_dns_readiness",
+      "title": "Cloudflare 1.1.1.1 DNS Dependency & Readiness Audit",
+      "description": "Passive readiness audit detecting LAN/IoT devices or local DNS configs relying on Cloudflare 1.1.1.1 / 1.0.0.1 resolvers (DNS 53, DoT 853, DoH 443) ahead of service shutdown",
+      "domain": "enterprise",
+      "cves": [],
+      "severity": "CRITICAL",
+      "cvss": 9.0,
+      "affected_systems": "LAN/IoT .pcap captures & resolv.conf (1.1.1.1 / 1.0.0.1 IPv4/IPv6, DNS 53 / DoT 853 / DoH 443)",
+      "patched_version": "",
+      "plugin_dir": "plugins/cloudflare_dns_readiness",
+      "script_path": "plugins/cloudflare_dns_readiness/cloudflare_dns_readiness_audit.py",
+      "readme_path": "plugins/cloudflare_dns_readiness/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/cloudflare_dns_readiness/cloudflare_dns_readiness_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/cloudflare_dns_readiness/README.md",
+      "sha256": "336980fff8f64a9f654f07dbbb5550320192ed5bf9b8ebe6a213c2b2eae84a76",
+      "cli_usage": "python3 plugins/cloudflare_dns_readiness/cloudflare_dns_readiness_audit.py --target <target>"
     },
     {
       "plugin_id": "coder",

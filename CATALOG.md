@@ -1,7 +1,7 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-266-brightgreen.svg)](README.md)
+[![Plugins](https://img.shields.io/badge/Plugins-267-brightgreen.svg)](README.md)
 [![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-698%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
@@ -38,6 +38,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **HPE Integrated Lights-Out (iLO 5 / iLO 6 / iLO 7) IPMI-over-LAN Audit** | **CVE-2026-155706** | `CRITICAL 9.2` | HPE iLO 5 `1.35`–`3.22` (`< 3.23`), iLO 6 `1.10`–`1.79` (`< 1.80`), iLO 7 `1.19.00`–`1.25.02` (`< 1.27`) | [`plugins/hpe_ilo/`](plugins/hpe_ilo/) | `python plugins/hpe_ilo/hpe_ilo_cve_2026_155706_audit.py --target <target>` |
 | **DrayTek Vigor2960 Firmware Command Injection Compliance Audit** | **CVE-2026-155969** / **CVE-2026-155968** / **CVE-2026-155967** / **CVE-2026-155966** | `CRITICAL 9.4` | DrayTek Vigor2960 `<= 1.5.1.6` (`< 1.5.1.7`) (4 CVEs) | [`plugins/draytek_vigor2960/`](plugins/draytek_vigor2960/) | `python plugins/draytek_vigor2960/draytek_vigor2960_cve_2026_155969_audit.py --target <target>` |
 | **Linksys Velop LN1100 Firmware Multi-CVE Compliance Audit** | **CVE-2026-156256** / **CVE-2026-156255** / **CVE-2026-156254** / **CVE-2026-156241** / **CVE-2026-156240** | `CRITICAL 10.0` | Linksys Velop LN1100 `<= 1.0.9.216616` (`1.0.1.213146`, `1.0.8.216033`, `1.0.9.216616`) (7 CVEs) | [`plugins/linksys_velop_ln1100/`](plugins/linksys_velop_ln1100/) | `python plugins/linksys_velop_ln1100/linksys_velop_ln1100_cve_2026_156256_audit.py --target <target>` |
+| **Cloudflare `1.1.1.1` DNS Dependency & Readiness Audit** | **RTMS-DNS-CF-2027** | `MEDIUM` | LAN/IoT `.pcap` captures & `resolv.conf` (`1.1.1.1` / `1.0.0.1` IPv4/IPv6, DNS `53` / DoT `853` / DoH `443`) | [`plugins/cloudflare_dns_readiness/`](plugins/cloudflare_dns_readiness/) | `python plugins/cloudflare_dns_readiness/cloudflare_dns_readiness_audit.py --pcap <capture.pcap>` |
 
 ---
 
