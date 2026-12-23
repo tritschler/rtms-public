@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-263-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-695%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-266-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-698%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -155,6 +155,9 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Microsoft .NET Framework / IIS "NemesIIS" RCE Compliance Audit** | **CVE-2026-142748** | `CRITICAL 9.8` | Microsoft `.NET Framework` `3.5`, `4.6.2`–`4.8.1` on IIS (Dec 2026 Security Update) | [`plugins/microsoft_nemesiis/`](plugins/microsoft_nemesiis/) | `python plugins/microsoft_nemesiis/microsoft_nemesiis_cve_2026_142748_audit.py --target <target>` |
 | **Sonatype Nexus Repository 3 Token Invalidation Audit** | **CVE-2026-154392** | `CRITICAL 9.1` | Sonatype Nexus Repository 3 `3.0.0`–`3.98.x` (`< 3.99.0`) | [`plugins/nexus_repository_token_invalidation/`](plugins/nexus_repository_token_invalidation/) | `python plugins/nexus_repository_token_invalidation/nexus_repository_token_invalidation_cve_2026_154392_audit.py --target <target>` |
 | **Webmin MiniServ PAM Conversation Auth Bypass Audit** | **CVE-2026-156569** | `CRITICAL 9.3` | Webmin `<= 2.680` (`< 2.681`) | [`plugins/webmin_pam_auth/`](plugins/webmin_pam_auth/) | `python plugins/webmin_pam_auth/webmin_pam_auth_cve_2026_156569_audit.py --target <target>` |
+| **Grafana SQL Expressions Memory Corruption RCE Audit** | **CVE-2026-142621** | `CRITICAL 9.2` | Grafana `12.0.0`–`12.4.17`, `13.0.x < 13.0.16`, `13.1.x < 13.1.13`, `13.2.x < 13.2.9`, `13.3.x < 13.3.4`, `13.4.0` | [`plugins/grafana/`](plugins/grafana/) | `python plugins/grafana/grafana_cve_2026_142621_audit.py --target <target>` |
+| **Proxmox VE SDN `libpve-network-api-perl` Command Injection Audit** | **CVE-2026-158251** | `CRITICAL 9.4` | Proxmox VE `libpve-network-api-perl < 1.6.16` | [`plugins/proxmox_ve/`](plugins/proxmox_ve/) | `python plugins/proxmox_ve/proxmox_ve_cve_2026_158251_audit.py --target <target>` |
+| **Camunda 8 Zeebe Cluster Transport Deserialization Audit** | **CVE-2026-77229** | `CRITICAL 9.2` | Camunda `8.9.0`–`8.9.17` (`< 8.9.18`), `8.10.0-alpha4`–`8.10.0-alpha5` | [`plugins/camunda_zeebe/`](plugins/camunda_zeebe/) | `python plugins/camunda_zeebe/camunda_zeebe_cve_2026_77229_audit.py --target <target>` |
 
 ---
 

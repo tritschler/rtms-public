@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 264,
-  "total_cves": 696,
+  "total_plugins": 267,
+  "total_cves": 699,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -468,6 +468,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/camunda/README.md",
       "sha256": "12101e03815190b6882558bc79d3213be21ca65878b673dee97c47ef4d9f87cc",
       "cli_usage": "python3 plugins/camunda/camunda_cve_2026_77230_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "camunda_zeebe",
+      "title": "Camunda 8 Zeebe Cluster Transport Deserialization Audit",
+      "description": "Passive version compliance check for Camunda 8 Zeebe cluster transport insecure deserialization vulnerability (CVE-2026-77229, CVSS 9.2)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-77229"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "Camunda 8.9.0–8.9.17 (< 8.9.18), 8.10.0-alpha4–8.10.0-alpha5",
+      "patched_version": "",
+      "plugin_dir": "plugins/camunda_zeebe",
+      "script_path": "plugins/camunda_zeebe/camunda_zeebe_cve_2026_77229_audit.py",
+      "readme_path": "plugins/camunda_zeebe/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/camunda_zeebe/camunda_zeebe_cve_2026_77229_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/camunda_zeebe/README.md",
+      "sha256": "d96415c14f933e2ef6ad94875eca791c8141c9a3c3d68281ad0fcfc751eed584",
+      "cli_usage": "python3 plugins/camunda_zeebe/camunda_zeebe_cve_2026_77229_audit.py --target <target>"
     },
     {
       "plugin_id": "canonical_lxd",
@@ -1546,6 +1566,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/google_gemini_cli/README.md",
       "sha256": "f47d149dc5232746c3c21f67ad1ac310c411d5d014fc41cc1bc2f1f01afd1306",
       "cli_usage": "python3 plugins/google_gemini_cli/google_gemini_cli_cve_2026_85259_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "grafana",
+      "title": "Grafana SQL Expressions Memory Corruption RCE Audit",
+      "description": "Passive version compliance check for Grafana SQL expressions race condition memory corruption RCE vulnerability (CVE-2026-142621, CVSS 9.2)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-142621"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "Grafana 12.0.0–12.4.17, 13.0.x < 13.0.16, 13.1.x < 13.1.13, 13.2.x < 13.2.9, 13.3.x < 13.3.4, 13.4.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/grafana",
+      "script_path": "plugins/grafana/grafana_cve_2026_142621_audit.py",
+      "readme_path": "plugins/grafana/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/grafana/grafana_cve_2026_142621_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/grafana/README.md",
+      "sha256": "d7bb9c77c79085e66cc49779daa1b6a6f4846de4fe773b870683b875211447bc",
+      "cli_usage": "python3 plugins/grafana/grafana_cve_2026_142621_audit.py --target <target>"
     },
     {
       "plugin_id": "hcl_commerce",
@@ -3140,6 +3180,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/postgres_enterprise_manager/README.md",
       "sha256": "532c7364460a2a5e2c30ef22e592f63a371d0d406fc57bd867475484f653dc28",
       "cli_usage": "python3 plugins/postgres_enterprise_manager/postgres_enterprise_manager_cve_2026_132660_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "proxmox_ve",
+      "title": "Proxmox VE SDN libpve-network-api-perl Command Injection Audit",
+      "description": "Passive version compliance check for Proxmox VE libpve-network-api-perl SDN OS command injection vulnerability (CVE-2026-158251, CVSS 9.4)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-158251"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.4,
+      "affected_systems": "Proxmox VE libpve-network-api-perl < 1.6.16",
+      "patched_version": "",
+      "plugin_dir": "plugins/proxmox_ve",
+      "script_path": "plugins/proxmox_ve/proxmox_ve_cve_2026_158251_audit.py",
+      "readme_path": "plugins/proxmox_ve/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/proxmox_ve/proxmox_ve_cve_2026_158251_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/proxmox_ve/README.md",
+      "sha256": "34fc5dade8274358e3eb984d1080fdbcd4b485ece90bfa1acb5dd76a733c3af7",
+      "cli_usage": "python3 plugins/proxmox_ve/proxmox_ve_cve_2026_158251_audit.py --target <target>"
     },
     {
       "plugin_id": "pulp_python",
