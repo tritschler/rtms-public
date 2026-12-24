@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-267-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-698%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-270-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-701%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -159,6 +159,9 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Grafana SQL Expressions Memory Corruption RCE Audit** | **CVE-2026-142621** | `CRITICAL 9.2` | Grafana `12.0.0`–`12.4.17`, `13.0.x < 13.0.16`, `13.1.x < 13.1.13`, `13.2.x < 13.2.9`, `13.3.x < 13.3.4`, `13.4.0` | [`plugins/grafana/`](plugins/grafana/) | `python plugins/grafana/grafana_cve_2026_142621_audit.py --target <target>` |
 | **Proxmox VE SDN `libpve-network-api-perl` Command Injection Audit** | **CVE-2026-158251** | `CRITICAL 9.4` | Proxmox VE `libpve-network-api-perl < 1.6.16` | [`plugins/proxmox_ve/`](plugins/proxmox_ve/) | `python plugins/proxmox_ve/proxmox_ve_cve_2026_158251_audit.py --target <target>` |
 | **Camunda 8 Zeebe Cluster Transport Deserialization Audit** | **CVE-2026-77229** | `CRITICAL 9.2` | Camunda `8.9.0`–`8.9.17` (`< 8.9.18`), `8.10.0-alpha4`–`8.10.0-alpha5` | [`plugins/camunda_zeebe/`](plugins/camunda_zeebe/) | `python plugins/camunda_zeebe/camunda_zeebe_cve_2026_77229_audit.py --target <target>` |
+| **Forgejo Pull Request Base-Ref Workflow Execution Audit** | **CVE-2026-159194** | `CRITICAL 9.9` | Forgejo `< 15.0.15`, `16.x`, `17.x < 17.0.5` | [`plugins/forgejo/`](plugins/forgejo/) | `python plugins/forgejo/forgejo_cve_2026_159194_audit.py --target <target>` |
+| **Open WebUI Terminal Preview Proxy Path Normalization Audit** | **CVE-2026-154786** | `CRITICAL 9.6` | Open WebUI `0.13.0`–`0.13.4` (`< 0.13.5`) | [`plugins/open_webui/`](plugins/open_webui/) | `python plugins/open_webui/open_webui_cve_2026_154786_audit.py --target <target>` |
+| **Milvus Management Config Alteration Auth Audit** | **CVE-2026-158813** | `CRITICAL 9.3` | Milvus `2.6.16`–`2.6.24` (`< 2.6.25`), `3.0.0`–`3.0.2` (`< 3.0.3`) | [`plugins/milvus/`](plugins/milvus/) | `python plugins/milvus/milvus_cve_2026_158813_audit.py --target <target>` |
 
 ---
 

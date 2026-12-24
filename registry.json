@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 268,
-  "total_cves": 699,
+  "total_plugins": 271,
+  "total_cves": 702,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -1100,6 +1100,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/fleetdm/README.md",
       "sha256": "92acf8a1abb83da9ad5572d6a61a816ab3d88630a090954ae833f2362dcebad2",
       "cli_usage": "python3 plugins/fleetdm/fleetdm_cve_2026_130759_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "forgejo",
+      "title": "Forgejo Pull Request Base-Ref Workflow Execution Audit",
+      "description": "Passive version compliance check for Forgejo pull_request_target base-ref workflow execution vulnerability (CVE-2026-159194, CVSS 9.9)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-159194"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "Forgejo < 15.0.15, 16.x, 17.x < 17.0.5",
+      "patched_version": "",
+      "plugin_dir": "plugins/forgejo",
+      "script_path": "plugins/forgejo/forgejo_cve_2026_159194_audit.py",
+      "readme_path": "plugins/forgejo/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/forgejo/forgejo_cve_2026_159194_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/forgejo/README.md",
+      "sha256": "612b363379049d627925c4a28e9fa419716e9f290e9d315b1a0f50fb4ddd4221",
+      "cli_usage": "python3 plugins/forgejo/forgejo_cve_2026_159194_audit.py --target <target>"
     },
     {
       "plugin_id": "fortianalyzer",
@@ -2360,6 +2380,26 @@
       "cli_usage": "python3 plugins/microsoft_nemesiis/microsoft_nemesiis_cve_2026_142748_audit.py --target <target>"
     },
     {
+      "plugin_id": "milvus",
+      "title": "Milvus Management Config Alteration Auth Audit",
+      "description": "Passive version compliance check for Milvus HandleAlterConfig missing authentication vulnerability (CVE-2026-158813, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-158813"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Milvus 2.6.16–2.6.24 (< 2.6.25), 3.0.0–3.0.2 (< 3.0.3)",
+      "patched_version": "",
+      "plugin_dir": "plugins/milvus",
+      "script_path": "plugins/milvus/milvus_cve_2026_158813_audit.py",
+      "readme_path": "plugins/milvus/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/milvus/milvus_cve_2026_158813_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/milvus/README.md",
+      "sha256": "afb8bd0dccc1d7730e866d9ffdbcac43d26ad24f09e5830c0b8313acf6231c3d",
+      "cli_usage": "python3 plugins/milvus/milvus_cve_2026_158813_audit.py --target <target>"
+    },
+    {
       "plugin_id": "mit_krb5",
       "title": "MIT Kerberos 5 (krb5 / kadmind) Password-Change Compliance Audit",
       "description": "Passive version compliance check for MIT Kerberos 5 (krb5 / kadmind) password-change vulnerability (CVE-2026-155441, CVSS 9.9)",
@@ -2685,6 +2725,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/onlyoffice_workspace/README.md",
       "sha256": "41e513a0924cd255257574adec4ae46edec8c725ec84e0c48c39f40b27ebc21e",
       "cli_usage": "python3 plugins/onlyoffice_workspace/onlyoffice_workspace_cve_2026_142118_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "open_webui",
+      "title": "Open WebUI Terminal Preview Proxy Path Normalization Audit",
+      "description": "Passive version compliance check for Open WebUI terminal preview proxy path normalization vulnerability (CVE-2026-154786, CVSS 9.6)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-154786"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.6,
+      "affected_systems": "Open WebUI 0.13.0–0.13.4 (< 0.13.5)",
+      "patched_version": "",
+      "plugin_dir": "plugins/open_webui",
+      "script_path": "plugins/open_webui/open_webui_cve_2026_154786_audit.py",
+      "readme_path": "plugins/open_webui/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/open_webui/open_webui_cve_2026_154786_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/open_webui/README.md",
+      "sha256": "c597813f11ca76b1c153a54fe228c792537179be9a09e14c0346b509e6936ab4",
+      "cli_usage": "python3 plugins/open_webui/open_webui_cve_2026_154786_audit.py --target <target>"
     },
     {
       "plugin_id": "openam",
