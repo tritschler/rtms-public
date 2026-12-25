@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 271,
-  "total_cves": 702,
+  "total_plugins": 274,
+  "total_cves": 705,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -303,6 +303,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/arangodb/README.md",
       "sha256": "e09e9828e418381ed8b3a028bc11bfcbb5199328c85c3b43471bc146138b3411",
       "cli_usage": "python3 plugins/arangodb/arangodb_cve_2026_126755_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "argocd",
+      "title": "Argo CD Repo-Server Symlink Traversal Compliance Audit",
+      "description": "Passive version compliance check for Argo CD repo-server / commit-server symlink traversal into .git directory (CVE-2026-159562, CVSS 9.4)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-159562"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.4,
+      "affected_systems": "Argo CD 1.8.0–3.4.18, 3.5.0–3.5.12, 3.6.0–3.6.6 (< 3.4.19 / < 3.5.13 / < 3.6.7)",
+      "patched_version": "",
+      "plugin_dir": "plugins/argocd",
+      "script_path": "plugins/argocd/argocd_cve_2026_159562_audit.py",
+      "readme_path": "plugins/argocd/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/argocd/argocd_cve_2026_159562_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/argocd/README.md",
+      "sha256": "a71319e0f3c11838be48c1608d3b0f769d8cc8106690ff49d25082f126db5af9",
+      "cli_usage": "python3 plugins/argocd/argocd_cve_2026_159562_audit.py --target <target>"
     },
     {
       "plugin_id": "arize_phoenix",
@@ -706,6 +726,26 @@
       "cli_usage": "python3 plugins/databasement/databasement_cve_2026_138223_audit.py --target <target>"
     },
     {
+      "plugin_id": "dell_system_update",
+      "title": "Dell System Update Stack-Based Buffer Overflow Audit",
+      "description": "Passive version compliance check for Dell System Update stack-based buffer overflow vulnerability (CVE-2026-128955, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-128955"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Dell System Update < 2.3.0.2",
+      "patched_version": "",
+      "plugin_dir": "plugins/dell_system_update",
+      "script_path": "plugins/dell_system_update/dell_system_update_cve_2026_128955_audit.py",
+      "readme_path": "plugins/dell_system_update/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dell_system_update/dell_system_update_cve_2026_128955_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dell_system_update/README.md",
+      "sha256": "0ce2ada26be89a400017d19fca5f9d39238bec5f6fda6059f7fbbb9ee563cb8f",
+      "cli_usage": "python3 plugins/dell_system_update/dell_system_update_cve_2026_128955_audit.py --target <target>"
+    },
+    {
       "plugin_id": "direk_smart_portal",
       "title": "Direk Tech Smart Portal AD Domain Admins Authorization Audit",
       "description": "Passive version check for Direk Tech Smart Portal missing authorization (CVE-2026-137706, CVSS 9.4)",
@@ -1034,6 +1074,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/f5_bigip/README.md",
       "sha256": "70c91fb068eaceba315e68fd5b878fb50d6adfc5943e86f8d96dd6c656be534e",
       "cli_usage": "python3 plugins/f5_bigip/f5_bigip_cve_2026_123637_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "facilemanager",
+      "title": "facileManager Client Registration SQL Injection Audit",
+      "description": "Passive version compliance check for facileManager client registration SQL injection vulnerability (CVE-2026-159443, CVSS 10.0)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-159443"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "facileManager < 6.0.11",
+      "patched_version": "",
+      "plugin_dir": "plugins/facilemanager",
+      "script_path": "plugins/facilemanager/facilemanager_cve_2026_159443_audit.py",
+      "readme_path": "plugins/facilemanager/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/facilemanager/facilemanager_cve_2026_159443_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/facilemanager/README.md",
+      "sha256": "c45181392ff1d0f64e0ed55099d13c47d1f973252d5935f45adb04b85bf7ad97",
+      "cli_usage": "python3 plugins/facilemanager/facilemanager_cve_2026_159443_audit.py --target <target>"
     },
     {
       "plugin_id": "fastify",

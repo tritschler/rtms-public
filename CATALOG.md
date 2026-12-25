@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-270-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-701%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-273-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-704%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -162,6 +162,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Forgejo Pull Request Base-Ref Workflow Execution Audit** | **CVE-2026-159194** | `CRITICAL 9.9` | Forgejo `< 15.0.15`, `16.x`, `17.x < 17.0.5` | [`plugins/forgejo/`](plugins/forgejo/) | `python plugins/forgejo/forgejo_cve_2026_159194_audit.py --target <target>` |
 | **Open WebUI Terminal Preview Proxy Path Normalization Audit** | **CVE-2026-154786** | `CRITICAL 9.6` | Open WebUI `0.13.0`–`0.13.4` (`< 0.13.5`) | [`plugins/open_webui/`](plugins/open_webui/) | `python plugins/open_webui/open_webui_cve_2026_154786_audit.py --target <target>` |
 | **Milvus Management Config Alteration Auth Audit** | **CVE-2026-158813** | `CRITICAL 9.3` | Milvus `2.6.16`–`2.6.24` (`< 2.6.25`), `3.0.0`–`3.0.2` (`< 3.0.3`) | [`plugins/milvus/`](plugins/milvus/) | `python plugins/milvus/milvus_cve_2026_158813_audit.py --target <target>` |
+| **Argo CD Repo-Server Symlink Traversal Compliance Audit** | **CVE-2026-159562** | `CRITICAL 9.4` | Argo CD `1.8.0`–`3.4.18`, `3.5.0`–`3.5.12`, `3.6.0`–`3.6.6` (`< 3.4.19` / `< 3.5.13` / `< 3.6.7`) | [`plugins/argocd/`](plugins/argocd/) | `python plugins/argocd/argocd_cve_2026_159562_audit.py --target <target>` |
+| **Dell System Update Stack-Based Buffer Overflow Audit** | **CVE-2026-128955** | `CRITICAL 9.8` | Dell System Update `< 2.3.0.2` | [`plugins/dell_system_update/`](plugins/dell_system_update/) | `python plugins/dell_system_update/dell_system_update_cve_2026_128955_audit.py --target <target>` |
 
 ---
 
@@ -234,6 +236,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Mitel MiCollab & MiVB SVI Multi-CVE Critical Compliance Audit** | **CVE-2026-155120** / **CVE-2026-155121** / **CVE-2026-146868** / **CVE-2026-155119** / **CVE-2026-146888** | `CRITICAL 10.0` | Mitel MiCollab `<= 10.3.0.18` (`< 10.3.0.105` / `10.3 HF1`) & MiVB SVI `< R2.1.0.9-6` (6 CVEs) | [`plugins/mitel_micollab/`](plugins/mitel_micollab/) | `python plugins/mitel_micollab/mitel_micollab_cve_2026_155120_audit.py --target <target>` |
 | **Snipe-IT Remote-User Auth Bypass & CSS Sanitizer Compliance Audit** | **CVE-2026-156125** / **CVE-2026-156144** | `CRITICAL 9.3` | Grokability Snipe-IT `< 8.8.1` (2 CVEs) | [`plugins/snipe_it_auth_bypass/`](plugins/snipe_it_auth_bypass/) | `python plugins/snipe_it_auth_bypass/snipe_it_auth_bypass_cve_2026_156125_audit.py --target <target>` |
 | **Quantum CatDV Server Account Creation Restriction Audit** | **CVE-2026-156441** | `CRITICAL 9.1` | Quantum CatDV Server `< 10.8.1` | [`plugins/quantum_catdv/`](plugins/quantum_catdv/) | `python plugins/quantum_catdv/quantum_catdv_cve_2026_156441_audit.py --target <target>` |
+| **facileManager Client Registration SQL Injection Audit** | **CVE-2026-159443** | `CRITICAL 10.0` | facileManager `< 6.0.11` | [`plugins/facilemanager/`](plugins/facilemanager/) | `python plugins/facilemanager/facilemanager_cve_2026_159443_audit.py --target <target>` |
 
 ---
 
