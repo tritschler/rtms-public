@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 274,
-  "total_cves": 705,
+  "total_plugins": 277,
+  "total_cves": 709,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -365,6 +365,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/artex/README.md",
       "sha256": "4945af15107eb235ff4f0d8294fe91446ef068f5094fdaf9e1bfa482c53cca0e",
       "cli_usage": "python3 plugins/artex/artex_cve_2026_140365_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "authentik",
+      "title": "authentik OAuth2 JWT & Proxy Outpost Auth Bypass Audit",
+      "description": "Passive version compliance check for authentik OAuth2 federated JWT and proxy outpost forward-auth authentication bypass (CVE-2026-160087, CVE-2026-160086, CVSS 9.4)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-160086",
+        "CVE-2026-160087"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.4,
+      "affected_systems": "authentik < 2026.5.9, 2026.8.0–2026.8.6 (< 2026.8.7) (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/authentik",
+      "script_path": "plugins/authentik/authentik_cve_2026_160087_audit.py",
+      "readme_path": "plugins/authentik/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/authentik/authentik_cve_2026_160087_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/authentik/README.md",
+      "sha256": "afe6e73b435305b1c5bd2e78195a424104c2f6bc13f95b23f6bf5a8d5c9a30e3",
+      "cli_usage": "python3 plugins/authentik/authentik_cve_2026_160087_audit.py --target <target>"
     },
     {
       "plugin_id": "azul_payara",
@@ -3166,6 +3187,26 @@
       "cli_usage": "python3 plugins/pgbouncer/pgbouncer_cve_2026_145683_audit.py --target <target>"
     },
     {
+      "plugin_id": "pgx",
+      "title": "jackc/pgx PostgreSQL Driver TLS Validation Audit",
+      "description": "Passive version compliance check for jackc/pgx Go PostgreSQL driver TLS certificate validation vulnerability (CVE-2026-160082, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-160082"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "jackc/pgx 5.0.0–5.13.x (< 5.14.0)",
+      "patched_version": "",
+      "plugin_dir": "plugins/pgx",
+      "script_path": "plugins/pgx/pgx_cve_2026_160082_audit.py",
+      "readme_path": "plugins/pgx/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/pgx/pgx_cve_2026_160082_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/pgx/README.md",
+      "sha256": "acdc904a61f6a269fd7b2f043f07ee2825e408c48b7d30beb83dc59e8c498f9b",
+      "cli_usage": "python3 plugins/pgx/pgx_cve_2026_160082_audit.py --target <target>"
+    },
+    {
       "plugin_id": "php2shell",
       "title": "PHP Core Stale Global State RCE Audit (PHP2Shell)",
       "description": "PHP Core Stale Global State RCE Audit (PHP2Shell)",
@@ -3581,6 +3622,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/redpanda_connect/README.md",
       "sha256": "5604397f3a3d37f611d903bbea0d34191b7a00042d9d6a43396b3c336684b434",
       "cli_usage": "python3 plugins/redpanda_connect/redpanda_connect_cve_2026_123270_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "rsa_auth_manager",
+      "title": "RSA Authentication Manager CT-KIP RCE Compliance Audit",
+      "description": "Passive version compliance check for RSA Authentication Manager CT-KIP web service unauthenticated RCE vulnerability (CVE-2026-103052, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-103052"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "RSA Authentication Manager < 8.7 SP2 P8, 8.8 < 8.8 P5, 8.9 < 8.9 P4",
+      "patched_version": "",
+      "plugin_dir": "plugins/rsa_auth_manager",
+      "script_path": "plugins/rsa_auth_manager/rsa_auth_manager_cve_2026_103052_audit.py",
+      "readme_path": "plugins/rsa_auth_manager/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/rsa_auth_manager/rsa_auth_manager_cve_2026_103052_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/rsa_auth_manager/README.md",
+      "sha256": "15bc60ae86834d907e4f342fc8ec63d12b5666eefd271b46944ba62c906a937a",
+      "cli_usage": "python3 plugins/rsa_auth_manager/rsa_auth_manager_cve_2026_103052_audit.py --target <target>"
     },
     {
       "plugin_id": "sap_cloud_sdk_js",

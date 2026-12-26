@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-273-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-704%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-276-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-708%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -66,6 +66,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Better Auth & `@better-auth/electron` Auth Bypass Compliance Audit** | **CVE-2026-150674** / **CVE-2026-150675** | `CRITICAL 9.1` | `better-auth` `1.3.7`–`< 1.7.16` & `1.8.0-beta.0`–`< 1.8.0-beta.5`; `@better-auth/electron` `1.5.0-beta.12`–`< 1.7.16` & `1.8.0-beta.0`–`< 1.8.0-beta.5` (2 CVEs) | [`plugins/better_auth/`](plugins/better_auth/) | `python plugins/better_auth/better_auth_cve_2026_150674_audit.py --target <target>` |
 | **Keycloak / Red Hat Build of Keycloak IdP Broker Auth Bypass Audit** | **CVE-2026-127227** | `CRITICAL 9.6` | Keycloak / Red Hat Build of Keycloak `26.4` (`< 26.5.0`), RH-SSO `7.x` (`7.6`) | [`plugins/keycloak_idp_broker/`](plugins/keycloak_idp_broker/) | `python plugins/keycloak_idp_broker/keycloak_idp_broker_cve_2026_127227_audit.py --target <target>` |
 | **MIT Kerberos 5 (`krb5` / `kadmind`) Password-Change Compliance Audit** | **CVE-2026-155441** | `CRITICAL 9.9` | MIT krb5 `1.22.4` (`< 1.22.5`) | [`plugins/mit_krb5/`](plugins/mit_krb5/) | `python plugins/mit_krb5/mit_krb5_cve_2026_155441_audit.py --target <target>` |
+| **authentik OAuth2 JWT & Proxy Outpost Auth Bypass Audit** | **CVE-2026-160087** / **CVE-2026-160086** | `CRITICAL 9.4` | authentik `< 2026.5.9`, `2026.8.0`–`2026.8.6` (`< 2026.8.7`) (2 CVEs) | [`plugins/authentik/`](plugins/authentik/) | `python plugins/authentik/authentik_cve_2026_160087_audit.py --target <target>` |
+| **RSA Authentication Manager CT-KIP RCE Compliance Audit** | **CVE-2026-103052** | `CRITICAL 9.8` | RSA Authentication Manager `< 8.7 SP2 P8`, `8.8 < 8.8 P5`, `8.9 < 8.9 P4` | [`plugins/rsa_auth_manager/`](plugins/rsa_auth_manager/) | `python plugins/rsa_auth_manager/rsa_auth_manager_cve_2026_103052_audit.py --target <target>` |
 
 ---
 
@@ -164,6 +166,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Milvus Management Config Alteration Auth Audit** | **CVE-2026-158813** | `CRITICAL 9.3` | Milvus `2.6.16`–`2.6.24` (`< 2.6.25`), `3.0.0`–`3.0.2` (`< 3.0.3`) | [`plugins/milvus/`](plugins/milvus/) | `python plugins/milvus/milvus_cve_2026_158813_audit.py --target <target>` |
 | **Argo CD Repo-Server Symlink Traversal Compliance Audit** | **CVE-2026-159562** | `CRITICAL 9.4` | Argo CD `1.8.0`–`3.4.18`, `3.5.0`–`3.5.12`, `3.6.0`–`3.6.6` (`< 3.4.19` / `< 3.5.13` / `< 3.6.7`) | [`plugins/argocd/`](plugins/argocd/) | `python plugins/argocd/argocd_cve_2026_159562_audit.py --target <target>` |
 | **Dell System Update Stack-Based Buffer Overflow Audit** | **CVE-2026-128955** | `CRITICAL 9.8` | Dell System Update `< 2.3.0.2` | [`plugins/dell_system_update/`](plugins/dell_system_update/) | `python plugins/dell_system_update/dell_system_update_cve_2026_128955_audit.py --target <target>` |
+| **`jackc/pgx` PostgreSQL Driver TLS Validation Audit** | **CVE-2026-160082** | `CRITICAL 9.1` | `jackc/pgx` `5.0.0`–`5.13.x` (`< 5.14.0`) | [`plugins/pgx/`](plugins/pgx/) | `python plugins/pgx/pgx_cve_2026_160082_audit.py --target <target>` |
 
 ---
 
