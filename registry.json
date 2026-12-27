@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 277,
-  "total_cves": 709,
+  "total_plugins": 280,
+  "total_cves": 712,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -2625,6 +2625,26 @@
       "cli_usage": "python3 plugins/mysql/mysql_cve_2026_114952_audit.py --target <target>"
     },
     {
+      "plugin_id": "mysqlconnector",
+      "title": "MySqlConnector TLS Certificate Validation Audit",
+      "description": "Passive version compliance check for MySqlConnector .NET driver TLS certificate validation vulnerability (CVE-2026-160212, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-160212"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "MySqlConnector 2.4.0–< 3.1.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/mysqlconnector",
+      "script_path": "plugins/mysqlconnector/mysqlconnector_cve_2026_160212_audit.py",
+      "readme_path": "plugins/mysqlconnector/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mysqlconnector/mysqlconnector_cve_2026_160212_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/mysqlconnector/README.md",
+      "sha256": "ee93c019d5f67a2c80a4fd2c8c068fd30c31cb75cf4b03a75d3f02b8048a4119",
+      "cli_usage": "python3 plugins/mysqlconnector/mysqlconnector_cve_2026_160212_audit.py --target <target>"
+    },
+    {
       "plugin_id": "nable_ncentral",
       "title": "N-able N-central RMM Authentication & Command Audit",
       "description": "N-able N-central RMM Authentication & Command Audit",
@@ -2933,6 +2953,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/openjdk/README.md",
       "sha256": "55b0727cf4eff3172be82548c6ff46227bf72e4b098ce5274723da7a3d9abb14",
       "cli_usage": "python3 plugins/openjdk/openjdk_cve_2026_114938_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "opensign",
+      "title": "OpenSign Authentication Bypass Audit",
+      "description": "Passive version compliance check for OpenSign authentication bypass vulnerability (CVE-2026-160414, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-160414"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "OpenSign <= 3.3.3 (< 3.3.4)",
+      "patched_version": "",
+      "plugin_dir": "plugins/opensign",
+      "script_path": "plugins/opensign/opensign_cve_2026_160414_audit.py",
+      "readme_path": "plugins/opensign/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/opensign/opensign_cve_2026_160414_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/opensign/README.md",
+      "sha256": "ec4d24afe957a84c38a21e7ddd37a3ce384c74b41488fdd43ca8dfd90a059a16",
+      "cli_usage": "python3 plugins/opensign/opensign_cve_2026_160414_audit.py --target <target>"
     },
     {
       "plugin_id": "oracle_access_manager",
@@ -5865,6 +5905,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xen_orchestra/README.md",
       "sha256": "a374bafd2c91c25b67862f8032bb4c22850c5c3314b8c81e353e7cb5d3460341",
       "cli_usage": "python3 plugins/xen_orchestra/xen_orchestra_cve_2026_133469_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "xmlseclibs",
+      "title": "xmlseclibs XML Signature Verification Audit",
+      "description": "Passive version compliance check for robrichards/xmlseclibs XML signature verification bypass vulnerability (CVE-2026-160417, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-160417"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "robrichards/xmlseclibs < 3.2.1, 4.0.0–< 5.0.3",
+      "patched_version": "",
+      "plugin_dir": "plugins/xmlseclibs",
+      "script_path": "plugins/xmlseclibs/xmlseclibs_cve_2026_160417_audit.py",
+      "readme_path": "plugins/xmlseclibs/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xmlseclibs/xmlseclibs_cve_2026_160417_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/xmlseclibs/README.md",
+      "sha256": "8ae6c8a46b0c86c642c09ab5b88c6b5387d3844833d547d3f26ef5def669aabb",
+      "cli_usage": "python3 plugins/xmlseclibs/xmlseclibs_cve_2026_160417_audit.py --target <target>"
     },
     {
       "plugin_id": "xwiki",
