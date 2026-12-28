@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-279-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-711%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-282-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-714%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -69,6 +69,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **authentik OAuth2 JWT & Proxy Outpost Auth Bypass Audit** | **CVE-2026-160087** / **CVE-2026-160086** | `CRITICAL 9.4` | authentik `< 2026.5.9`, `2026.8.0`–`2026.8.6` (`< 2026.8.7`) (2 CVEs) | [`plugins/authentik/`](plugins/authentik/) | `python plugins/authentik/authentik_cve_2026_160087_audit.py --target <target>` |
 | **RSA Authentication Manager CT-KIP RCE Compliance Audit** | **CVE-2026-103052** | `CRITICAL 9.8` | RSA Authentication Manager `< 8.7 SP2 P8`, `8.8 < 8.8 P5`, `8.9 < 8.9 P4` | [`plugins/rsa_auth_manager/`](plugins/rsa_auth_manager/) | `python plugins/rsa_auth_manager/rsa_auth_manager_cve_2026_103052_audit.py --target <target>` |
 | **xmlseclibs XML Signature Verification Audit** | **CVE-2026-160417** | `CRITICAL 9.1` | `robrichards/xmlseclibs` `< 3.2.1`, `4.0.0`–`< 5.0.3` | [`plugins/xmlseclibs/`](plugins/xmlseclibs/) | `python plugins/xmlseclibs/xmlseclibs_cve_2026_160417_audit.py --target <target>` |
+| **ITfoxtec.Identity.Saml2 Signature Verification Audit** | **CVE-2026-160694** | `CRITICAL 9.1` | `ITfoxtec.Identity.Saml2` (`MvcCore` / `Mvc`) `< 4.23.1` | [`plugins/itfoxtec_identity_saml2/`](plugins/itfoxtec_identity_saml2/) | `python plugins/itfoxtec_identity_saml2/itfoxtec_identity_saml2_cve_2026_160694_audit.py --target <target>` |
 
 ---
 
@@ -169,6 +170,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Dell System Update Stack-Based Buffer Overflow Audit** | **CVE-2026-128955** | `CRITICAL 9.8` | Dell System Update `< 2.3.0.2` | [`plugins/dell_system_update/`](plugins/dell_system_update/) | `python plugins/dell_system_update/dell_system_update_cve_2026_128955_audit.py --target <target>` |
 | **`jackc/pgx` PostgreSQL Driver TLS Validation Audit** | **CVE-2026-160082** | `CRITICAL 9.1` | `jackc/pgx` `5.0.0`–`5.13.x` (`< 5.14.0`) | [`plugins/pgx/`](plugins/pgx/) | `python plugins/pgx/pgx_cve_2026_160082_audit.py --target <target>` |
 | **MySqlConnector TLS Certificate Validation Audit** | **CVE-2026-160212** | `CRITICAL 9.1` | `MySqlConnector` `2.4.0`–`< 3.1.0` | [`plugins/mysqlconnector/`](plugins/mysqlconnector/) | `python plugins/mysqlconnector/mysqlconnector_cve_2026_160212_audit.py --target <target>` |
+| **sshpiper Authentication Bypass Audit** | **CVE-2026-160651** | `CRITICAL 10.0` | `sshpiper` `< 1.6.4` (`kubernetes` / `yaml` plugins) | [`plugins/sshpiper/`](plugins/sshpiper/) | `python plugins/sshpiper/sshpiper_cve_2026_160651_audit.py --target <target>` |
 
 ---
 
@@ -243,6 +245,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Quantum CatDV Server Account Creation Restriction Audit** | **CVE-2026-156441** | `CRITICAL 9.1` | Quantum CatDV Server `< 10.8.1` | [`plugins/quantum_catdv/`](plugins/quantum_catdv/) | `python plugins/quantum_catdv/quantum_catdv_cve_2026_156441_audit.py --target <target>` |
 | **facileManager Client Registration SQL Injection Audit** | **CVE-2026-159443** | `CRITICAL 10.0` | facileManager `< 6.0.11` | [`plugins/facilemanager/`](plugins/facilemanager/) | `python plugins/facilemanager/facilemanager_cve_2026_159443_audit.py --target <target>` |
 | **OpenSign Authentication Bypass Audit** | **CVE-2026-160414** | `CRITICAL 9.3` | OpenSign `<= 3.3.3` (`< 3.3.4`) | [`plugins/opensign/`](plugins/opensign/) | `python plugins/opensign/opensign_cve_2026_160414_audit.py --target <target>` |
+| **Pexip Infinity RCE Compliance Audit** | **CVE-2026-138599** | `CRITICAL 9.8` | Pexip Infinity `< 41.2` and `42.0` | [`plugins/pexip_infinity/`](plugins/pexip_infinity/) | `python plugins/pexip_infinity/pexip_infinity_cve_2026_138599_audit.py --target <target>` |
 
 ---
 

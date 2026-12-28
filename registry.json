@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 280,
-  "total_cves": 712,
+  "total_plugins": 283,
+  "total_cves": 715,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -1895,6 +1895,26 @@
       "cli_usage": "python3 plugins/incus/incus_cve_2026_150314_audit.py --target <target>"
     },
     {
+      "plugin_id": "itfoxtec_identity_saml2",
+      "title": "ITfoxtec.Identity.Saml2 Signature Verification Audit",
+      "description": "Passive version compliance check for ITfoxtec.Identity.Saml2 HTTP-Redirect SAML signature verification vulnerability (CVE-2026-160694, CVSS 9.1)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-160694"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "affected_systems": "ITfoxtec.Identity.Saml2 (MvcCore / Mvc) < 4.23.1",
+      "patched_version": "",
+      "plugin_dir": "plugins/itfoxtec_identity_saml2",
+      "script_path": "plugins/itfoxtec_identity_saml2/itfoxtec_identity_saml2_cve_2026_160694_audit.py",
+      "readme_path": "plugins/itfoxtec_identity_saml2/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/itfoxtec_identity_saml2/itfoxtec_identity_saml2_cve_2026_160694_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/itfoxtec_identity_saml2/README.md",
+      "sha256": "cba4af1c0cd54ce2f4b215cfab597eed0b47a8c80dba03e9c6cbfb11cef11cfa",
+      "cli_usage": "python3 plugins/itfoxtec_identity_saml2/itfoxtec_identity_saml2_cve_2026_160694_audit.py --target <target>"
+    },
+    {
       "plugin_id": "ivanti_epm",
       "title": "Ivanti Endpoint Manager Version Compliance Audit",
       "description": "Passive version compliance check for Ivanti Endpoint Manager (CVE-2026-121653).",
@@ -3182,6 +3202,26 @@
       "cli_usage": "python3 plugins/parse_server/parse_server_cve_2026_137465_audit.py --target <target>"
     },
     {
+      "plugin_id": "pexip_infinity",
+      "title": "Pexip Infinity RCE Compliance Audit",
+      "description": "Passive version compliance check for Pexip Infinity Conferencing Node remote code execution vulnerability (CVE-2026-138599, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-138599"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Pexip Infinity < 41.2 and 42.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/pexip_infinity",
+      "script_path": "plugins/pexip_infinity/pexip_infinity_cve_2026_138599_audit.py",
+      "readme_path": "plugins/pexip_infinity/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/pexip_infinity/pexip_infinity_cve_2026_138599_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/pexip_infinity/README.md",
+      "sha256": "94352108d216e1476eb0f8dff404762fdd3a31e261ed6e8184423d8232a7b637",
+      "cli_usage": "python3 plugins/pexip_infinity/pexip_infinity_cve_2026_138599_audit.py --target <target>"
+    },
+    {
       "plugin_id": "pgadmin4",
       "title": "pgAdmin 4 psql \\copy RCE & Lockout Bypass Audit",
       "description": "Audit HTTP/HTTPS endpoints for pgAdmin 4 RCE & Lockout Bypass vulnerabilities (CVE-2026-116241 / CVE-2026-116238).",
@@ -4032,6 +4072,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/spring_boot/README.md",
       "sha256": "aef9b2976563cfbf651248412f953c8256e387335732afc386840fe316f09028",
       "cli_usage": "python3 plugins/spring_boot/spring_boot_cve_2026_59411_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "sshpiper",
+      "title": "sshpiper Authentication Bypass Audit",
+      "description": "Passive version compliance check for sshpiper kubernetes and yaml plugin authentication bypass vulnerability (CVE-2026-160651, CVSS 10.0)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-160651"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 10.0,
+      "affected_systems": "sshpiper < 1.6.4 (kubernetes / yaml plugins)",
+      "patched_version": "",
+      "plugin_dir": "plugins/sshpiper",
+      "script_path": "plugins/sshpiper/sshpiper_cve_2026_160651_audit.py",
+      "readme_path": "plugins/sshpiper/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/sshpiper/sshpiper_cve_2026_160651_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/sshpiper/README.md",
+      "sha256": "d6ea9c4e718437c39977937ba24563e18e6a72cf28b5f99c46e7a3a764a5215a",
+      "cli_usage": "python3 plugins/sshpiper/sshpiper_cve_2026_160651_audit.py --target <target>"
     },
     {
       "plugin_id": "surrealdb",
