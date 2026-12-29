@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 283,
-  "total_cves": 715,
+  "total_plugins": 286,
+  "total_cves": 723,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -303,6 +303,30 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/arangodb/README.md",
       "sha256": "e09e9828e418381ed8b3a028bc11bfcbb5199328c85c3b43471bc146138b3411",
       "cli_usage": "python3 plugins/arangodb/arangodb_cve_2026_126755_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "arangodb_foxx_tasks_jwt",
+      "title": "ArangoDB Foxx, Tasks & JWT Security Compliance Audit",
+      "description": "ArangoDB Foxx, Tasks & JWT Security Compliance Audit (CVE-2026-161268)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-161262",
+        "CVE-2026-161268",
+        "CVE-2026-161269",
+        "CVE-2026-161273",
+        "CVE-2026-161281"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "ArangoDB < 3.12.12 (incl. EOL 3.10/3.11) (5 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/arangodb_foxx_tasks_jwt",
+      "script_path": "plugins/arangodb_foxx_tasks_jwt/arangodb_foxx_tasks_jwt_cve_2026_161268_audit.py",
+      "readme_path": "plugins/arangodb_foxx_tasks_jwt/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/arangodb_foxx_tasks_jwt/arangodb_foxx_tasks_jwt_cve_2026_161268_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/arangodb_foxx_tasks_jwt/README.md",
+      "sha256": "23bfd0731dce90e1fb069948091a363ba7274ac0cd4174e28bdf4c5b61164231",
+      "cli_usage": "python3 plugins/arangodb_foxx_tasks_jwt/arangodb_foxx_tasks_jwt_cve_2026_161268_audit.py --target <target>"
     },
     {
       "plugin_id": "argocd",
@@ -3182,6 +3206,27 @@
       "cli_usage": "python3 plugins/papercut_ngmf/papercut_ngmf_cve_2026_94182_audit.py --target <target>"
     },
     {
+      "plugin_id": "papercut_ngmf_auth_deser",
+      "title": "PaperCut NG/MF Auth Normalization & Deserialization Audit",
+      "description": "PaperCut NG/MF Auth Normalization & Deserialization Audit (CVE-2026-160620 / CVE-2026-160619)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-160619",
+        "CVE-2026-160620"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.2,
+      "affected_systems": "PaperCut NG/MF < 25.0.15, 26.0.0–< 26.0.8 (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/papercut_ngmf_auth_deser",
+      "script_path": "plugins/papercut_ngmf_auth_deser/papercut_ngmf_auth_deser_cve_2026_160620_audit.py",
+      "readme_path": "plugins/papercut_ngmf_auth_deser/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/papercut_ngmf_auth_deser/papercut_ngmf_auth_deser_cve_2026_160620_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/papercut_ngmf_auth_deser/README.md",
+      "sha256": "32e62848f93af1d0f754324b31de804cf80f38470e8b2349745f5291555173f1",
+      "cli_usage": "python3 plugins/papercut_ngmf_auth_deser/papercut_ngmf_auth_deser_cve_2026_160620_audit.py --target <target>"
+    },
+    {
       "plugin_id": "parse_server",
       "title": "Parse Server Google Play Games Auth Bypass Audit",
       "description": "Passive version check for Parse Server Google Play Games authentication bypass (CVE-2026-137465, CVSS 9.1)",
@@ -4336,6 +4381,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/veeam/README.md",
       "sha256": "a3082035ec986e9a2ea2c3b09349807bdba007d552480e4e2b6f2ce2928092fe",
       "cli_usage": "python3 plugins/veeam/veeam_cve_2026_108144_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "velociraptor",
+      "title": "Rapid7 Velociraptor Debug Log Ring XSS Compliance Audit",
+      "description": "Passive version compliance check for Rapid7 Velociraptor /debug/ log ring stored XSS vulnerability (CVE-2026-156984, CVSS 9.6)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-156984"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.6,
+      "affected_systems": "Rapid7 Velociraptor < 0.77.6",
+      "patched_version": "",
+      "plugin_dir": "plugins/velociraptor",
+      "script_path": "plugins/velociraptor/velociraptor_cve_2026_156984_audit.py",
+      "readme_path": "plugins/velociraptor/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/velociraptor/velociraptor_cve_2026_156984_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/velociraptor/README.md",
+      "sha256": "1cefca5ab4a9b076d0f69a2d0750a5166a817db38903d108e99a7c9384b7cb07",
+      "cli_usage": "python3 plugins/velociraptor/velociraptor_cve_2026_156984_audit.py --target <target>"
     },
     {
       "plugin_id": "vite",

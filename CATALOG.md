@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-282-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-714%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-285-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-722%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -171,6 +171,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **`jackc/pgx` PostgreSQL Driver TLS Validation Audit** | **CVE-2026-160082** | `CRITICAL 9.1` | `jackc/pgx` `5.0.0`–`5.13.x` (`< 5.14.0`) | [`plugins/pgx/`](plugins/pgx/) | `python plugins/pgx/pgx_cve_2026_160082_audit.py --target <target>` |
 | **MySqlConnector TLS Certificate Validation Audit** | **CVE-2026-160212** | `CRITICAL 9.1` | `MySqlConnector` `2.4.0`–`< 3.1.0` | [`plugins/mysqlconnector/`](plugins/mysqlconnector/) | `python plugins/mysqlconnector/mysqlconnector_cve_2026_160212_audit.py --target <target>` |
 | **sshpiper Authentication Bypass Audit** | **CVE-2026-160651** | `CRITICAL 10.0` | `sshpiper` `< 1.6.4` (`kubernetes` / `yaml` plugins) | [`plugins/sshpiper/`](plugins/sshpiper/) | `python plugins/sshpiper/sshpiper_cve_2026_160651_audit.py --target <target>` |
+| **ArangoDB Foxx, Tasks & JWT Security Compliance Audit** | **CVE-2026-161268** / **CVE-2026-161281** / **CVE-2026-161273** / **CVE-2026-161262** / **CVE-2026-161269** | `CRITICAL 9.9` | ArangoDB `< 3.12.12` (incl. EOL `3.10`/`3.11`) (5 CVEs) | [`plugins/arangodb_foxx_tasks_jwt/`](plugins/arangodb_foxx_tasks_jwt/) | `python plugins/arangodb_foxx_tasks_jwt/arangodb_foxx_tasks_jwt_cve_2026_161268_audit.py --target <target>` |
 
 ---
 
@@ -246,6 +247,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **facileManager Client Registration SQL Injection Audit** | **CVE-2026-159443** | `CRITICAL 10.0` | facileManager `< 6.0.11` | [`plugins/facilemanager/`](plugins/facilemanager/) | `python plugins/facilemanager/facilemanager_cve_2026_159443_audit.py --target <target>` |
 | **OpenSign Authentication Bypass Audit** | **CVE-2026-160414** | `CRITICAL 9.3` | OpenSign `<= 3.3.3` (`< 3.3.4`) | [`plugins/opensign/`](plugins/opensign/) | `python plugins/opensign/opensign_cve_2026_160414_audit.py --target <target>` |
 | **Pexip Infinity RCE Compliance Audit** | **CVE-2026-138599** | `CRITICAL 9.8` | Pexip Infinity `< 41.2` and `42.0` | [`plugins/pexip_infinity/`](plugins/pexip_infinity/) | `python plugins/pexip_infinity/pexip_infinity_cve_2026_138599_audit.py --target <target>` |
+| **Rapid7 Velociraptor Debug Log Ring XSS Compliance Audit** | **CVE-2026-156984** | `CRITICAL 9.6` | Rapid7 Velociraptor `< 0.77.6` | [`plugins/velociraptor/`](plugins/velociraptor/) | `python plugins/velociraptor/velociraptor_cve_2026_156984_audit.py --target <target>` |
+| **PaperCut NG/MF Auth Normalization & Deserialization Audit** | **CVE-2026-160620** / **CVE-2026-160619** | `CRITICAL 9.2` | PaperCut NG/MF `< 25.0.15`, `26.0.0`–`< 26.0.8` (2 CVEs) | [`plugins/papercut_ngmf_auth_deser/`](plugins/papercut_ngmf_auth_deser/) | `python plugins/papercut_ngmf_auth_deser/papercut_ngmf_auth_deser_cve_2026_160620_audit.py --target <target>` |
 
 ---
 
