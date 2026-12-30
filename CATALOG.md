@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-285-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-722%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-288-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-728%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -39,6 +39,9 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **DrayTek Vigor2960 Firmware Command Injection Compliance Audit** | **CVE-2026-155969** / **CVE-2026-155968** / **CVE-2026-155967** / **CVE-2026-155966** | `CRITICAL 9.4` | DrayTek Vigor2960 `<= 1.5.1.6` (`< 1.5.1.7`) (4 CVEs) | [`plugins/draytek_vigor2960/`](plugins/draytek_vigor2960/) | `python plugins/draytek_vigor2960/draytek_vigor2960_cve_2026_155969_audit.py --target <target>` |
 | **Linksys Velop LN1100 Firmware Multi-CVE Compliance Audit** | **CVE-2026-156256** / **CVE-2026-156255** / **CVE-2026-156254** / **CVE-2026-156241** / **CVE-2026-156240** | `CRITICAL 10.0` | Linksys Velop LN1100 `<= 1.0.9.216616` (`1.0.1.213146`, `1.0.8.216033`, `1.0.9.216616`) (7 CVEs) | [`plugins/linksys_velop_ln1100/`](plugins/linksys_velop_ln1100/) | `python plugins/linksys_velop_ln1100/linksys_velop_ln1100_cve_2026_156256_audit.py --target <target>` |
 | **Cloudflare `1.1.1.1` DNS Dependency & Readiness Audit** | **RTMS-DNS-CF-2027** | `MEDIUM` | LAN/IoT `.pcap` captures & `resolv.conf` (`1.1.1.1` / `1.0.0.1` IPv4/IPv6, DNS `53` / DoT `853` / DoH `443`) | [`plugins/cloudflare_dns_readiness/`](plugins/cloudflare_dns_readiness/) | `python plugins/cloudflare_dns_readiness/cloudflare_dns_readiness_audit.py --pcap <capture.pcap>` |
+| **Ubiquiti UniFi OS Security Compliance Audit** | **CVE-2026-162355** / **CVE-2026-162356** / **CVE-2026-162357** | `CRITICAL 9.6` | UniFi OS `< 6.1.13`, UniFi OS Server `< 6.0.27`, Express 7 `< 5.2.18` (3 CVEs) | [`plugins/unifi_os/`](plugins/unifi_os/) | `python plugins/unifi_os/unifi_os_cve_2026_162355_audit.py --target <target>` |
+| **TP-Link Omada Controller RCE Compliance Audit** | **CVE-2026-126502** | `CRITICAL 9.3` | Omada Software `< 6.4.0.53` (Linux) / `< 6.3.0.111` (Win), OC220/OC300/OC400 | [`plugins/omada_controller/`](plugins/omada_controller/) | `python plugins/omada_controller/omada_controller_cve_2026_126502_audit.py --target <target>` |
+| **DrayTek VigorAP (DrayOS5) Firmware Compliance Audit** | **CVE-2026-89014** / **CVE-2026-89015** | `CRITICAL 9.3` | DrayTek VigorAP 805 / 905 / 962C (DrayOS5 `< 5.1.2`) (2 CVEs) | [`plugins/draytek_vigorap/`](plugins/draytek_vigorap/) | `python plugins/draytek_vigorap/draytek_vigorap_cve_2026_89014_audit.py --target <target>` |
 
 ---
 

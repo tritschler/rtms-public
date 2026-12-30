@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 286,
-  "total_cves": 723,
+  "total_plugins": 289,
+  "total_cves": 729,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -992,6 +992,27 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/draytek_vigor2960/README.md",
       "sha256": "68302e9c9b6049189929ab0bb8c2a2440c55a1cecbe1594d5896fcd99aa101e7",
       "cli_usage": "python3 plugins/draytek_vigor2960/draytek_vigor2960_cve_2026_155969_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "draytek_vigorap",
+      "title": "DrayTek VigorAP (DrayOS5) Firmware Compliance Audit",
+      "description": "Passive firmware compliance check for DrayTek VigorAP 805/905/962C (DrayOS5) command injection and auth bypass vulnerabilities (CVE-2026-89014 / CVE-2026-89015, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-89014",
+        "CVE-2026-89015"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "DrayTek VigorAP 805 / 905 / 962C (DrayOS5 < 5.1.2) (2 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/draytek_vigorap",
+      "script_path": "plugins/draytek_vigorap/draytek_vigorap_cve_2026_89014_audit.py",
+      "readme_path": "plugins/draytek_vigorap/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/draytek_vigorap/draytek_vigorap_cve_2026_89014_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/draytek_vigorap/README.md",
+      "sha256": "ab6bd28724247906b2bf7efadfe9e96cce73f1d8ec25a4d86741dede6dcf447e",
+      "cli_usage": "python3 plugins/draytek_vigorap/draytek_vigorap_cve_2026_89014_audit.py --target <target>"
     },
     {
       "plugin_id": "drupal",
@@ -2851,6 +2872,26 @@
       "cli_usage": "python3 plugins/nsa_pqc_cnsa_readiness/nsa_pqc_cnsa_readiness_audit.py --target <target>"
     },
     {
+      "plugin_id": "omada_controller",
+      "title": "TP-Link Omada Controller RCE Compliance Audit",
+      "description": "Passive version compliance check for TP-Link Omada Controller cluster-coordination unsafe reflection RCE vulnerability (CVE-2026-126502, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-126502"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Omada Software < 6.4.0.53 (Linux) / < 6.3.0.111 (Win), OC220/OC300/OC400",
+      "patched_version": "",
+      "plugin_dir": "plugins/omada_controller",
+      "script_path": "plugins/omada_controller/omada_controller_cve_2026_126502_audit.py",
+      "readme_path": "plugins/omada_controller/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/omada_controller/omada_controller_cve_2026_126502_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/omada_controller/README.md",
+      "sha256": "5f5f59f151b4f99dfdf1f89740f6a0bfdabb8c37036cfc4dccc286ddf96a2053",
+      "cli_usage": "python3 plugins/omada_controller/omada_controller_cve_2026_126502_audit.py --target <target>"
+    },
+    {
       "plugin_id": "onlyoffice_workspace",
       "title": "ONLYOFFICE Workspace Auth Token & ViewState Integrity Audit",
       "description": "Passive version compliance check for ONLYOFFICE Workspace shared default token signing key and ViewState integrity flaws (CVE-2026-142118 / CVE-2026-142119, CVSS 9.8)",
@@ -4354,6 +4395,28 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/unbound/README.md",
       "sha256": "80b0c834931f464922add272d8de711c1f162b5a9d8238df44924f8b01b3c1ea",
       "cli_usage": "python3 plugins/unbound/unbound_cve_2026_133569_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "unifi_os",
+      "title": "Ubiquiti UniFi OS Security Compliance Audit",
+      "description": "Ubiquiti UniFi OS Security Compliance Audit (CVE-2026-162355 / 162356 / 162357)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-162355",
+        "CVE-2026-162356",
+        "CVE-2026-162357"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.6,
+      "affected_systems": "UniFi OS < 6.1.13, UniFi OS Server < 6.0.27, Express 7 < 5.2.18 (3 CVEs)",
+      "patched_version": "",
+      "plugin_dir": "plugins/unifi_os",
+      "script_path": "plugins/unifi_os/unifi_os_cve_2026_162355_audit.py",
+      "readme_path": "plugins/unifi_os/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/unifi_os/unifi_os_cve_2026_162355_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/unifi_os/README.md",
+      "sha256": "715fcefdfe66921a5e7d35d7c42065bb2cbfd1c79187516858fbc4c78982d23c",
+      "cli_usage": "python3 plugins/unifi_os/unifi_os_cve_2026_162355_audit.py --target <target>"
     },
     {
       "plugin_id": "veeam",
