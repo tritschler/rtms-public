@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 289,
-  "total_cves": 729,
+  "total_plugins": 292,
+  "total_cves": 732,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -2153,6 +2153,26 @@
       "cli_usage": "python3 plugins/keycloak_idp_broker/keycloak_idp_broker_cve_2026_127227_audit.py --target <target>"
     },
     {
+      "plugin_id": "kroki",
+      "title": "Kroki Server TikZ Rendering RCE Compliance Audit",
+      "description": "Passive version compliance check for Kroki Server TikZ rendering pipeline unauthenticated command execution vulnerability (CVE-2026-162920, CVSS 9.8)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-162920"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "Kroki Server < 0.37.1",
+      "patched_version": "",
+      "plugin_dir": "plugins/kroki",
+      "script_path": "plugins/kroki/kroki_cve_2026_162920_audit.py",
+      "readme_path": "plugins/kroki/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/kroki/kroki_cve_2026_162920_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/kroki/README.md",
+      "sha256": "d9c5a0e249899a8e0603d1174afc133a4e494a0013dc7eddb3aa640e279bce12",
+      "cli_usage": "python3 plugins/kroki/kroki_cve_2026_162920_audit.py --target <target>"
+    },
+    {
       "plugin_id": "laradashboard",
       "title": "LaraDashboard Module Namespace Path Traversal Audit",
       "description": "Passive version check for LaraDashboard module namespace path traversal (CVE-2026-137544, CVSS 9.4)",
@@ -2171,6 +2191,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/laradashboard/README.md",
       "sha256": "5b3465bcc95393414c4c5d46b3d799bc5eb77eae52daef6f45ee8b08ca28e780",
       "cli_usage": "python3 plugins/laradashboard/laradashboard_cve_2026_137544_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "librechat",
+      "title": "LibreChat OAuth/OpenID Email Verification Auth Bypass Audit",
+      "description": "Passive version compliance check for LibreChat Discord/OpenID unverified email authentication bypass vulnerability (CVE-2026-162891, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-162891"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "LibreChat < 0.9.0",
+      "patched_version": "",
+      "plugin_dir": "plugins/librechat",
+      "script_path": "plugins/librechat/librechat_cve_2026_162891_audit.py",
+      "readme_path": "plugins/librechat/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/librechat/librechat_cve_2026_162891_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/librechat/README.md",
+      "sha256": "74a1ec9e7590250ffafef059f869b49190686feb8390d9a9a4e1fa8ca6e3ee30",
+      "cli_usage": "python3 plugins/librechat/librechat_cve_2026_162891_audit.py --target <target>"
     },
     {
       "plugin_id": "linksys_velop_ln1100",
@@ -2870,6 +2910,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nsa_pqc_cnsa_readiness/README.md",
       "sha256": "b2f6ec6a54fb0f9824ba36703e6fb74a438f45fa3c650cf3f87dbe9bf4545cad",
       "cli_usage": "python3 plugins/nsa_pqc_cnsa_readiness/nsa_pqc_cnsa_readiness_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "oauth2_proxy",
+      "title": "OAuth2 Proxy Skip-Auth Path Normalization Audit",
+      "description": "Passive version compliance check for OAuth2 Proxy skip-auth path interpretation authentication bypass vulnerability (CVE-2026-162896, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-162896"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "OAuth2 Proxy 7.5.1 to < 7.15.5",
+      "patched_version": "",
+      "plugin_dir": "plugins/oauth2_proxy",
+      "script_path": "plugins/oauth2_proxy/oauth2_proxy_cve_2026_162896_audit.py",
+      "readme_path": "plugins/oauth2_proxy/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/oauth2_proxy/oauth2_proxy_cve_2026_162896_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/oauth2_proxy/README.md",
+      "sha256": "64e053d68c2c9fc4f749431da93f378b06d7c669891fe18656c73185dfeb6fa2",
+      "cli_usage": "python3 plugins/oauth2_proxy/oauth2_proxy_cve_2026_162896_audit.py --target <target>"
     },
     {
       "plugin_id": "omada_controller",

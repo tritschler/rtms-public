@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-288-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-728%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-291-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-731%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -73,6 +73,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **RSA Authentication Manager CT-KIP RCE Compliance Audit** | **CVE-2026-103052** | `CRITICAL 9.8` | RSA Authentication Manager `< 8.7 SP2 P8`, `8.8 < 8.8 P5`, `8.9 < 8.9 P4` | [`plugins/rsa_auth_manager/`](plugins/rsa_auth_manager/) | `python plugins/rsa_auth_manager/rsa_auth_manager_cve_2026_103052_audit.py --target <target>` |
 | **xmlseclibs XML Signature Verification Audit** | **CVE-2026-160417** | `CRITICAL 9.1` | `robrichards/xmlseclibs` `< 3.2.1`, `4.0.0`–`< 5.0.3` | [`plugins/xmlseclibs/`](plugins/xmlseclibs/) | `python plugins/xmlseclibs/xmlseclibs_cve_2026_160417_audit.py --target <target>` |
 | **ITfoxtec.Identity.Saml2 Signature Verification Audit** | **CVE-2026-160694** | `CRITICAL 9.1` | `ITfoxtec.Identity.Saml2` (`MvcCore` / `Mvc`) `< 4.23.1` | [`plugins/itfoxtec_identity_saml2/`](plugins/itfoxtec_identity_saml2/) | `python plugins/itfoxtec_identity_saml2/itfoxtec_identity_saml2_cve_2026_160694_audit.py --target <target>` |
+| **OAuth2 Proxy Skip-Auth Path Normalization Audit** | **CVE-2026-162896** | `CRITICAL 9.3` | OAuth2 Proxy `7.5.1` to `< 7.15.5` | [`plugins/oauth2_proxy/`](plugins/oauth2_proxy/) | `python plugins/oauth2_proxy/oauth2_proxy_cve_2026_162896_audit.py --target <target>` |
 
 ---
 
@@ -175,6 +176,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **MySqlConnector TLS Certificate Validation Audit** | **CVE-2026-160212** | `CRITICAL 9.1` | `MySqlConnector` `2.4.0`–`< 3.1.0` | [`plugins/mysqlconnector/`](plugins/mysqlconnector/) | `python plugins/mysqlconnector/mysqlconnector_cve_2026_160212_audit.py --target <target>` |
 | **sshpiper Authentication Bypass Audit** | **CVE-2026-160651** | `CRITICAL 10.0` | `sshpiper` `< 1.6.4` (`kubernetes` / `yaml` plugins) | [`plugins/sshpiper/`](plugins/sshpiper/) | `python plugins/sshpiper/sshpiper_cve_2026_160651_audit.py --target <target>` |
 | **ArangoDB Foxx, Tasks & JWT Security Compliance Audit** | **CVE-2026-161268** / **CVE-2026-161281** / **CVE-2026-161273** / **CVE-2026-161262** / **CVE-2026-161269** | `CRITICAL 9.9` | ArangoDB `< 3.12.12` (incl. EOL `3.10`/`3.11`) (5 CVEs) | [`plugins/arangodb_foxx_tasks_jwt/`](plugins/arangodb_foxx_tasks_jwt/) | `python plugins/arangodb_foxx_tasks_jwt/arangodb_foxx_tasks_jwt_cve_2026_161268_audit.py --target <target>` |
+| **Kroki Server TikZ Rendering RCE Compliance Audit** | **CVE-2026-162920** | `CRITICAL 9.8` | Kroki Server `< 0.37.1` | [`plugins/kroki/`](plugins/kroki/) | `python plugins/kroki/kroki_cve_2026_162920_audit.py --target <target>` |
+| **LibreChat OAuth/OpenID Email Verification Auth Bypass Audit** | **CVE-2026-162891** | `CRITICAL 9.3` | LibreChat `< 0.9.0` | [`plugins/librechat/`](plugins/librechat/) | `python plugins/librechat/librechat_cve_2026_162891_audit.py --target <target>` |
 
 ---
 
