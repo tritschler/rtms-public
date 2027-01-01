@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-291-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-731%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-294-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-734%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -42,6 +42,7 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Ubiquiti UniFi OS Security Compliance Audit** | **CVE-2026-162355** / **CVE-2026-162356** / **CVE-2026-162357** | `CRITICAL 9.6` | UniFi OS `< 6.1.13`, UniFi OS Server `< 6.0.27`, Express 7 `< 5.2.18` (3 CVEs) | [`plugins/unifi_os/`](plugins/unifi_os/) | `python plugins/unifi_os/unifi_os_cve_2026_162355_audit.py --target <target>` |
 | **TP-Link Omada Controller RCE Compliance Audit** | **CVE-2026-126502** | `CRITICAL 9.3` | Omada Software `< 6.4.0.53` (Linux) / `< 6.3.0.111` (Win), OC220/OC300/OC400 | [`plugins/omada_controller/`](plugins/omada_controller/) | `python plugins/omada_controller/omada_controller_cve_2026_126502_audit.py --target <target>` |
 | **DrayTek VigorAP (DrayOS5) Firmware Compliance Audit** | **CVE-2026-89014** / **CVE-2026-89015** | `CRITICAL 9.3` | DrayTek VigorAP 805 / 905 / 962C (DrayOS5 `< 5.1.2`) (2 CVEs) | [`plugins/draytek_vigorap/`](plugins/draytek_vigorap/) | `python plugins/draytek_vigorap/draytek_vigorap_cve_2026_89014_audit.py --target <target>` |
+| **WGDashboard Client Reset Token Brute-Force Audit** | **CVE-2026-163768** | `CRITICAL 9.3` | WGDashboard `4.3.0` to `< 4.3.5` | [`plugins/wgdashboard/`](plugins/wgdashboard/) | `python plugins/wgdashboard/wgdashboard_cve_2026_163768_audit.py --target <target>` |
 
 ---
 
@@ -255,6 +256,8 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **Pexip Infinity RCE Compliance Audit** | **CVE-2026-138599** | `CRITICAL 9.8` | Pexip Infinity `< 41.2` and `42.0` | [`plugins/pexip_infinity/`](plugins/pexip_infinity/) | `python plugins/pexip_infinity/pexip_infinity_cve_2026_138599_audit.py --target <target>` |
 | **Rapid7 Velociraptor Debug Log Ring XSS Compliance Audit** | **CVE-2026-156984** | `CRITICAL 9.6` | Rapid7 Velociraptor `< 0.77.6` | [`plugins/velociraptor/`](plugins/velociraptor/) | `python plugins/velociraptor/velociraptor_cve_2026_156984_audit.py --target <target>` |
 | **PaperCut NG/MF Auth Normalization & Deserialization Audit** | **CVE-2026-160620** / **CVE-2026-160619** | `CRITICAL 9.2` | PaperCut NG/MF `< 25.0.15`, `26.0.0`–`< 26.0.8` (2 CVEs) | [`plugins/papercut_ngmf_auth_deser/`](plugins/papercut_ngmf_auth_deser/) | `python plugins/papercut_ngmf_auth_deser/papercut_ngmf_auth_deser_cve_2026_160620_audit.py --target <target>` |
+| **Craft CMS GraphQL RelationArgumentHandler Audit** | **CVE-2026-163604** | `CRITICAL 9.3` | Craft CMS `5.0.0`–`< 5.12.9` & `6.0.0-beta.1`–`< 6.0.0-beta.7` | [`plugins/craft_cms_graphql/`](plugins/craft_cms_graphql/) | `python plugins/craft_cms_graphql/craft_cms_graphql_cve_2026_163604_audit.py --target <target>` |
+| **Dolibarr ERP CRM LDAP Authentication Bypass Audit** | **CVE-2026-163740** | `CRITICAL 9.3` | Dolibarr ERP CRM `8.0.0` through `24.0.4` (`< 24.0.5`) | [`plugins/dolibarr_ldap_auth/`](plugins/dolibarr_ldap_auth/) | `python plugins/dolibarr_ldap_auth/dolibarr_ldap_auth_cve_2026_163740_audit.py --target <target>` |
 
 ---
 

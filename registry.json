@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 292,
-  "total_cves": 732,
+  "total_plugins": 295,
+  "total_cves": 735,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -711,6 +711,26 @@
       "cli_usage": "python3 plugins/craft_cms/craft_cms_cve_2026_115934_audit.py --target <target>"
     },
     {
+      "plugin_id": "craft_cms_graphql",
+      "title": "Craft CMS GraphQL RelationArgumentHandler Audit",
+      "description": "Passive version compliance check for Craft CMS GraphQL RelationArgumentHandler query/RCE vulnerability (CVE-2026-163604, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-163604"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Craft CMS 5.0.0–< 5.12.9 & 6.0.0-beta.1–< 6.0.0-beta.7",
+      "patched_version": "",
+      "plugin_dir": "plugins/craft_cms_graphql",
+      "script_path": "plugins/craft_cms_graphql/craft_cms_graphql_cve_2026_163604_audit.py",
+      "readme_path": "plugins/craft_cms_graphql/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/craft_cms_graphql/craft_cms_graphql_cve_2026_163604_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/craft_cms_graphql/README.md",
+      "sha256": "74c91141060c6ad39dc623ce54faacda51414892fb6012487af081329dbdc515",
+      "cli_usage": "python3 plugins/craft_cms_graphql/craft_cms_graphql_cve_2026_163604_audit.py --target <target>"
+    },
+    {
       "plugin_id": "cribl_stream",
       "title": "Cribl Stream REST Collector Pagination Compliance Audit",
       "description": "Passive version compliance audit for Cribl Stream (CVE-2026-115899).",
@@ -942,6 +962,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dolibarr/README.md",
       "sha256": "698e2feeaf10dc63a823f3076329823ad2cb6b9b8014f728d21c19dd1336faaf",
       "cli_usage": "python3 plugins/dolibarr/dolibarr_cve_2026_142691_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "dolibarr_ldap_auth",
+      "title": "Dolibarr ERP CRM LDAP Authentication Bypass Audit",
+      "description": "Passive version compliance check for Dolibarr ERP CRM empty-password LDAP authentication bypass vulnerability (CVE-2026-163740, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-163740"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "Dolibarr ERP CRM 8.0.0 through 24.0.4 (< 24.0.5)",
+      "patched_version": "",
+      "plugin_dir": "plugins/dolibarr_ldap_auth",
+      "script_path": "plugins/dolibarr_ldap_auth/dolibarr_ldap_auth_cve_2026_163740_audit.py",
+      "readme_path": "plugins/dolibarr_ldap_auth/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dolibarr_ldap_auth/dolibarr_ldap_auth_cve_2026_163740_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/dolibarr_ldap_auth/README.md",
+      "sha256": "6624137c4f0d087b7d1c5f80c515a6901dcd2dedf045e26a45a486bcb1a1ab89",
+      "cli_usage": "python3 plugins/dolibarr_ldap_auth/dolibarr_ldap_auth_cve_2026_163740_audit.py --target <target>"
     },
     {
       "plugin_id": "dotcms",
@@ -4670,6 +4710,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/webmin_pam_auth/README.md",
       "sha256": "42950e94a11dd682b14b2919ec9dcca143442472e082b1251dcdb67ef9bbb010",
       "cli_usage": "python3 plugins/webmin_pam_auth/webmin_pam_auth_cve_2026_156569_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wgdashboard",
+      "title": "WGDashboard Client Reset Token Brute-Force Audit",
+      "description": "Passive version compliance check for WGDashboard password reset token brute-force account takeover vulnerability (CVE-2026-163768, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-163768"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "WGDashboard 4.3.0 to < 4.3.5",
+      "patched_version": "",
+      "plugin_dir": "plugins/wgdashboard",
+      "script_path": "plugins/wgdashboard/wgdashboard_cve_2026_163768_audit.py",
+      "readme_path": "plugins/wgdashboard/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wgdashboard/wgdashboard_cve_2026_163768_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wgdashboard/README.md",
+      "sha256": "36c2f594d3ac33bc37bd3187b34acf960e944b4247819fc47910a0d016a0bd59",
+      "cli_usage": "python3 plugins/wgdashboard/wgdashboard_cve_2026_163768_audit.py --target <target>"
     },
     {
       "plugin_id": "wing_ftp_server",
