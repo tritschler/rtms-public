@@ -1,8 +1,8 @@
 # RTMS Community Security Plugins — Full Catalog
 
 [![Platform](https://img.shields.io/badge/Platform-RTMS_Suite-blue.svg)](https://3ts.ai)
-[![Plugins](https://img.shields.io/badge/Plugins-294-brightgreen.svg)](README.md)
-[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-734%2B-red.svg)](https://nvd.nist.gov/)
+[![Plugins](https://img.shields.io/badge/Plugins-297-brightgreen.svg)](README.md)
+[![CVEs Covered](https://img.shields.io/badge/Critical_CVEs-737%2B-red.svg)](https://nvd.nist.gov/)
 
 This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecurity Suite](https://3ts.ai)** plugins available in this repository, grouped by technology domain.
 
@@ -258,11 +258,12 @@ This catalog indexes all standalone defensive audit tools and **[RTMS Cybersecur
 | **PaperCut NG/MF Auth Normalization & Deserialization Audit** | **CVE-2026-160620** / **CVE-2026-160619** | `CRITICAL 9.2` | PaperCut NG/MF `< 25.0.15`, `26.0.0`–`< 26.0.8` (2 CVEs) | [`plugins/papercut_ngmf_auth_deser/`](plugins/papercut_ngmf_auth_deser/) | `python plugins/papercut_ngmf_auth_deser/papercut_ngmf_auth_deser_cve_2026_160620_audit.py --target <target>` |
 | **Craft CMS GraphQL RelationArgumentHandler Audit** | **CVE-2026-163604** | `CRITICAL 9.3` | Craft CMS `5.0.0`–`< 5.12.9` & `6.0.0-beta.1`–`< 6.0.0-beta.7` | [`plugins/craft_cms_graphql/`](plugins/craft_cms_graphql/) | `python plugins/craft_cms_graphql/craft_cms_graphql_cve_2026_163604_audit.py --target <target>` |
 | **Dolibarr ERP CRM LDAP Authentication Bypass Audit** | **CVE-2026-163740** | `CRITICAL 9.3` | Dolibarr ERP CRM `8.0.0` through `24.0.4` (`< 24.0.5`) | [`plugins/dolibarr_ldap_auth/`](plugins/dolibarr_ldap_auth/) | `python plugins/dolibarr_ldap_auth/dolibarr_ldap_auth_cve_2026_163740_audit.py --target <target>` |
+| **NocoBase Repository Collection Authorization Bypass Audit** | **CVE-2026-163905** | `CRITICAL 9.3` | NocoBase `< 2.2.59` | [`plugins/nocobase/`](plugins/nocobase/) | `python plugins/nocobase/nocobase_cve_2026_163905_audit.py --target <target>` |
 
 ---
 
-## 🌐 5. WordPress & WooCommerce Ecosystem (72 Plugins)
+## 🌐 5. WordPress & WooCommerce Ecosystem (74 Plugins)
 
-All 72 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
+All 74 WordPress and WooCommerce plugins are indexed in their dedicated catalog:
 
 👉 **[Open the WordPress & WooCommerce Security Plugins Catalog (`plugins/wordpress/README.md`)](plugins/wordpress/README.md)**

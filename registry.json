@@ -4,8 +4,8 @@
   "website": "https://3ts.ai",
   "repository": "https://github.com/tritschler/rtms-public",
   "branch": "main",
-  "total_plugins": 295,
-  "total_cves": 735,
+  "total_plugins": 298,
+  "total_cves": 738,
   "plugins": [
     {
       "plugin_id": "adminneo",
@@ -2894,6 +2894,26 @@
       "cli_usage": "python3 plugins/nginx/nginx_cve_2026_121810_audit.py --target <target>"
     },
     {
+      "plugin_id": "nocobase",
+      "title": "NocoBase Repository Collection Authorization Bypass Audit",
+      "description": "Passive version compliance check for NocoBase @nocobase/database Repository authorization bypass vulnerability (CVE-2026-163905, CVSS 9.3)",
+      "domain": "enterprise",
+      "cves": [
+        "CVE-2026-163905"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "affected_systems": "NocoBase < 2.2.59",
+      "patched_version": "",
+      "plugin_dir": "plugins/nocobase",
+      "script_path": "plugins/nocobase/nocobase_cve_2026_163905_audit.py",
+      "readme_path": "plugins/nocobase/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nocobase/nocobase_cve_2026_163905_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/nocobase/README.md",
+      "sha256": "759062a455feec7e9bff1274b2c0c4d4552f57cb67a451986e91afdc2acf4517",
+      "cli_usage": "python3 plugins/nocobase/nocobase_cve_2026_163905_audit.py --target <target>"
+    },
+    {
       "plugin_id": "nocodb",
       "title": "NocoDB OAuth / JWT Token Authentication Bypass Audit",
       "description": "Passive version check for NocoDB OAuth/JWT authentication bypass (CVE-2026-130730, CVSS 9.3)",
@@ -5053,6 +5073,26 @@
       "cli_usage": "python3 plugins/wordpress/wp_contact_form_7/wp_contact_form_7_cve_2026_114432_audit.py --target <target>"
     },
     {
+      "plugin_id": "wp_contest_gallery",
+      "title": "Contest Gallery Code Injection & RCI Audit",
+      "description": "Passive version compliance check for WordPress Contest Gallery code injection and remote code inclusion vulnerability (CVE-2026-160013, CVSS 9.9)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-160013"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.9,
+      "affected_systems": "Contest Gallery (contest-gallery) < 35.0.3",
+      "patched_version": "35.0.3+",
+      "plugin_dir": "plugins/wordpress/wp_contest_gallery",
+      "script_path": "plugins/wordpress/wp_contest_gallery/wp_contest_gallery_cve_2026_160013_audit.py",
+      "readme_path": "plugins/wordpress/wp_contest_gallery/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_contest_gallery/wp_contest_gallery_cve_2026_160013_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_contest_gallery/README.md",
+      "sha256": "e6876f3041111422259e5c3b1b66cc0b148a02edc8b635c04888b47ad4669091",
+      "cli_usage": "python3 plugins/wordpress/wp_contest_gallery/wp_contest_gallery_cve_2026_160013_audit.py --target <target>"
+    },
+    {
       "plugin_id": "wp_custom_block_builder",
       "title": "Custom Block Builder REST Authorization Audit",
       "description": "Passive version audit for WordPress Custom Block Builder (CVE-2026-127048).",
@@ -6053,6 +6093,26 @@
       "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_streamit/README.md",
       "sha256": "4f0aaf2266143bfcafe6ee846a4489a6abd19bb51d80039c594c98bce897d195",
       "cli_usage": "python3 plugins/wordpress/wp_streamit/wp_streamit_cve_2026_126119_audit.py --target <target>"
+    },
+    {
+      "plugin_id": "wp_translatepress",
+      "title": "TranslatePress Sensitive Information Exposure Audit",
+      "description": "Passive version compliance check for WordPress TranslatePress sensitive information exposure vulnerability (CVE-2026-156503, CVSS 9.8)",
+      "domain": "wordpress",
+      "cves": [
+        "CVE-2026-156503"
+      ],
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_systems": "TranslatePress (translatepress-multilingual) <= 3.4.3",
+      "patched_version": "3.4.4+",
+      "plugin_dir": "plugins/wordpress/wp_translatepress",
+      "script_path": "plugins/wordpress/wp_translatepress/wp_translatepress_cve_2026_156503_audit.py",
+      "readme_path": "plugins/wordpress/wp_translatepress/README.md",
+      "raw_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_translatepress/wp_translatepress_cve_2026_156503_audit.py",
+      "readme_url": "https://raw.githubusercontent.com/tritschler/rtms-public/main/plugins/wordpress/wp_translatepress/README.md",
+      "sha256": "708b5245a1b099357be71a7a5f1566cfc1c9f82b070b9ffb06d9e159a3407e59",
+      "cli_usage": "python3 plugins/wordpress/wp_translatepress/wp_translatepress_cve_2026_156503_audit.py --target <target>"
     },
     {
       "plugin_id": "wp_uae_forms",
